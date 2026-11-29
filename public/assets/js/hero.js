@@ -136,6 +136,11 @@ export function initHero(section) {
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+        // page déjà défilée (actualisation, retour) : l'effet de profondeur de motion.js décale le nom
+        // et l'offre ; on les mesure à leur vraie place, sinon la main se croit à l'étroit et rapetisse
+        const shifted = [...section.querySelectorAll('.hero__title, .hero__aside')].map((el) => [el, el.style.transform]);
+        shifted.forEach(([el]) => { el.style.transform = ''; });
+
         // le « l » peut être encore en train de monter (entrée du nom) : on vise sa place finale
         const cr = canvas.getBoundingClientRect(), pr = perch.getBoundingClientRect();
         const letter = perch.closest('.ch');
@@ -206,6 +211,7 @@ export function initHero(section) {
         hand.k = best.s;
         // sur petit écran, s'il manque encore de la place, le haut s'efface juste sous les lignes
         ceil = narrow ? metaLine : -1e9;
+        shifted.forEach(([el, t]) => { el.style.transform = t; });
     }
 
     // Les points de la main, avec leur départ (un point de la trame) et leur chute au défilement.

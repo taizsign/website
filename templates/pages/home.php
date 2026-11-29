@@ -77,60 +77,53 @@ $letters = function (string $word, int $offset = 0): string {
             </p>
             </div>
 
-            <!-- la fiche système, façon neofetch, dans une vraie fenêtre de terminal : la machine, c'est moi -->
+            <!-- la fenêtre de l'assistant, façon macOS : on la déplace par sa barre,
+                 on la ferme, la réduit, la met en plein écran, et on peut lui poser une question (fetch.js) -->
             <?php
-            $prompt = '<span class="apt__user">raphael@homelab</span>:<span class="apt__path">~</span>$ ';
-            $specs = [
-                ['Uptime', $this->t('depuis 2019, mon premier PC monté')],
-                [$this->t('Basé à'), strtok($site['location'], ',') . ', ' . $this->t('mobile à') . ' ' . $site['mobility']],
-                [$this->t('Formation'), $this->t('BTS SIO, option SLAM')],
-                [$this->t("Aujourd'hui"), $this->t('Deux applications livrées, de la base MySQL à la mise en production sur mon VPS')],
-                ['Homelab', 'NAS, OPNsense, Proxmox'],
-                [$this->t('Objectif'), $this->t('Devenir administrateur systèmes et réseaux')],
-                [$this->t('À côté'), $this->t('TOEIC, certification Cisco CCNA')],
-                [$this->t('Cherche'), $this->t('Une alternance à Bordeaux, rentrée 2027')],
-                ['Contact', $site['email']],
+            // l'assistant : des réponses préparées en attendant le vrai modèle, hébergé en local
+            $chips = [
+                [$this->t('Ses projets ?'), $this->t('Des applications web, dont une en Symfony, une application C# avec son API REST et des scripts d\'automatisation en PowerShell. Il gère aussi des parcs informatiques avec Active Directory et GLPI, et fait tourner un homelab sous Proxmox. Le détail est dans la rubrique Projets.')],
+                [$this->t('Il prépare quoi ?'), $this->t('Le TOEIC et la certification Cisco CCNA.')],
+                [$this->t('Il cherche quoi ?'), $this->t('Une alternance en administration systèmes et réseaux, à Bordeaux, pour la rentrée 2027.')],
+                [$this->t('Le contacter ?'), $this->t('Par mail, à {email}.', ['email' => $site['email']])],
             ];
             ?>
-            <!-- une vraie console : on la déplace par sa barre, on la réduit, on la met en plein écran, on écrit dedans (fetch.js) -->
-            <div class="term fetch" data-reveal data-fetch data-reply="<?= $this->e($this->t('Un LLM hébergé en local sur mes serveurs sera bientôt disponible ici.')) ?>">
-                <div class="term__bar fetch__bar" data-fetch-bar>
+            <div class="fetch" data-reveal data-fetch data-reply="<?= $this->e($this->t('Je ne sais pas encore répondre à ça : mon vrai modèle, hébergé en local sur les serveurs de Raphaël, arrive bientôt.')) ?>">
+                <div class="fetch__bar" data-fetch-bar>
                     <span class="fetch__lights">
-                        <button class="fetch__btn fetch__btn--close" type="button" data-fetch-act="close" aria-label="<?= $this->t('Fermer la console') ?>" title="<?= $this->t('Fermer') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button>
-                        <button class="fetch__btn fetch__btn--min" type="button" data-fetch-act="min" aria-label="<?= $this->t('Réduire la console') ?>" title="<?= $this->t('Réduire') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h6"/></svg></button>
-                        <button class="fetch__btn fetch__btn--full" type="button" data-fetch-act="full" aria-label="<?= $this->t('Console en plein écran') ?>" title="<?= $this->t('Plein écran') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.2 6.8V3.2h3.6zM8.8 5.2v3.6H5.2z" fill="currentColor" stroke="none"/></svg></button>
+                        <button class="fetch__btn fetch__btn--close" type="button" data-fetch-act="close" aria-label="<?= $this->t('Fermer la fenêtre') ?>" title="<?= $this->t('Fermer') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button>
+                        <button class="fetch__btn fetch__btn--min" type="button" data-fetch-act="min" aria-label="<?= $this->t('Réduire la fenêtre') ?>" title="<?= $this->t('Réduire') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h6"/></svg></button>
+                        <button class="fetch__btn fetch__btn--full" type="button" data-fetch-act="full" aria-label="<?= $this->t('Fenêtre en plein écran') ?>" title="<?= $this->t('Plein écran') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.2 6.8V3.2h3.6zM8.8 5.2v3.6H5.2z" fill="currentColor" stroke="none"/></svg></button>
                     </span>
-                    <em>raphael@homelab: ~</em>
+                    <em><?= $this->t('Assistant de Raphaël') ?></em>
                 </div>
-                <div class="fetch__body">
-                    <p class="fetch__cmd"><?= $prompt ?>neofetch</p>
-                    <div class="fetch__out">
+                <div class="fetch__body chat">
+                    <div class="fetch__head">
                         <div class="fetch__logo" aria-hidden="true"><span></span><span></span></div>
-                        <div class="fetch__info">
-                            <p class="fetch__host"><span>raphael</span>@<span>homelab</span></p>
-                            <p class="fetch__rule" aria-hidden="true">---------------</p>
-                            <dl class="fetch__list">
-                                <?php foreach ($specs as $i => [$key, $value]): ?>
-                                    <div class="fetch__row" style="--row: <?= $i ?>"><dt><?= $this->e($key) ?></dt><dd><?= $this->e($value) ?></dd></div>
-                                <?php endforeach; ?>
-                            </dl>
-                            <p class="fetch__colors" aria-hidden="true"><?php for ($c = 0; $c < 8; $c++): ?><i></i><?php endfor; ?></p>
+                        <canvas class="fetch__water" aria-hidden="true" data-water></canvas>
+                        <p class="fetch__name">Raphaël Jacquis</p>
+                        <p class="fetch__model"><?= $this->t('Étudiant BTS SIO SLAM') ?></p>
+                    </div>
+                    <div class="chat__log" aria-live="polite" data-fetch-log>
+                        <div class="chat__msg chat__msg--bot">
+                            <span class="chat__avatar" aria-hidden="true"><?= $this->partial('partials/butterfly') ?></span>
+                            <p><?= $this->t("Bonjour, je suis l'assistant de Raphaël. Pour l'instant, je ne connais que quelques réponses : mon vrai modèle tournera bientôt en local, sur ses serveurs.") ?></p>
                         </div>
                     </div>
-                    <div class="fetch__log" aria-live="polite" data-fetch-log></div>
-                    <form class="fetch__cmd fetch__end" data-fetch-form>
-                        <span class="fetch__prompt"><?= $prompt ?></span>
-                        <span class="fetch__field">
-                            <label class="sr-only" for="fetch-input"><?= $this->t('Écrire une commande') ?></label>
-                            <input class="fetch__input" id="fetch-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" data-fetch-input>
-                            <span class="apt__caret" aria-hidden="true"></span>
-                        </span>
+                    <div class="chat__chips">
+                        <?php foreach ($chips as [$question, $answer]): ?>
+                            <button class="chat__chip" type="button" data-ask="<?= $this->e($question) ?>" data-answer="<?= $this->e($answer) ?>"><?= $this->e($question) ?></button>
+                        <?php endforeach; ?>
+                    </div>
+                    <form class="fetch__ask" data-fetch-form>
+                        <label class="sr-only" for="fetch-input"><?= $this->t('Poser une question') ?></label>
+                        <input class="fetch__input" id="fetch-input" type="text" autocomplete="off" spellcheck="false" maxlength="200" placeholder="<?= $this->t('Écrivez votre question…') ?>" data-fetch-input>
+                        <button class="chat__send" type="submit" aria-label="<?= $this->t('Envoyer') ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></button>
                     </form>
+                    <p class="chat__note"><?= $this->t('Bientôt propulsé par une IA hébergée sur les serveurs de Raphaël.') ?></p>
                 </div>
             </div>
-            <button class="fetch-reopen" type="button" data-fetch-reopen hidden>
-                <span aria-hidden="true">&gt;_</span> <?= $this->t('Rouvrir le terminal') ?>
-            </button>
+            <button class="fetch-reopen" type="button" data-fetch-reopen hidden><?= $this->t("Rouvrir l'assistant") ?></button>
         </div>
 
         <?php

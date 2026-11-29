@@ -70,7 +70,6 @@ return [
     'Qui je suis ?'                            => 'Who am I?',
     "En 2019 j'ai monté mon premier PC. Depuis, l'informatique est devenue une passion. Elle m'a amené au <em>développement</em> et me pousse aujourd'hui vers l'<em>administration systèmes et réseaux</em>. Chez moi tourne un homelab avec NAS, OPNsense, Proxmox. À côté, un PC pensé pour l'<em>OPSEC</em>, dont j'ai retiré les puces à risque. Il démarre sous Kicksecure, chiffre ses données avec VeraCrypt, sort sur Internet par Mullvad."
         => "In 2019 I built my first PC. Since then, computing has become a passion. It led me to <em>development</em> and today pushes me towards <em>systems and network administration</em>. At home I run a homelab with a NAS, OPNsense, Proxmox. Next to it sits a PC built for <em>OPSEC</em>, stripped of its risky chips. It boots Kicksecure, encrypts its data with VeraCrypt, reaches the Internet through Mullvad.",
-    "Aujourd'hui"                              => 'Today',
     "<em>Deux applications livrées</em> de bout en bout, de la base MySQL à la mise en production sur mon VPS. Prochaine étape, <em>une alternance</em> pour passer de l'autre côté du serveur."
         => '<em>Two applications delivered</em> end to end, from the MySQL database to production on my own VPS. Next step, <em>a work-study position</em> to move to the other side of the server.',
     'Le cap'                                   => "Where I'm headed",
@@ -331,23 +330,30 @@ return [
     'élément'      => 'item',         'éléments'      => 'items',
 
     // Accueil : la fiche système
-    'Formation'                                => 'Education',
-    'BTS SIO, option SLAM'                     => 'BTS SIO, SLAM track',
-    'Deux applications livrées, de la base MySQL à la mise en production sur mon VPS' => 'Two applications shipped, from the MySQL database to production on my VPS',
-    'Cherche'                                  => 'Looking for',
-    'Une alternance à Bordeaux, rentrée 2027'  => 'A work-study position in Bordeaux, September 2027',
-    'depuis 2019, mon premier PC monté'        => 'since 2019, when I built my first PC',
-    'Basé à'                                   => 'Based in',
-    'Objectif'                                 => 'Goal',
-    'TOEIC, certification Cisco CCNA'          => 'TOEIC, Cisco CCNA certification',
-    'Devenir administrateur systèmes et réseaux' => 'Becoming a systems and network administrator',
-    'Un LLM hébergé en local sur mes serveurs sera bientôt disponible ici.' => 'A locally hosted LLM, running on my own servers, will be available here soon.',
-    'Réduire la console'                       => 'Minimise the console',
     'Réduire'                                  => 'Minimise',
-    'Console en plein écran'                   => 'Full-screen console',
     'Plein écran'                              => 'Full screen',
-    'Écrire une commande'                      => 'Type a command',
-    'Fermer la console'                        => 'Close the console',
     'Fermer'                                   => 'Close',
-    'Rouvrir le terminal'                      => 'Reopen the terminal',
+    'Fermer la fenêtre'                        => 'Close the window',
+    'Réduire la fenêtre'                       => 'Minimise the window',
+    'Fenêtre en plein écran'                   => 'Full-screen window',
+    'Poser une question'                       => 'Ask a question',
+    'Assistant de Raphaël'                     => "Raphaël's assistant",
+    "Bonjour, je suis l'assistant de Raphaël. Pour l'instant, je ne connais que quelques réponses : mon vrai modèle tournera bientôt en local, sur ses serveurs."
+        => "Hi, I'm Raphaël's assistant. For now I only know a few answers: my real model will soon run locally, on his own servers.",
+    'Ses projets ?'                            => 'His projects?',
+    'Il prépare quoi ?'                        => "What is he working towards?",
+    'Le TOEIC et la certification Cisco CCNA.' => 'The TOEIC and the Cisco CCNA certification.',
+    'Il cherche quoi ?'                        => 'What is he looking for?',
+    'Une alternance en administration systèmes et réseaux, à Bordeaux, pour la rentrée 2027.'
+        => 'A work-study position in systems and network administration, in Bordeaux, starting September 2027.',
+    'Le contacter ?'                           => 'How to reach him?',
+    'Par mail, à {email}.'                     => 'By email, at {email}.',
+    'Écrivez votre question…'                  => 'Type your question…',
+    'Envoyer'                                  => 'Send',
+    "Rouvrir l'assistant"                      => 'Reopen the assistant',
+    'Je ne sais pas encore répondre à ça : mon vrai modèle, hébergé en local sur les serveurs de Raphaël, arrive bientôt.'
+        => "I can't answer that yet: my real model, hosted locally on Raphaël's servers, is coming soon.",
+    "Des applications web, dont une en Symfony, une application C# avec son API REST et des scripts d'automatisation en PowerShell. Il gère aussi des parcs informatiques avec Active Directory et GLPI, et fait tourner un homelab sous Proxmox. Le détail est dans la rubrique Projets."
+        => 'Web apps, one of them in Symfony, a C# app with its REST API and PowerShell automation scripts. He also manages IT fleets with Active Directory and GLPI, and runs a Proxmox homelab. The details are in the Projects section.',
+    'Bientôt propulsé par une IA hébergée sur les serveurs de Raphaël.' => "Soon powered by an AI hosted on Raphaël's own servers.",
 ];
