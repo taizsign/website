@@ -100,7 +100,6 @@ $letters = function (string $word, int $offset = 0): string {
                 <div class="fetch__body chat">
                     <div class="fetch__head">
                         <div class="fetch__logo" aria-hidden="true"><span></span><span></span></div>
-                        <canvas class="fetch__water" aria-hidden="true" data-water></canvas>
                         <p class="fetch__name">Raphaël Jacquis</p>
                         <p class="fetch__model"><?= $this->t('Étudiant BTS SIO SLAM') ?></p>
                     </div>

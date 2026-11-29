@@ -1962,10 +1962,7 @@ button.foot__handle { cursor: copy; }
 
 /* l'en-tête, façon « À propos de ce Mac » : le papillon en points de la trame, le nom, le « modèle » */
 .fetch__head { display: grid; justify-items: center; text-align: center; padding: 6px 0 16px; margin-bottom: 14px; border-bottom: 1px solid rgba(13, 13, 16, .08); }
-.fetch__logo { position: relative; z-index: 1; width: 76px; aspect-ratio: 44 / 38; animation: hover-water 3.6s ease-in-out infinite; }
-/* le papillon plane au-dessus d'un léger courant d'eau, dessiné en points de la trame (fetch.js) */
-@keyframes hover-water { 50% { transform: translateY(-5px); } }
-.fetch__water { display: block; width: calc(100% + 2 * clamp(16px, 2.4vw, 26px)); height: 46px; margin: -10px calc(-1 * clamp(16px, 2.4vw, 26px)) 8px; }
+.fetch__logo { position: relative; width: 76px; aspect-ratio: 44 / 38; margin-bottom: 12px; }
 .fetch__logo span { position: absolute; inset: 0; transform-origin: 50% 50%; animation: fetch-flap 7s ease-in-out 2s infinite;
     background: radial-gradient(circle, var(--violet) 1.5px, transparent 1.9px) 0 0 / 5.5px 5.5px;
     -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -21 44 38'%3E%3Cpath d='M-1 -2C-6 -18-21 -19-20 -9C-19 -2-9 1-1 0ZM1 -2C6 -18 21 -19 20 -9C19 -2 9 1 1 0Z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -21 44 38'%3E%3Cpath d='M-1 -2C-6 -18-21 -19-20 -9C-19 -2-9 1-1 0ZM1 -2C6 -18 21 -19 20 -9C19 -2 9 1 1 0Z'/%3E%3C/svg%3E") center / contain no-repeat; }

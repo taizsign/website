@@ -4,52 +4,9 @@
  * et lui parler. Les questions toutes prêtes ont une réponse préparée ; les autres reçoivent
  * l'annonce du vrai modèle, bientôt hébergé sur mes serveurs. « clear » vide la conversation.
  */
-/* Le courant d'eau sous le papillon : une bande de points de la trame ; sous une surface qui ondule
-   et avance, les points brillent au passage des vagues et s'estompent en profondeur. */
-function initWater(canvas) {
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const css = getComputedStyle(document.documentElement);
-    const hex = (v, d) => (css.getPropertyValue(v).trim() || d).slice(1);
-    const rgb = (h) => [16, 8, 0].map((s) => (parseInt(h, 16) >> s) & 255).join(',');
-    const deep = rgb(hex('--violet', '#6a2ee0')), light = rgb(hex('--violet-light', '#d9cdfb'));
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const STEP = 6;
-    let w = 0, h = 0, raf = 0, visible = false;
-
-    const resize = () => {
-        const dpr = Math.min(devicePixelRatio || 1, 2);
-        w = canvas.clientWidth; h = canvas.clientHeight;
-        canvas.width = w * dpr; canvas.height = h * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-    const draw = (t) => {
-        ctx.clearRect(0, 0, w, h);
-        for (let x = STEP / 2; x < w; x += STEP) {
-            const edge = Math.min(1, x / 60, (w - x) / 60);
-            const surface = h * 0.42 + Math.sin(x * 0.034 - t * 1.5) * 4 + Math.sin(x * 0.012 + t * 0.8) * 3;
-            for (let y = STEP / 2; y < h; y += STEP) {
-                if (y < surface) continue;
-                const depth = (y - surface) / (h - surface + 1);
-                const glint = 0.5 + 0.5 * Math.sin(x * 0.05 - t * 2.2 + y * 0.35);
-                const r = 0.5 + 1.2 * (1 - depth) * (0.55 + 0.45 * glint);
-                const a = edge * (1 - depth * 0.7) * (0.35 + 0.5 * glint);
-                ctx.fillStyle = `rgba(${glint > 0.75 && depth < 0.3 ? deep : light},${a.toFixed(3)})`;
-                ctx.beginPath();
-                ctx.arc(x, y, r, 0, Math.PI * 2);
-                ctx.fill();
-            }
-        }
-    };
-    const loop = (now) => { raf = 0; draw(now / 1000); if (visible && !reduce) raf = requestAnimationFrame(loop); };
-    new ResizeObserver(() => { resize(); draw(performance.now() / 1000); }).observe(canvas);
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !reduce && !raf) raf = requestAnimationFrame(loop); }).observe(canvas);
-}
-
 export function initFetchConsole() {
     const term = document.querySelector('[data-fetch]');
     if (!term) return;
-    initWater(term.querySelector('[data-water]'));
     const bar = term.querySelector('[data-fetch-bar]');
     const form = term.querySelector('[data-fetch-form]');
     const input = term.querySelector('[data-fetch-input]');

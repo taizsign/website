@@ -162,7 +162,9 @@ export function initHero(section) {
         const lastLetter = section.querySelector('.hero__title > span:nth-child(2) .ch:last-of-type');
         const offer = section.querySelector('.hero__offer');
         const buttons = [...section.querySelectorAll('.hero__actions .btn')].filter((b) => b.offsetParent);
-        const barLine = bar ? rect(bar).bottom - cr.top + 24 : 0;
+        // la barre est fixe à l'écran : on prend sa place quand la page est tout en haut, pas là où elle est
+        // à cet instant (page défilée, barre cachée), sinon la main se croit à l'étroit et rapetisse
+        const barLine = bar ? bar.offsetHeight - (cr.top + scrollY) + 24 : 0;
         const metaLine = meta ? rect(meta).bottom - cr.top + 6 : 0;
         const factsEnd = facts ? rect(facts).right - cr.left + 10 : -1e9;
         const em = title ? parseFloat(getComputedStyle(title).fontSize) : 0;
