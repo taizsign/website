@@ -13,6 +13,20 @@
     unicode-range: U+003B;
 }
 @font-face {
+    font-family: "Newsreader";
+    src: url("../fonts/newsreader-latin.woff2") format("woff2");
+    font-weight: 300 600;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Newsreader";
+    src: url("../fonts/newsreader-latin-ext.woff2") format("woff2");
+    font-weight: 300 600;
+    font-display: swap;
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
     font-family: "Mona Sans";
     src: url("../fonts/mona-sans-latin.woff2") format("woff2");
     font-weight: 200 900;
@@ -1914,7 +1928,12 @@ button.foot__handle { cursor: copy; }
 
 /* « Qui je suis » : le texte à gauche, la fiche système à droite (façon neofetch) */
 .about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(40px, 6vw, 112px); align-items: start; }
-.about .statement { margin-bottom: 0; max-width: 34ch; }
+.about .statement {
+    margin-bottom: 0; max-width: 32ch;
+    /* une serif de lecture, pour la voix personnelle ; le reste du site reste en Mona Sans */
+    font-family: "Newsreader", Georgia, serif; font-optical-sizing: auto; font-weight: 400;
+    font-size: clamp(22px, 2.35vw, 34px); line-height: 1.28; letter-spacing: -.012em;
+}
 .fetch { align-self: start; }
 .fetch__body { padding: 18px clamp(16px, 2vw, 24px) 20px; font-family: var(--mono); font-size: 13px; line-height: 1.6; }
 .fetch__cmd { margin: 0; color: #e6e6ec; }
@@ -1963,6 +1982,61 @@ button.foot__handle { cursor: copy; }
 @media (prefers-reduced-motion: reduce) {
     .js .fetch[data-reveal] .fetch__row dt, .js .fetch[data-reveal] .fetch__row dd, .js .fetch[data-reveal] .fetch__colors { opacity: 1; transform: none; }
 }
+
+/* la console de « Qui je suis » : déplaçable, réductible, plein écran, et on y écrit (fetch.js) */
+.fetch { position: relative; }
+.fetch__bar { user-select: none; }
+.js .fetch__bar { cursor: grab; }
+.fetch.is-dragging { z-index: 40; box-shadow: 14px 14px 0 var(--violet-tint); }
+.fetch.is-dragging .fetch__bar { cursor: grabbing; }
+.fetch.is-moved { z-index: 30; }
+/* une fenêtre macOS : coins arrondis, barre de titre au titre centré, les trois feux */
+.fetch.term { border-radius: 10px; overflow: hidden; border-color: #2c2c33; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .6), 10px 10px 0 var(--violet-tint); }
+.fetch__bar { position: relative; justify-content: flex-start; height: 36px; padding: 0 12px; background: linear-gradient(#2a2a30, #222227); border-bottom-color: #111114; }
+.fetch__bar em { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; color: #9a9aa8; white-space: nowrap; }
+.fetch__bar .fetch__lights { display: flex; gap: 8px; position: relative; z-index: 1; width: auto; height: auto; background: none; }
+.fetch__btn {
+    display: grid; place-items: center; width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+    box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .25); color: rgba(0, 0, 0, .55);
+}
+.fetch__btn svg { width: 8px; height: 8px; opacity: 0; transition: opacity .12s; }
+.fetch__lights:hover .fetch__btn svg, .fetch__btn:focus-visible svg { opacity: 1; }
+.fetch__btn:focus-visible { outline: 2px solid var(--violet-light); outline-offset: 2px; }
+.fetch__btn:active { filter: brightness(.82); }
+.fetch__btn--close { background: #ff5f57; }
+.fetch__btn--min { background: #febc2e; }
+.fetch__btn--full { background: #28c840; }
+.fetch.is-full { border-radius: 12px; }
+/* fermée, la console laisse un petit bouton pour revenir */
+.fetch.is-closed { display: none; }
+.fetch-reopen {
+    justify-self: start; align-self: start; display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border: 1px solid #2c2c33; border-radius: 10px; background: var(--dark); color: #e6e6ec; cursor: pointer;
+    font: 500 13px/1 var(--mono); box-shadow: 6px 6px 0 var(--violet-tint); transition: transform .2s var(--spring);
+}
+.fetch-reopen:hover { transform: translateY(-2px); }
+.fetch-reopen span { color: var(--violet-light); }
+.fetch.is-min .fetch__body { display: none; }
+.fetch.is-full {
+    align-self: stretch; justify-self: stretch;
+    position: fixed; inset: clamp(12px, 4vh, 48px) clamp(12px, 4vw, 72px); z-index: 120;
+    display: flex; flex-direction: column; transform: none !important; box-shadow: 0 0 0 100vmax rgba(13, 13, 16, .45);
+}
+.fetch.is-full .fetch__body { flex: 1; overflow-y: auto; }
+.fetch__log { margin-top: 4px; }
+.fetch:not(.is-full) .fetch__log { max-height: 220px; overflow-y: auto; }
+.fetch__log p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: #e6e6ec; }
+.fetch__log .fetch__reply { color: var(--violet-light); margin-bottom: 6px; }
+.fetch__end { display: flex; align-items: baseline; gap: 0; }
+.fetch__prompt { flex: none; white-space: pre; }
+.fetch__field { position: relative; flex: 1; min-width: 0; }
+.fetch__input {
+    width: 100%; padding: 0; border: 0; outline: none; background: none;
+    font: inherit; color: #e6e6ec; caret-color: var(--violet-light);
+}
+.fetch__field .apt__caret { position: absolute; left: 0; top: .25em; pointer-events: none; }
+.fetch__field:focus-within .apt__caret, .fetch__field.has-text .apt__caret { display: none; }
+.fetch__end:focus-within { outline: 1px dashed #4a4a56; outline-offset: 4px; }
 
 /* Mouvement des sections (motion.js) : un seul geste par section, tiré de son contenu */
 

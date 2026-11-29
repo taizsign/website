@@ -86,14 +86,22 @@ $letters = function (string $word, int $offset = 0): string {
                 [$this->t('Formation'), $this->t('BTS SIO, option SLAM')],
                 [$this->t("Aujourd'hui"), $this->t('Deux applications livrées, de la base MySQL à la mise en production sur mon VPS')],
                 ['Homelab', 'NAS, OPNsense, Proxmox'],
-                [$this->t('Poste'), 'Kicksecure, VeraCrypt, Mullvad'],
-                [$this->t('Objectif'), $this->t('Une équipe qui gère un vrai parc : Windows Server, Linux, réseau Cisco')],
+                [$this->t('Objectif'), $this->t('Devenir administrateur systèmes et réseaux')],
                 [$this->t('À côté'), $this->t('TOEIC, certification Cisco CCNA')],
                 [$this->t('Cherche'), $this->t('Une alternance à Bordeaux, rentrée 2027')],
+                ['Contact', $site['email']],
             ];
             ?>
-            <div class="term fetch" data-reveal>
-                <div class="term__bar"><span></span><span></span><span></span><em>raphael@homelab: ~</em></div>
+            <!-- une vraie console : on la déplace par sa barre, on la réduit, on la met en plein écran, on écrit dedans (fetch.js) -->
+            <div class="term fetch" data-reveal data-fetch data-reply="<?= $this->e($this->t('Un LLM hébergé en local sur mes serveurs sera bientôt disponible ici.')) ?>">
+                <div class="term__bar fetch__bar" data-fetch-bar>
+                    <span class="fetch__lights">
+                        <button class="fetch__btn fetch__btn--close" type="button" data-fetch-act="close" aria-label="<?= $this->t('Fermer la console') ?>" title="<?= $this->t('Fermer') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.5 3.5l5 5M8.5 3.5l-5 5"/></svg></button>
+                        <button class="fetch__btn fetch__btn--min" type="button" data-fetch-act="min" aria-label="<?= $this->t('Réduire la console') ?>" title="<?= $this->t('Réduire') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3 6h6"/></svg></button>
+                        <button class="fetch__btn fetch__btn--full" type="button" data-fetch-act="full" aria-label="<?= $this->t('Console en plein écran') ?>" title="<?= $this->t('Plein écran') ?>"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M3.2 6.8V3.2h3.6zM8.8 5.2v3.6H5.2z" fill="currentColor" stroke="none"/></svg></button>
+                    </span>
+                    <em>raphael@homelab: ~</em>
+                </div>
                 <div class="fetch__body">
                     <p class="fetch__cmd"><?= $prompt ?>neofetch</p>
                     <div class="fetch__out">
@@ -109,9 +117,20 @@ $letters = function (string $word, int $offset = 0): string {
                             <p class="fetch__colors" aria-hidden="true"><?php for ($c = 0; $c < 8; $c++): ?><i></i><?php endfor; ?></p>
                         </div>
                     </div>
-                    <p class="fetch__cmd fetch__end"><?= $prompt ?><span class="apt__caret" aria-hidden="true"></span></p>
+                    <div class="fetch__log" aria-live="polite" data-fetch-log></div>
+                    <form class="fetch__cmd fetch__end" data-fetch-form>
+                        <span class="fetch__prompt"><?= $prompt ?></span>
+                        <span class="fetch__field">
+                            <label class="sr-only" for="fetch-input"><?= $this->t('Écrire une commande') ?></label>
+                            <input class="fetch__input" id="fetch-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="200" data-fetch-input>
+                            <span class="apt__caret" aria-hidden="true"></span>
+                        </span>
+                    </form>
                 </div>
             </div>
+            <button class="fetch-reopen" type="button" data-fetch-reopen hidden>
+                <span aria-hidden="true">&gt;_</span> <?= $this->t('Rouvrir le terminal') ?>
+            </button>
         </div>
 
         <?php

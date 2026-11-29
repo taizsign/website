@@ -9,7 +9,7 @@ return [
     'title'        => 'Raphaël Jacquis | Portfolio BTS SIO, systèmes et réseaux',
     'description'  => 'Portfolio de Raphaël Jacquis, étudiant en BTS SIO SLAM. Je recherche une alternance en administration systèmes et réseaux à Bordeaux pour la rentrée 2027.',
     'url'          => 'https://raphael-jacquis.fr',
-    'email'        => 'raphaelpv@protonmail.com',
+    'email'        => 'contact@raphael-jacquis.fr',
     'github'       => 'https://github.com/taizsign',
     'github_user'  => 'taizsign',
     'location'     => 'Besançon, France',
