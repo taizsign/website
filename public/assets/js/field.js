@@ -24,7 +24,7 @@ export function initField(canvas) {
 
     function resize() {
         dpr = Math.min(devicePixelRatio || 1, 2);
-        W = innerWidth; H = innerHeight;
+        W = canvas.clientWidth; H = canvas.clientHeight;
         if (!W || !H) return; // fenêtre sans taille (onglet caché au chargement) : on attendra le prochain resize
         canvas.width = W * dpr; canvas.height = H * dpr;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
