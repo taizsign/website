@@ -70,23 +70,48 @@ $letters = function (string $word, int $offset = 0): string {
     <div class="wrap">
         <?= $this->rule($this->t('Qui je suis ?')) ?>
 
-        <p class="statement" data-reveal data-read>
-            <?= $this->t("En 2019 j'ai monté mon premier PC. Depuis, l'informatique est devenue une passion. Elle m'a amené au <em>développement</em> et me pousse aujourd'hui vers l'<em>administration systèmes et réseaux</em>. Chez moi tourne un homelab avec NAS, OPNsense, Proxmox. À côté, un PC pensé pour l'<em>OPSEC</em>, dont j'ai retiré les puces à risque. Il démarre sous Kicksecure, chiffre ses données avec VeraCrypt, sort sur Internet par Mullvad.") ?>
-        </p>
+        <div class="about">
+            <div class="about__text">
+            <p class="statement" data-reveal data-read>
+                <?= $this->t("En 2019 j'ai monté mon premier PC. Depuis, l'informatique est devenue une passion. Elle m'a amené au <em>développement</em> et me pousse aujourd'hui vers l'<em>administration systèmes et réseaux</em>. Chez moi tourne un homelab avec NAS, OPNsense, Proxmox. À côté, un PC pensé pour l'<em>OPSEC</em>, dont j'ai retiré les puces à risque. Il démarre sous Kicksecure, chiffre ses données avec VeraCrypt, sort sur Internet par Mullvad.") ?>
+            </p>
+            </div>
 
-        <div class="trio">
-            <article class="trio__item" data-reveal>
-                <p class="trio__key"><?= $this->t("Aujourd'hui") ?></p>
-                <p><?= $this->t("<em>Deux applications livrées</em> de bout en bout, de la base MySQL à la mise en production sur mon VPS. Prochaine étape, <em>une alternance</em> pour passer de l'autre côté du serveur.") ?></p>
-            </article>
-            <article class="trio__item" data-reveal>
-                <p class="trio__key"><?= $this->t('Le cap') ?></p>
-                <p><?= $this->t("Intégrer <em>une équipe qui gère un vrai parc</em>, entre Windows Server, Linux et réseau Cisco, et y apprendre le métier d'administrateur au quotidien.") ?></p>
-            </article>
-            <article class="trio__item" data-reveal>
-                <p class="trio__key"><?= $this->t('À côté') ?></p>
-                <p><?= $this->t('Je répare mon matériel moi-même, <em>soudure</em> comprise. En parallèle, je prépare le <em>TOEIC</em> ainsi que la certification <em>Cisco CCNA</em>.') ?></p>
-            </article>
+            <!-- la fiche système, façon neofetch, dans une vraie fenêtre de terminal : la machine, c'est moi -->
+            <?php
+            $prompt = '<span class="apt__user">raphael@homelab</span>:<span class="apt__path">~</span>$ ';
+            $specs = [
+                ['Uptime', $this->t('depuis 2019, mon premier PC monté')],
+                [$this->t('Basé à'), strtok($site['location'], ',') . ', ' . $this->t('mobile à') . ' ' . $site['mobility']],
+                [$this->t('Formation'), $this->t('BTS SIO, option SLAM')],
+                [$this->t("Aujourd'hui"), $this->t('Deux applications livrées, de la base MySQL à la mise en production sur mon VPS')],
+                ['Homelab', 'NAS, OPNsense, Proxmox'],
+                [$this->t('Poste'), 'Kicksecure, VeraCrypt, Mullvad'],
+                [$this->t('Objectif'), $this->t('Une équipe qui gère un vrai parc : Windows Server, Linux, réseau Cisco')],
+                [$this->t('À côté'), $this->t('TOEIC, certification Cisco CCNA')],
+                [$this->t('Cherche'), $this->t('Une alternance à Bordeaux, rentrée 2027')],
+            ];
+            ?>
+            <div class="term fetch" data-reveal>
+                <div class="term__bar"><span></span><span></span><span></span><em>raphael@homelab: ~</em></div>
+                <div class="fetch__body">
+                    <p class="fetch__cmd"><?= $prompt ?>neofetch</p>
+                    <div class="fetch__out">
+                        <div class="fetch__logo" aria-hidden="true"><span></span><span></span></div>
+                        <div class="fetch__info">
+                            <p class="fetch__host"><span>raphael</span>@<span>homelab</span></p>
+                            <p class="fetch__rule" aria-hidden="true">---------------</p>
+                            <dl class="fetch__list">
+                                <?php foreach ($specs as $i => [$key, $value]): ?>
+                                    <div class="fetch__row" style="--row: <?= $i ?>"><dt><?= $this->e($key) ?></dt><dd><?= $this->e($value) ?></dd></div>
+                                <?php endforeach; ?>
+                            </dl>
+                            <p class="fetch__colors" aria-hidden="true"><?php for ($c = 0; $c < 8; $c++): ?><i></i><?php endfor; ?></p>
+                        </div>
+                    </div>
+                    <p class="fetch__cmd fetch__end"><?= $prompt ?><span class="apt__caret" aria-hidden="true"></span></p>
+                </div>
+            </div>
         </div>
 
         <?php

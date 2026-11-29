@@ -330,4 +330,16 @@ return [
     'technologie'  => 'technology',   'technologies'  => 'technologies',
     'élément'      => 'item',         'éléments'      => 'items',
 
+    // Accueil : la fiche système
+    'Formation'                                => 'Education',
+    'BTS SIO, option SLAM'                     => 'BTS SIO, SLAM track',
+    'Deux applications livrées, de la base MySQL à la mise en production sur mon VPS' => 'Two applications shipped, from the MySQL database to production on my VPS',
+    'Une équipe qui gère un vrai parc : Windows Server, Linux, réseau Cisco' => 'A team running a real fleet: Windows Server, Linux, Cisco networking',
+    'Cherche'                                  => 'Looking for',
+    'Une alternance à Bordeaux, rentrée 2027'  => 'A work-study position in Bordeaux, September 2027',
+    'depuis 2019, mon premier PC monté'        => 'since 2019, when I built my first PC',
+    'Basé à'                                   => 'Based in',
+    'Poste'                                    => 'Workstation',
+    'Objectif'                                 => 'Goal',
+    'TOEIC, certification Cisco CCNA'          => 'TOEIC, Cisco CCNA certification',
 ];
