@@ -3,6 +3,15 @@
    Une page blanche, une trame de points violets, deux polices.
    ========================================================================== */
 
+/* l'ancien point-virgule (Inter Tight), gardé pour les titres seulement : le fichier ne se charge
+   que si ce caractère est affiché dans cette police */
+@font-face {
+    font-family: "Inter Tight";
+    src: url("../fonts/inter-tight-latin.woff2") format("woff2");
+    font-weight: 400 600;
+    font-display: swap;
+    unicode-range: U+003B;
+}
 @font-face {
     font-family: "Mona Sans";
     src: url("../fonts/mona-sans-latin.woff2") format("woff2");
@@ -547,6 +556,7 @@ a.lang__flag:hover img, a.lang__flag:focus-visible img {
 .hero__title .ch { display: inline-block; animation: ch-rise .9s var(--ease-out) backwards; animation-delay: calc(.15s + var(--i) * 55ms); }
 @keyframes ch-rise { from { transform: translateY(.3em); opacity: 0; filter: blur(8px); } }
 .hero__semi {
+    font-family: "Inter Tight", var(--sans); font-stretch: 100%; font-weight: 600;
     display: inline-block; color: var(--violet); transform-origin: 50% 85%;
     animation: semi-in .8s var(--spring) 1.05s backwards, semi-beat 5s ease-in-out 3s infinite;
 }
@@ -589,6 +599,8 @@ a.lang__flag:hover img, a.lang__flag:focus-visible img {
 @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(15px); opacity: 0; } 100% { opacity: 0; } }
 @keyframes cue-float { 50% { transform: translateY(5px); } }
 @media (prefers-reduced-motion: reduce) { .hero__scroll, .hero__scroll span { animation: none; } }
+/* entre les sections, le témoin pour descendre a sa place en bas de la section */
+.section:has(> .hero__scroll) { padding-bottom: clamp(108px, 10vw, 150px); }
 
 /* la flèche dessinée qui part sous le J et pointe l'indicateur, au bout de 7 secondes (extras.js) */
 .nudge {
@@ -849,7 +861,7 @@ html.is-gated, html.is-gated body { overflow: hidden; }
 .project__link:hover .project__title { transform: translateX(8px); }
 .project__tagline { font-size: 18px; color: var(--ink-2); max-width: 40ch; margin-bottom: 24px; text-wrap: pretty; }
 /* le point-virgule violet des titres de rubrique, comme après « Raphaël Jacquis » */
-.title-semi { display: inline-block; margin-left: .02em; color: var(--violet); transform-origin: 50% 85%; animation: semi-in .8s var(--spring) .45s backwards; }
+.title-semi { font-family: "Inter Tight", var(--sans); font-stretch: 100%; display: inline-block; margin-left: .02em; color: var(--violet); transform-origin: 50% 85%; animation: semi-in .8s var(--spring) .45s backwards; }
 @media (prefers-reduced-motion: reduce) { .title-semi { animation: none; } }
 
 /* toute la fiche est le lien : au survol elle se teinte, et « Lire le dossier » apparaît sur le schéma */

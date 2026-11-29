@@ -97,7 +97,7 @@ $letters = function (string $word, int $offset = 0): string {
             ['technologies', $this->t('outils et technologies dans mes {n} projets', ['n' => count($projects)]), 'SELECT COUNT(*) FROM technology'],
         ];
         ?>
-        <dl class="figures" data-reveal data-odometer>
+        <dl class="figures" data-reveal>
             <?php foreach ($rows as [$key, $label, $query]): ?>
                 <div class="figure">
                     <dt>
@@ -118,6 +118,7 @@ $letters = function (string $word, int $offset = 0): string {
         </dl>
         <p class="figures__note" data-reveal><?= $this->t('Ces chiffres sortent de la base SQLite qui fait tourner ce site.') ?> <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences →') ?></a></p>
     </div>
+    <a class="hero__scroll" href="#projets" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (02) Projets -->
@@ -130,6 +131,7 @@ $letters = function (string $word, int $offset = 0): string {
 
         <?= $this->partial('partials/project-list', ['projects' => $projects]) ?>
     </div>
+    <a class="hero__scroll" href="#cap" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (03) Le cap -->
@@ -165,4 +167,5 @@ $letters = function (string $word, int $offset = 0): string {
             </div>
         </div>
     </div>
+    <a class="hero__scroll" href="#contact" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
