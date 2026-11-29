@@ -15,7 +15,6 @@ return [
     'location'     => 'Besançon, France',
     'mobility'     => 'Bordeaux',  // ville où je cherche l'alternance, affichée sur l'accueil
     'discord'      => 'taizxyz',
-    'heading'      => 'Futur administrateur systèmes, réseaux & BDD',  // en haut à droite de l'accueil
 
     // Affiche le détail des erreurs. Activé automatiquement avec « php -S » (développement).
     'debug' => PHP_SAPI === 'cli-server' || getenv('APP_DEBUG') === '1',

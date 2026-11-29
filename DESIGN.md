@@ -1,0 +1,360 @@
+---
+name: raphael-jacquis.fr
+description: Le carnet à points d'un futur administrateur systèmes et réseaux, une page blanche annotée au surligneur violet.
+colors:
+  bg: "#ffffff"
+  paper: "#f7f6fa"
+  ink: "#0d0d10"
+  ink-2: "#34343c"
+  muted: "#5d5d68"
+  faint: "#6b6b77"
+  line: "#e6e5ec"
+  line-strong: "#cfcdd8"
+  violet: "#6a2ee0"
+  violet-light: "#d9cdfb"
+  violet-tint: "#f3effe"
+  violet-ink: "#4a1fa8"
+  violet-night: "#b79bff"
+  dark: "#0d0d10"
+  dark-2: "#17171c"
+  dark-line: "#2a2a33"
+  dark-muted: "#9a9aa8"
+  signal-up: "#1fb36b"
+  signal-down: "#e5484d"
+  amber-night: "#ffb15c"
+typography:
+  display:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(64px, 10.5vw, 200px)"
+    fontWeight: 600
+    lineHeight: 0.86
+    letterSpacing: "-0.065em"
+  headline-page:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(56px, 11vw, 168px)"
+    fontWeight: 600
+    lineHeight: 0.88
+    letterSpacing: "-0.065em"
+  headline:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(36px, 5.2vw, 76px)"
+    fontWeight: 600
+    lineHeight: 0.95
+    letterSpacing: "-0.05em"
+  title:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(20px, 1.8vw, 26px)"
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: "-0.025em"
+  statement:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(19.5px, 2.12vw, 30.5px)"
+    fontWeight: 400
+    lineHeight: 1.32
+    letterSpacing: "-0.018em"
+  lead:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "clamp(18px, 1.45vw, 21px)"
+    fontWeight: 400
+    lineHeight: 1.55
+  body:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
+    fontFeature: '"ss01", "cv11"'
+  rule:
+    fontFamily: "Inter Tight, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "15px"
+    fontWeight: 500
+    lineHeight: 1.35
+    letterSpacing: "-0.01em"
+  label:
+    fontFamily: "JetBrains Mono, ui-monospace, Cascadia Mono, Consolas, monospace"
+    fontSize: "12px"
+    fontWeight: 400
+    letterSpacing: "0.14em"
+  code:
+    fontFamily: "JetBrains Mono, ui-monospace, Cascadia Mono, Consolas, monospace"
+    fontSize: "13.5px"
+    fontWeight: 400
+    lineHeight: 1.7
+rounded:
+  none: "0px"
+  sm: "3px"
+  md: "6px"
+  pill: "999px"
+spacing:
+  gutter: "clamp(20px, 6vw, 96px)"
+  section: "clamp(72px, 9vw, 136px)"
+  section-tight: "clamp(32px, 4vw, 56px)"
+  section-head: "clamp(36px, 5vw, 64px)"
+components:
+  button-primary:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.bg}"
+    rounded: "{rounded.pill}"
+    padding: "0 24px"
+    height: "48px"
+  button-primary-hover:
+    backgroundColor: "{colors.violet}"
+    textColor: "{colors.bg}"
+  button-ghost:
+    backgroundColor: "rgba(255, 255, 255, 0.75)"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 24px"
+    height: "48px"
+  button-bar:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.bg}"
+    rounded: "{rounded.pill}"
+    padding: "0 20px"
+    height: "40px"
+  input-search:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "0 14px 0 16px"
+    height: "52px"
+  console:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+  gate:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "clamp(28px, 4vw, 44px)"
+    width: "min(560px, 100%)"
+  popover-dark:
+    backgroundColor: "{colors.dark}"
+    textColor: "#e9e9ef"
+    rounded: "{rounded.none}"
+    padding: "16px 18px 18px"
+    width: "min(440px, 86vw)"
+  code-inline:
+    backgroundColor: "{colors.violet-tint}"
+    textColor: "{colors.violet-ink}"
+    rounded: "{rounded.sm}"
+  section-dark:
+    backgroundColor: "{colors.dark}"
+    textColor: "{colors.bg}"
+---
+
+# Design System: raphael-jacquis.fr
+
+## Overview
+
+**Creative North Star: "Le carnet à points"**
+
+Le site est une page blanche posée sur une trame de points, qu'on annote au surligneur violet. Tout ce qui compte est écrit en grand, en noir, avec des titres serrés. Ce qu'il faut retenir est marqué, comme on passe un stabilo sur une phrase. Ce qui relève du technique (étiquettes, dates, chiffres, code, menu) passe dans une police à chasse fixe, comme une note dans la marge. Le résultat se lit comme une revue bien composée, avec la précision d'une fiche technique.
+
+L'ambiance est **précise, éditoriale et sobre** au premier regard : beaucoup de blanc, un seul accent, des filets fins, aucun décor gratuit. Elle devient **joueuse dans les détails** pour qui explore. Sur l'accueil, des points de la trame quittent leur case pour former la main de La Création d'Adam, dont l'index vient toucher le papillon posé sur le « l » du nom. Le point-virgule après le nom bat comme un cœur, une nuée de papillons s'envole à l'ouverture des rubriques, un filtre de nuit s'allume depuis le logo, un lapin traverse le pied de page. Ces surprises ne gênent jamais la lecture et s'arrêtent quand le visiteur réduit les animations.
+
+Le site refuse les mises en page qui sentent la production d'IA. Sa structure vient de règles éditoriales (intitulés en sommaire, filets d'encre, colonnes de texte) et de données réelles (schémas dessinés par le serveur, console SQL, sondes en direct), pas de grilles de cartes identiques.
+
+**Key Characteristics:**
+- Une page blanche, une trame de points de 12 px, un seul accent violet.
+- Deux voix : Inter Tight pour parler, JetBrains Mono pour annoter.
+- Des titres très grands, serrés, en graisse 600.
+- Des angles droits partout, sauf sur les boutons en pilule.
+- À plat au repos ; seul ce qui flotte porte une ombre nette décalée.
+- Des réactions au survol : un trait se trace, une flèche s'envole, une teinte apparaît.
+- Un seul grand moment par page, fait de la trame elle-même, et de petites surprises animées, toujours désactivables.
+
+## Colors
+
+Une palette d'encre et de papier, réchauffée d'un seul violet saturé qui annote la page.
+
+### Primary
+- **Violet surligneur** (violet) : la seule couleur d'accent. Il marque ce qui compte : point-virgule après les titres, numéros de projet, soulignement du menu actif, trait des liens au survol, LED des services, paquets qui circulent sur les schémas, curseur de la console. Il ne remplit une surface qu'en réponse à une action : bouton principal survolé, étiquette « Lire le dossier », copie réussie, sélection de texte.
+- **Trait de surligneur** (violet-light) : la bande pâle passée sous les mots clés, l'aile basse du papillon, les cadres pointillés des groupes sur les schémas, le début du dégradé de la barre de lecture.
+- **Lavande de marge** (violet-tint) : le lavis pâle des survols, le fond du code en ligne et des nœuds de données, le halo de focus des champs, et l'ombre décalée de tout ce qui flotte.
+- **Encre violette** (violet-ink) : le texte des mots surlignés, du code en ligne et des mots clés SQL de la console.
+- **Violet de nuit** (violet-night) : le violet lisible sur fond sombre (mots clés dans les blocs de code, étoiles dans les bulles sombres).
+
+### Neutral
+- **Page blanche** (bg) : le fond de toutes les pages et des surfaces au repos.
+- **Papier perle** (paper) : les blocs de requête SQL dépliés et la gouttière des numéros de ligne de la console.
+- **Encre de nuit** (ink) : le texte principal, les boutons principaux, les filets qui ouvrent une liste, le contour des nœuds de schéma.
+- **Graphite** (ink-2) : les paragraphes d'accompagnement, les chapeaux, le texte des blocs.
+- **Crayon** (muted) : les informations secondaires, la méta des intitulés, les liens du menu au repos.
+- **Crayon clair** (faint) : les numéros de ligne, les compteurs, les textes d'aide et les indications de source.
+- **Filet** (line) : les séparations entre éléments d'une liste, les bordures calmes.
+- **Filet appuyé** (line-strong) : les contours de champs, les points de conduite des intitulés, le soulignement des liens au repos, les liaisons des schémas.
+- **Nuit d'encre** (dark), **Ardoise** (dark-2), **Filet de nuit** (dark-line), **Gris lune** (dark-muted) : les sections sombres (pied de page, bulles de liste, barres de code), avec leurs surfaces, filets et textes secondaires.
+
+### Signaux
+- **Vert sonde** (signal-up) et **Rouge sonde** (signal-down) : uniquement l'état réel d'un service surveillé (LED, sondes, historique).
+- **Ambre terminal** (amber-night) : uniquement l'interrupteur du filtre de nuit, clin d'œil à l'ancienne version du site.
+- La coloration syntaxique des blocs de code sombres a ses propres teintes ; elles ne sortent jamais de ces blocs.
+
+### Named Rules
+**La règle du surligneur unique.** Le violet est le seul accent. Il souligne, surligne et signale ; il ne devient un aplat qu'en réponse à un geste du visiteur.
+
+**La règle des signaux.** Le vert, le rouge et l'ambre ne décorent jamais. Ils disent l'état d'un service ou d'un interrupteur, rien d'autre.
+
+## Typography
+
+**Display Font:** Inter Tight (avec system-ui, -apple-system, Segoe UI, sans-serif)
+**Body Font:** Inter Tight
+**Label/Mono Font:** JetBrains Mono (avec ui-monospace, Cascadia Mono, Consolas, monospace)
+
+**Character:** Une grotesque resserrée, très grande et très serrée dans les titres, calme dans le texte, accompagnée d'une mono qui annote les marges comme un terminal. Les deux polices sont hébergées par le site, en graisses 400 à 600 pour Inter Tight et 400 à 500 pour JetBrains Mono. Le texte courant active les variantes ss01 et cv11.
+
+### Hierarchy
+- **Display** (600, clamp(64px, 10.5vw, 200px), interligne 0.86) : le nom sur l'accueil, lettre par lettre, suivi du point-virgule violet.
+- **Headline page** (600, clamp(56px, 11vw, 168px), interligne 0.88) : le titre de chaque page intérieure ; la variante longue descend à clamp(44px, 7.4vw, 112px) sur 14 caractères de large.
+- **Headline** (600, clamp(36px, 5.2vw, 76px), interligne 0.95) : titres de section et titres de projet (jusqu'à 84 px), soulignés de violet pour les projets.
+- **Title** (600, clamp(20px, 1.8vw, 26px), interligne 1.15) : titres de bloc, d'axe, d'étape.
+- **Statement** (400, clamp(19.5px, 2.12vw, 30.5px), interligne 1.32) : le grand paragraphe de présentation de l'accueil.
+- **Lead** (400, clamp(18px, 1.45vw, 21px), interligne 1.55) : les chapeaux, en graphite, sur 46 caractères (62 en version large).
+- **Body** (400, 17px, interligne 1.6) : le texte courant, sur 62 à 64 caractères au plus.
+- **Rule** (500, 15px) : l'intitulé de section façon sommaire.
+- **Label** (JetBrains Mono 400, 11.5 à 12.5px, espacement 0.1 à 0.16em, en capitales) : menu, faits de l'accueil, clés des blocs, dates, compteurs, noms de flux.
+- **Code** (JetBrains Mono 400, 13.5px, interligne 1.7) : extraits de code ; le code en ligne descend à 0.86em.
+
+Les gros chiffres (compteurs de l'accueil, numéros de la page Veille) reprennent le gras serré des titres, entre 48 et 104 px.
+
+### Named Rules
+**La règle des deux voix.** Inter Tight parle, JetBrains Mono annote. Aucune troisième police.
+
+**La règle des titres serrés.** Plus un titre est grand, plus il est serré : espacement de -0.05 à -0.065em et interligne sous 1. Le texte courant, lui, n'est jamais resserré.
+
+## Layout
+
+Le contenu tient dans une colonne de 1360 px au plus, centrée, avec des marges latérales fluides (gutter). Une barre fixe de 72 px (64 px sous 900 px) reste transparente au-dessus du héros, devient blanche et dépolie après défilement, et se cache quand on descend. Les sections respirent beaucoup (section), avec une variante resserrée (section-tight) et un espace fixe sous leurs en-têtes (section-head).
+
+La grille change selon le contenu :
+- un partage 4/8, avec un résumé à gauche et le texte à droite ;
+- trois colonnes pour les blocs de l'accueil, les axes de la veille et les flux ;
+- quatre colonnes pour les chiffres, qui passent à deux sous 1100 px ;
+- 5/7 pour une fiche projet, avec le texte à gauche et le schéma à droite ;
+- 7/5 dans le pied de page.
+
+Le texte reste aligné à gauche ; seul le titre de la section Projets de l'accueil est centré.
+
+Le héros de l'accueil occupe tout l'écran et tient en quatre coins : les faits en mono en haut à gauche, la main en haut à droite, le nom en bas à gauche, et en bas à droite, sous la main, l'offre et ses deux boutons, calés sur le bas du nom et alignés à droite sur « Me contacter ». Entre 900 et 1100 px, l'offre passe sous le nom, toujours à droite, en escalier. Sur mobile, tout tient sur une colonne et la main descend du coin en haut à droite vers le nom.
+
+Trois points de rupture : 1100 px (grilles allégées), 900 px (tout passe sur une colonne, le menu devient un burger plein écran aux liens géants), 640 px (derniers ajustements). Sur écran tactile, les étiquettes qui apparaissaient au survol restent visibles et les bulles d'aide disparaissent. Une barre de lecture de 5 px (3 px sur mobile) court le long du bord gauche.
+
+### Named Rules
+**La règle du filet d'encre.** Une liste ou un groupe s'ouvre par un filet noir de 1 px ; ses éléments se séparent par des filets pâles.
+
+## Elevation & Depth
+
+Le système est à plat. La profondeur passe par les filets, les fonds pâles et la trame de points, pas par des ombres. Une seule exception : tout ce qui flotte au-dessus de la page (fenêtre d'avertissement, listes déroulantes, bulles de liste) porte une ombre nette, décalée vers le bas à droite, en lavande de marge, sans aucun flou. Les sections sombres reprennent la trame en points blancs très légers sur fond d'encre.
+
+### Shadow Vocabulary
+- **Ombre de fiche** (`box-shadow: 8px 8px 0 #f3effe`) : listes déroulantes, bulles de liste, panneaux posés au-dessus du contenu.
+- **Ombre de fenêtre** (`box-shadow: 12px 12px 0 #f3effe`) : la fenêtre d'avertissement des pages datées.
+- **Halo de focus** (`box-shadow: 0 0 0 4px #f3effe`) : champ actif, point de progression, jalon en cours (5 à 7 px selon la taille).
+- **Lueur violette** (`box-shadow: 0 8px 22px -8px` violet à 70 %) : sous le bouton principal, seulement au survol ou au focus.
+
+### Named Rules
+**La règle de l'ombre décalée.** À plat au repos. Ce qui flotte porte une ombre nette décalée en lavande, jamais une ombre grise floue.
+
+## Shapes
+
+Les angles sont droits : fiches, champs, console, fenêtres, bulles, cadres de schéma, jalons de frise. Les boutons sont des pilules (pill). De petits arrondis restent tolérés là où la typographie l'impose : code en ligne (sm), touches de clavier (4 px), drapeaux de langue (2 px), bulles d'aide (md). Les cercles sont réservés aux points : LED, point de progression, bouton burger. Le surligneur a un arrondi irrégulier (0.1em, 0.3em, 0.15em, 0.25em) pour imiter un vrai trait de feutre.
+
+### Named Rules
+**La règle de la pilule.** Seuls les boutons sont des pilules. Tout le reste a des angles droits.
+
+## Components
+
+Des composants nets et réactifs : angles droits et filets d'encre au repos ; au survol, quelque chose répond.
+
+### Buttons
+- **Shape :** pilule (pill), 48 px de haut, 40 px dans la barre de navigation.
+- **Primary :** fond encre de nuit, texte blanc, Inter Tight 500 en 15 px. Au survol ou au focus, il passe au violet surligneur, monte de 2 px et prend la lueur violette. La flèche à droite s'envole en diagonale pendant qu'une autre arrive.
+- **Ghost :** fond blanc à 75 % avec un léger flou, texte encre, contour filet ; le contour passe à l'encre au survol.
+- **Pressed :** léger écrasement (échelle 0.97) pendant 0.1 s.
+- **Copier (pied de page) :** pilule de 40 px en mono 12 px sur fond sombre ; elle devient violette une fois la copie faite.
+
+### Chips
+- **Style :** pas de badges. Les technologies s'écrivent comme une ligne de fiche technique : JetBrains Mono 12.5 px en graphite, un logo de 15 px, et un « / » en filet appuyé entre chaque élément.
+
+### Cards / Containers
+- **Fiche projet :** toute la ligne est le lien. Au repos, un filet pâle dessous et le schéma dans un cadre blanc translucide. Au survol, un trait violet se déroule sur le bord haut, un lavis lavande teinte la ligne, le titre glisse de 8 px, et l'étiquette violette « Lire le dossier » apparaît sur le schéma.
+- **Blocs de texte :** pas de cadre. Un filet d'encre au-dessus, une clé en mono capitale, puis le texte.
+- **Encadré de question (veille) :** filet violet de 3 px à gauche sur un fond lavande.
+- **Corner Style :** angles droits. **Shadow Strategy :** aucune ombre, sauf l'ombre de fiche pour ce qui flotte.
+
+### Inputs / Fields
+- **Style :** angles droits, 52 px de haut, contour filet appuyé, fond blanc, loupe en crayon à gauche.
+- **Focus :** contour violet et halo lavande de 4 px.
+- **Liste de suggestions :** cadre filet appuyé, ombre de fiche, option active en lavis lavande avec le nom en encre violette.
+- **Sur fond sombre :** fond ardoise, contour filet de nuit qui passe au trait de surligneur au focus.
+
+### Navigation
+- **Barre :** logo à gauche, puis les deux drapeaux de langue séparés par un filet. La langue active est en couleur et soulignée de violet ; l'autre est grisée et se hisse au survol.
+- **Liens :** JetBrains Mono 12 px en capitales, espacement 0.14em, couleur crayon. Le lien actif ou survolé passe à l'encre, et un trait violet de 1.5 px se trace de gauche à droite.
+- **Mobile :** sous 900 px, un burger rond ouvre un menu plein écran blanc. Les liens y font 34 à 56 px en graisse 600, numérotés en mono, séparés par des filets ; le lien actif est violet.
+
+### Intitulé en sommaire
+La signature de chaque section : le titre à gauche, une ligne de points de conduite de 7 px qui se trace à l'apparition, et une information en crayon à droite en chiffres tabulaires (« Projets ........ 3 dossiers »).
+
+### Trame de points
+Un canvas fixe derrière tout le site : une grille de points de 1.2 px tous les 12 px, à 11 % d'encre. Autour du curseur, un halo de 170 px fait grossir les points et les fait passer au violet. La même trame couvre puis découvre l'écran entre deux pages.
+
+### Surligneur
+Les mots clés (`em`, `mark`) prennent une bande de trait de surligneur haute de 0.42em, posée à 88 % de la ligne, et le texte passe en encre violette. La bande se dessine de gauche à droite quand le paragraphe apparaît. Dans les blocs de texte, un simple trait violet de 1.5 px remplace le surligneur, plus discret.
+
+### Croquis et point-virgule
+- **Point-virgule :** un point-virgule violet suit le nom et les titres de page. Il tombe et rebondit à l'arrivée.
+- **Papillon :** posé sur le « l » de Raphaël, aile haute violette, aile basse en trait de surligneur, contour encre de 1.1 px.
+
+### La main qui s'éveille
+La signature de l'accueil, dessinée dans un canvas, sans bibliothèque :
+- **L'assemblage :** à l'arrivée, des points de la trame du fond volent se ranger pour former la main, de l'avant-bras jusqu'à l'index, en 1,1 s par point sur la courbe `ease-out` du site. En vol, ils grossissent et passent du gris au violet.
+- **Le contact :** quand l'index touche le « l », une étincelle jaillit, une onde de points violets alignés sur la trame traverse l'écran en 1,5 s, et le surligneur de l'offre se trace.
+- **Au repos :** la main respire, s'approche et recule de quelques pixels sans jamais toucher. Sous la souris, ses points s'écartent comme devant un aimant, puis reviennent.
+- **Le papillon :** au premier contact, il s'envole, fait un tour et revient se poser sur le « l » ; à chaque nouvel effleurement, il sursaute à peine.
+- **Au défilement :** l'avant-bras se défait d'abord, l'index en dernier ; les points retombent vers la grille et s'éteignent.
+- **Sa place :** la plus grande taille possible sans couvrir la barre, les lignes du haut, le nom, ni l'offre et ses boutons (24 px d'air) ; l'angle s'adapte à chaque écran.
+- **Animations réduites :** la main est déjà posée, immobile, et l'offre déjà surlignée.
+
+### Le mouvement des sections
+Un seul geste par section, tiré de son contenu, jamais le même fondu répété partout (`motion.js`) :
+- **Titres :** les mots montent de derrière une ligne (1 s, 45 ms d'écart entre deux mots), puis le surligneur passe.
+- **« Qui je suis » :** la lecture s'allume mot à mot au rythme du défilement ; les mots surlignés se colorent quand on les atteint.
+- **Les trois blocs :** le filet d'encre se trace de gauche à droite avant le texte.
+- **Chiffres :** chaque chiffre monte de derrière une ligne, comme les mots des titres, sans tourner (0,8 s).
+- **Projets :** le schéma s'incline vers la souris (7° au plus) et son ombre décalée part à l'opposé, comme sous une lampe.
+- **Terminal :** il arrive incliné, comme un écran qu'on pose, et se redresse une seule fois. La commande se tape ensuite à un rythme de frappe humain, puis la liste sort.
+- **Pied de page :** la trame du fond sombre s'allume en violet autour de la souris, comme celle de la page claire.
+- **Héros au défilement :** le nom part moins vite que la page, l'offre plus vite : trois plans de profondeur.
+- **Animations réduites :** tout est lisible et en place dès l'arrivée.
+
+### Schémas d'architecture
+Des SVG dessinés par le serveur, en JetBrains Mono :
+- **Nœuds :** blancs à contour encre de 1.5 px, avec une LED. Les données ont un fond lavande ; les services externes ont un contour pointillé.
+- **Groupes :** cadres pointillés en trait de surligneur.
+- **Liaisons :** en filet appuyé, parcourues de paquets violets.
+- **Survol :** le reste s'efface à 35 % et le chemin éclairé passe au violet.
+
+### Console SQL
+Une boîte à angles droits cerclée d'encre, avec une barre de titre en mono et une gouttière de numéros de ligne en papier perle. Les paramètres de la requête sont des jetons cliquables, en lavis lavande soulignés de violet ; un jeton décoché est barré en crayon clair. Une ligne d'état en mono donne le résultat et déplie la requête exécutée.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** réserver le violet surligneur (#6a2ee0) aux marques, aux états actifs et aux réponses à un geste ; utiliser le trait de surligneur (#d9cdfb) pour les bandes et la lavande de marge (#f3effe) pour les lavis.
+- **Do** ouvrir chaque section par l'intitulé en sommaire (titre, points de conduite, information à droite).
+- **Do** écrire étiquettes, dates, compteurs, menu et code en JetBrains Mono de 11.5 à 12.5 px, en capitales espacées de 0.1 à 0.16em pour les étiquettes.
+- **Do** donner l'ombre de fiche (8px 8px 0 #f3effe) à tout ce qui flotte, et l'ombre de fenêtre (12px 12px 0) à une fenêtre modale.
+- **Do** faire répondre chaque élément interactif au survol : un trait qui se trace, une flèche qui s'envole ou un lavis qui apparaît, entre 0.2 et 0.6 s, avec les courbes du site.
+- **Do** prévoir une version immobile de toute nouvelle animation pour les visiteurs qui réduisent les animations, comme le font déjà toutes celles du site.
+- **Do** passer au surligneur un à trois mots clés par paragraphe, pas davantage.
+- **Do** donner à chaque section un seul geste, tiré de son contenu, plutôt que le même fondu partout.
+
+### Don't:
+- **Don't** arrondir les fiches, champs, fenêtres ou panneaux : seuls les boutons sont des pilules.
+- **Don't** présenter les technologies en badges ou en pastilles : une ligne en mono séparée par des « / ».
+- **Don't** ajouter une deuxième couleur d'accent. Le vert et le rouge ne disent que l'état d'un service, l'ambre que le filtre de nuit.
+- **Don't** poser d'ombre grise floue sous une fiche ou un panneau.
+- **Don't** introduire une troisième police.
+- **Don't** construire une mise en page qui sent la production d'IA, comme des grilles de cartes identiques avec une icône chacune : la structure vient des filets, des intitulés en sommaire et des vraies données.

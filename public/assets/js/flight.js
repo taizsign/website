@@ -47,6 +47,9 @@ function isSectionOpening() {
         .some((a) => new URL(a.href, location.href).pathname.replace(/\/+$/, '') === here);
     if (!isSection) return false;
 
+    // Compétences et Parcours : la nuée s'envole à chaque ouverture
+    if (/\/(competences|parcours|skills|journey)$/.test(here)) return true;
+
     try {
         const seen = JSON.parse(sessionStorage.getItem('flock') || '[]');
         if (seen.includes(here)) return false;

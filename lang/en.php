@@ -59,13 +59,12 @@ return [
         => 'The slides I presented at the E5 exam of the BTS SIO in 2026, to browse full screen.',
     "Mes projets de BTS SIO, une application C# avec son API REST et un site Symfony, présentés avec leur architecture et leur code source."
         => "My BTS SIO projects, a C# application with its REST API and a Symfony website, shown with their architecture and source code.",
-    'Futur administrateur systèmes, réseaux & BDD' => 'Future systems, network & database administrator',
     'Script de déploiement / GitHub Pages'     => 'Setup script / GitHub Pages',
 
     // Accueil
     'Étudiant BTS SIO SLAM'                    => 'IT student, BTS SIO SLAM',
-    "J'ai appris à construire des applications et m'oriente maintenant vers ce qui les fait tourner. <em>Je recherche une alternance</em> à Bordeaux pour la rentrée 2027."
-        => "I learned how to build applications and I'm now moving toward what keeps them running. <em>I'm looking for a work-study position</em> in Bordeaux, starting in September 2027.",
+    'Je recherche une <em>alternance en administration systèmes et réseaux</em> à Bordeaux pour la rentrée 2027.'
+        => "I'm looking for a <em>work-study position in systems and network administration</em> in Bordeaux, starting in September 2027.",
     'Voir mes projets'                         => 'See my projects',
     'Descendre'                                => 'Scroll down',
     'Qui je suis ?'                            => 'Who am I?',
@@ -330,4 +329,5 @@ return [
     'source'       => 'source',       'sources'       => 'sources',
     'technologie'  => 'technology',   'technologies'  => 'technologies',
     'élément'      => 'item',         'éléments'      => 'items',
+
 ];

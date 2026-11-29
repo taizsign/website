@@ -5,6 +5,7 @@
 import { initField } from './field.js';
 import { initNav } from './nav.js';
 import { initReveal } from './reveal.js';
+import { initMotion } from './motion.js';
 import { initTopologies } from './topology.js';
 import { initWipe } from './wipe.js';
 import { initConsole } from './console.js';
@@ -23,6 +24,8 @@ function safely(name, start) {
     }
 }
 
+// le mouvement des sections prépare les éléments avant que reveal.js ne les observe
+safely('mouvement', () => initMotion());
 safely('apparitions', () => initReveal());
 document.documentElement.classList.add('is-ready');
 

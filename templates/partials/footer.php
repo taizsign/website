@@ -18,7 +18,8 @@ $now = new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'));
 
         <div class="foot__main">
             <div class="foot__pitch">
-                <h2 class="foot__title"><?= $this->t("Au plaisir d'<em>échanger</em>.") ?></h2>
+                <h2 class="foot__title" data-words><?= $this->t("Au plaisir d'<em>échanger</em>.") ?></h2>
+                <p class="foot__offer"><?= $this->t('Je recherche une <em>alternance en administration systèmes et réseaux</em> à Bordeaux pour la rentrée 2027.') ?></p>
                 <div class="foot__mail">
                     <a class="foot__address" href="mailto:<?= $this->e($site['email']) ?>"><?= $this->e($site['email']) ?></a>
                     <button class="copy copy--icon" type="button" data-copy="<?= $this->e($site['email']) ?>" aria-label="<?= $this->t("Copier l'adresse") ?>" title="<?= $this->t("Copier l'adresse") ?>">
@@ -37,7 +38,7 @@ $now = new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'));
                 <p class="foot__time">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M12 7v5l3.2 2"/></svg>
                     <span class="sr-only"><?= $this->t('Heure locale') ?></span>
-                    <span><?= $this->e($site['location']) ?></span>
+                    <span><?= $this->e(strtok($site['location'], ',')) ?>, <?= $this->t('mobile à') ?> <?= $this->e($site['mobility']) ?></span>
                     <span class="foot__now"><time data-clock><?= $now->format('H:i') ?></time></span>
                 </p>
             </div>

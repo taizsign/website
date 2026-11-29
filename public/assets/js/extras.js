@@ -425,10 +425,18 @@ export function initFigures() {
             if (figure.contains(document.activeElement)) document.activeElement.blur();
         };
 
-        help.addEventListener('pointerenter', open);
-        help.addEventListener('click', () => (figure.classList.contains('is-open') ? close() : (open(), input.focus())));
+        // Le survol n'existe qu'à la souris. Au doigt, un tap ouvre ou ferme la fenêtre,
+        // sans donner le focus à la recherche (le clavier virtuel cacherait la liste).
+        let touch = false;
+        help.addEventListener('pointerdown', (event) => { touch = event.pointerType !== 'mouse'; });
+        help.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') open(); });
+        help.addEventListener('click', () => {
+            if (figure.classList.contains('is-open')) close();
+            else { open(); if (!touch) input.focus(); }
+            touch = false;
+        });
         // la fenêtre est dans le chiffre : quitter l'un sans entrer dans l'autre la ferme
-        figure.addEventListener('pointerleave', close);
+        figure.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') close(); });
         figure.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); help.focus(); } });
         figure.addEventListener('focusout', (event) => { if (!figure.contains(event.relatedTarget)) figure.classList.remove('is-open'); });
 
@@ -441,30 +449,34 @@ export function initFigures() {
 }
 
 /**
- * Au bout de 7 secondes en haut de l'accueil, une flèche dessinée part du J de
+ * Au bout de 7 secondes en haut de l'accueil, une flèche dessinée part sous le J de
  * « Jacquis » et descend vers l'indicateur de défilement : elle se trace, reste
  * une seconde, puis s'en va. Une seule fois, et seulement si l'on n'a pas encore
- * fait défiler la page.
+ * fait défiler la page. Elle passe dans la bande libre sous le nom, sans couper le texte.
  */
 export function initNudge() {
     const nudge = document.querySelector('[data-nudge]');
     const hero = nudge?.closest('.hero');
     const letter = hero?.querySelector('.hero__title > span:nth-child(2) .ch');
+    const aside = hero?.querySelector('.hero__aside');
     const cue = hero?.querySelector('.hero__scroll');
     if (!nudge || !letter || !cue || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    // le tracé est calculé au moment voulu, d'après la place réelle du J et de l'indicateur
+    // le tracé est calculé au moment voulu, d'après la place réelle du J, de l'offre et de l'indicateur
     function trace() {
         const box = hero.getBoundingClientRect();
         const j = letter.getBoundingClientRect();
         const c = cue.getBoundingClientRect();
+        const a = aside?.getBoundingClientRect();
         const x0 = j.left + j.width * .55 - box.left;
-        const y0 = j.bottom + 6 - box.top;
+        // sur écran étroit, l'offre passe sous le nom : la flèche part alors sous elle
+        const below = a && a.top > j.top && a.left < j.left + j.width ? a.bottom : j.bottom;
+        const y0 = below + 10 - box.top;
         const x1 = c.left + c.width / 2 - box.left;
-        const y1 = c.top - 10 - box.top;
-        // un arc qui plonge sous le J, remonte, fait une boucle, puis redescend sur l'indicateur
+        const y1 = c.top - 12 - box.top;
+        // un arc qui plonge, fait une boucle dans la bande libre, puis redescend sur l'indicateur
         const ax = x0 + (x1 - x0) * .62;
-        const ay = Math.min(y0, y1) - 64;
+        const ay = y0 + Math.max(30, Math.min(46, (y1 - y0) * .35));
         const f = (n) => n.toFixed(1);
         nudge.setAttribute('viewBox', `0 0 ${f(box.width)} ${f(box.height)}`);
         nudge.querySelector('.nudge__shaft').setAttribute('d',

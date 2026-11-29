@@ -18,7 +18,6 @@
                             <li><img class="chips__logo" src="<?= $this->techLogo($tech) ?>" alt="" width="16" height="16" loading="lazy"><?= $this->e($tech) ?></li>
                         <?php endforeach; ?>
                     </ul>
-                    </span>
                 </div>
                 <figure class="project__figure">
                     <?= $this->topology($project->architecture, 'topo-' . $project->slug) ?>

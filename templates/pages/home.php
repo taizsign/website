@@ -27,40 +27,38 @@ $letters = function (string $word, int $offset = 0): string {
             <li>
                 <!-- toque de diplômé -->
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6.5 11.8v4.1c0 1.5 2.5 2.8 5.5 2.8s5.5-1.3 5.5-2.8v-4.1M22 9.5v5"/></svg>
-                <?= $this->t('Étudiant BTS SIO SLAM') ?>
+                <span class="hero__heading"><?= $this->t('Étudiant BTS SIO SLAM') ?><svg class="hero__underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6.5C60 3.5 110 8 170 5.2S270 3.8 298 6"/></svg></span>
             </li>
             <li>
                 <!-- la citadelle de Besançon -->
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20M3.5 21V8h1.5v1.5h1.5V8H8v13M16 21V8h1.5v1.5H19V8h1.5v13M8 12.5h8M8 12.5V11h1.6v1.5M11.2 12.5V11h1.6v1.5M14.4 12.5V11H16M10.5 21v-3a1.5 1.5 0 0 1 3 0v3M18.25 8V3.5l2.5 1.1-2.5 1.1"/></svg>
-                <?= $this->e(strtok($site['location'], ',')) ?>, <?= $this->t('mobile à') ?> <?= $this->e($site['mobility']) ?>
+                <span class="hero__heading"><?= $this->e(strtok($site['location'], ',')) ?>, <?= $this->t('mobile à') ?> <?= $this->e($site['mobility']) ?><svg class="hero__underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6.5C60 3.5 110 8 170 5.2S270 3.8 298 6"/></svg></span>
             </li>
         </ul>
-        <p class="hero__status">
-            <span class="hero__heading">
-                <?= $this->e($this->t($site['heading'])) ?>
-                <svg class="hero__underline" viewBox="0 0 300 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 6.5C60 3.5 110 8 170 5.2S270 3.8 298 6"/></svg>
-            </span>
-        </p>
     </div>
 
+    <!-- en bas : le nom à gauche ; à droite, sous la main, l'offre et deux actions.
+         Sur mobile, tout passe sur une colonne. -->
     <div class="hero__bottom">
         <h1 class="hero__title" aria-label="Raphaël Jacquis">
             <span aria-hidden="true"><?= $letters('Raphaë') ?><span class="ch perch perch--tall" style="--i: 6">l<?= $this->partial('partials/butterfly') ?></span></span>
             <span aria-hidden="true"><?= $letters('Jacquis', 7) ?><span class="hero__semi">;</span></span>
         </h1>
-        <div class="hero__intro">
-            <p><?= $this->t("J'ai appris à construire des applications et m'oriente maintenant vers ce qui les fait tourner. <em>Je recherche une alternance</em> à Bordeaux pour la rentrée 2027.") ?></p>
-            <div class="actions">
+        <div class="hero__aside">
+            <p class="hero__offer"><?= $this->t('Je recherche une <em>alternance en administration systèmes et réseaux</em> à Bordeaux pour la rentrée 2027.') ?></p>
+            <div class="actions hero__actions">
                 <a class="btn" href="<?= $this->url('projects') ?>"><?= $this->t('Voir mes projets') ?>
                     <span class="arrow" aria-hidden="true"><?= $this->partial('partials/arrow') ?><?= $this->partial('partials/arrow') ?></span>
                 </a>
-                <a class="btn btn--ghost" href="<?= $this->e($site['github']) ?>" target="_blank" rel="noopener">GitHub</a>
+                <a class="btn btn--ghost hero__github" href="<?= $this->e($site['github']) ?>" target="_blank" rel="noopener">GitHub</a>
+                <!-- sur mobile, « Me contacter » n'est plus dans la barre : il prend la place de GitHub -->
+                <a class="btn btn--ghost hero__contact" href="#contact"><?= $this->t('Me contacter') ?></a>
             </div>
         </div>
     </div>
 
     <a class="hero__scroll" href="#intro" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
-    <!-- une flèche dessinée à la main, du J de Jacquis vers le bas, si l'on reste en haut -->
+    <!-- une flèche dessinée à la main, du J de Jacquis vers l'indicateur de défilement, si l'on reste en haut -->
     <svg class="nudge" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-nudge>
         <path class="nudge__shaft" pathLength="1"/>
         <path class="nudge__head" pathLength="1"/>
@@ -72,7 +70,7 @@ $letters = function (string $word, int $offset = 0): string {
     <div class="wrap">
         <?= $this->rule($this->t('Qui je suis ?')) ?>
 
-        <p class="statement" data-reveal>
+        <p class="statement" data-reveal data-read>
             <?= $this->t("En 2019 j'ai monté mon premier PC. Depuis, l'informatique est devenue une passion. Elle m'a amené au <em>développement</em> et me pousse aujourd'hui vers l'<em>administration systèmes et réseaux</em>. Chez moi tourne un homelab avec NAS, OPNsense, Proxmox. À côté, un PC pensé pour l'<em>OPSEC</em>, dont j'ai retiré les puces à risque. Il démarre sous Kicksecure, chiffre ses données avec VeraCrypt, sort sur Internet par Mullvad.") ?>
         </p>
 
@@ -99,7 +97,7 @@ $letters = function (string $word, int $offset = 0): string {
             ['technologies', $this->t('outils et technologies dans mes {n} projets', ['n' => count($projects)]), 'SELECT COUNT(*) FROM technology'],
         ];
         ?>
-        <dl class="figures" data-reveal>
+        <dl class="figures" data-reveal data-odometer>
             <?php foreach ($rows as [$key, $label, $query]): ?>
                 <div class="figure">
                     <dt>
@@ -120,7 +118,6 @@ $letters = function (string $word, int $offset = 0): string {
         </dl>
         <p class="figures__note" data-reveal><?= $this->t('Ces chiffres sortent de la base SQLite qui fait tourner ce site.') ?> <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences →') ?></a></p>
     </div>
-    <a class="hero__scroll" href="#projets" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (02) Projets -->
@@ -128,12 +125,11 @@ $letters = function (string $word, int $offset = 0): string {
     <div class="wrap">
         <div class="section__head projects-head">
             <?= $this->rule($this->t('Projets'), $this->plural(count($projects), 'dossier')) ?>
-            <h2 class="h2" data-reveal><?= $this->t("De la <em>base de données</em><br>jusqu'au <em>serveur</em>.") ?></h2>
+            <h2 class="h2" data-reveal data-words><?= $this->t("De la <em>base de données</em><br>jusqu'au <em>serveur</em>.") ?></h2>
         </div>
 
         <?= $this->partial('partials/project-list', ['projects' => $projects]) ?>
     </div>
-    <a class="hero__scroll" href="#cap" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (03) Le cap -->
@@ -142,14 +138,14 @@ $letters = function (string $word, int $offset = 0): string {
         <?= $this->rule($this->t('En ce moment'), $this->plural(count($goals), 'objectif')) ?>
         <div class="cap">
             <div class="cap__text">
-                <h2 class="h2 cap__title" data-reveal><?= $this->t('Ce que je ne sais <em>pas encore</em> faire.') ?></h2>
+                <h2 class="h2 cap__title" data-reveal data-words><?= $this->t('Ce que je ne sais <em>pas encore</em> faire.') ?></h2>
                 <p class="lead" data-reveal><?= $this->t("Une liste honnête vaut mieux qu'une barre de progression gonflée. Voici les compétences recherchées en administration systèmes, réseaux et bases de données que je n'ai pas encore, et que je travaille.") ?></p>
                 <?php if ($next !== null): ?>
                     <a class="link" href="<?= $this->url('journey') ?>" data-reveal><?= $this->t('Voir le parcours et la suite →') ?></a>
                 <?php endif; ?>
             </div>
 
-            <div class="term apt" data-reveal>
+            <div class="term apt" data-reveal data-settle>
                 <div class="term__bar"><span></span><span></span><span></span><em>raphael@homelab: ~</em></div>
                 <div class="apt__body">
                     <p class="apt__line"><span class="apt__user">raphael@homelab</span>:<span class="apt__path">~</span>$ apt list --upgradable</p>
@@ -169,5 +165,4 @@ $letters = function (string $word, int $offset = 0): string {
             </div>
         </div>
     </div>
-    <a class="hero__scroll" href="#contact" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>

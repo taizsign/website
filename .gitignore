@@ -5,3 +5,8 @@
 !/storage/cache/.gitkeep
 # les TP déployés à côté du site ont leurs propres dépôts
 /projets-tp/
+
+# outils locaux (Claude, Impeccable), jamais sur GitHub
+.claude/
+.impeccable/
+skills-lock.json

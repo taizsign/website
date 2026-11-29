@@ -44,7 +44,7 @@ $alternates = $this->alternates();
         <?= $this->partial('partials/schema') ?>
     <?php endif; ?>
     <link rel="icon" href="<?= $this->asset('img/favicon.svg') ?>" type="image/svg+xml">
-    <link rel="preload" href="/assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= $this->asset('css/app.css') ?>">
     <script src="<?= $this->asset('js/boot.js') ?>"></script>
