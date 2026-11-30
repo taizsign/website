@@ -99,7 +99,6 @@ return [
     "De la <em>base de données</em><br>jusqu'au <em>serveur</em>." => 'From the <em>database</em><br>all the way to the <em>server</em>.',
     'En ce moment'                             => 'Right now',
     'Ce que je ne sais <em>pas encore</em> faire.' => "What I <em>can't do yet</em>.",
-    '[pas encore installé]'                    => '[not installed yet]',
     'En train de lister... Fait'               => 'Listing... Done',
     'paquets à installer.'                     => 'packages to install.',
     "Une liste honnête vaut mieux qu'une barre de progression gonflée. Voici les compétences recherchées en administration systèmes, réseaux et bases de données que je n'ai pas encore, et que je travaille."

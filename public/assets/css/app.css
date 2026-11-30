@@ -1510,18 +1510,13 @@ a.row__link:hover .row__arrow { transform: translate(3px, -3px); }
     .apt { box-shadow: 6px 6px 0 var(--violet-tint); }
     .apt__body { font-size: 12px; padding: 12px 12px 14px; }
     .apt__ctl i { width: 34px; }
-    .apt .apt__row { grid-template-columns: minmax(0, 1fr); }
-    .apt .apt__state { grid-row: 3; padding-left: 2ch; }
 }
-.apt__user { color: #16c60c; font-weight: 700; }
-.apt__path { color: #3b78ff; font-weight: 700; }
+.apt__prompt { color: #16c60c; font-weight: 700; }
 .apt__dim { color: #767676; }
 .apt__list { margin: 0; }
-.apt__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2ch; }
 .apt__pkg { color: #16c60c; overflow-wrap: anywhere; }
 .apt__suite { color: #cccccc; }
-.apt__state { color: #c19c00; white-space: nowrap; }
-.apt__name { grid-column: 1 / -1; padding-left: 2ch; color: #767676; }
+.apt__name { display: block; padding-left: 2ch; color: #767676; }
 .apt__caret { display: inline-block; width: .6em; height: .14em; vertical-align: -.1em; background: #cccccc; animation: caret 1.06s step-end infinite; }
 
 /* les lignes sortent l'une après l'autre, une fois la commande tapée (motion.js), comme une vraie commande */
