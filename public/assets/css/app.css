@@ -1492,34 +1492,42 @@ a.row__link:hover .row__arrow { transform: translate(3px, -3px); }
 .cap__title { margin-bottom: 28px; text-wrap: balance; }
 .cap__text .lead { margin-bottom: 24px; }
 
-.apt { box-shadow: 10px 10px 0 var(--violet-tint); }
-.apt__body { padding: 22px clamp(16px, 2vw, 26px) 24px; font-family: var(--mono); font-size: 13.5px; line-height: 1.7; font-variant-ligatures: none; }
+/* une vraie invite de commandes : fenêtre Windows, fond noir de cmd, tout en chasse fixe, curseur souligné */
+.apt { box-shadow: 10px 10px 0 var(--violet-tint); background: #0c0c0c; color: #cccccc; }
+.apt__bar { display: flex; align-items: center; gap: 10px; height: 34px; padding-left: 12px; background: #1f1f1f; border-bottom: 1px solid #000; }
+.apt__icon { display: grid; place-items: center; width: 18px; height: 14px; background: #000; border: 1px solid #5a5a5a; font-family: var(--mono); font-size: 8px; font-weight: 700; color: #cccccc; line-height: 1; }
+.apt__bar em { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-style: normal; font-family: var(--sans); font-size: 12px; color: #cccccc; }
+.apt__ctl { display: flex; align-self: stretch; }
+.apt__ctl i { position: relative; width: 44px; }
+.apt__ctl i::before, .apt__ctl i::after { content: ""; position: absolute; left: 50%; top: 50%; }
+.apt__ctl i:nth-child(1)::before { width: 10px; height: 1px; margin-left: -5px; background: #cccccc; }
+.apt__ctl i:nth-child(2)::before { width: 9px; height: 9px; margin: -5px 0 0 -5px; border: 1px solid #cccccc; }
+.apt__ctl i:nth-child(3)::before, .apt__ctl i:nth-child(3)::after { width: 13px; height: 1px; margin-left: -6.5px; background: #cccccc; transform: rotate(45deg); }
+.apt__ctl i:nth-child(3)::after { transform: rotate(-45deg); }
+.apt__body { padding: 14px 16px 18px; font-family: var(--mono); font-size: 14px; line-height: 1.5; font-variant-ligatures: none; }
 .apt__line { margin: 0; overflow-wrap: anywhere; }
 @media (max-width: 640px) {
     .apt { box-shadow: 6px 6px 0 var(--violet-tint); }
-    .apt__body { font-size: 12px; }
+    .apt__body { font-size: 12px; padding: 12px 12px 14px; }
+    .apt__ctl i { width: 34px; }
     .apt .apt__row { grid-template-columns: minmax(0, 1fr); }
-    .apt .apt__state { grid-row: 3; }
+    .apt .apt__state { grid-row: 3; padding-left: 2ch; }
 }
-.apt__user { color: var(--violet-light); }
-.apt__path { color: #8fb3ff; }
-.apt__dim { color: var(--dark-muted); }
-.apt__list { margin: 6px 0 10px; }
-.apt__row {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 16px;
-    padding: 7px 10px; margin: 0 -10px; border-left: 2px solid transparent;
-    transition: background .2s, border-color .2s;
-}
-.apt__row:hover { background: rgba(217, 205, 251, .07); border-left-color: var(--violet-light); }
-.apt__pkg { color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.apt__suite { color: var(--violet-light); }
-.apt__state { color: #e8b86b; font-size: 12px; white-space: nowrap; }
-.apt__name { grid-column: 1 / -1; color: var(--dark-muted); font-family: var(--sans); font-size: 14px; letter-spacing: -.01em; }
-.apt__caret { display: inline-block; width: .55em; height: 1.05em; vertical-align: -.18em; background: var(--violet-light); animation: caret 1.06s step-end infinite; }
+.apt__user { color: #16c60c; font-weight: 700; }
+.apt__path { color: #3b78ff; font-weight: 700; }
+.apt__dim { color: #767676; }
+.apt__list { margin: 0; }
+.apt__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2ch; }
+.apt__pkg { color: #16c60c; overflow-wrap: anywhere; }
+.apt__suite { color: #cccccc; }
+.apt__state { color: #c19c00; white-space: nowrap; }
+.apt__name { grid-column: 1 / -1; padding-left: 2ch; color: #767676; }
+.apt__caret { display: inline-block; width: .6em; height: .14em; vertical-align: -.1em; background: #cccccc; animation: caret 1.06s step-end infinite; }
 
 /* les lignes sortent l'une après l'autre, une fois la commande tapée (motion.js), comme une vraie commande */
 .js .apt[data-reveal] .apt__line, .js .apt[data-reveal] .apt__row { opacity: 0; transition: opacity .25s ease; }
 .js .apt[data-reveal].is-visible .apt__line, .js .apt[data-reveal].is-visible .apt__row { opacity: 1; }
+.js .apt[data-reveal] .apt__line:nth-child(2) { transition-delay: 1.05s; }
 .js .apt[data-reveal] .apt__row:nth-child(1) { transition-delay: 1.2s; }
 .js .apt[data-reveal] .apt__row:nth-child(2) { transition-delay: 1.3s; }
 .js .apt[data-reveal] .apt__row:nth-child(3) { transition-delay: 1.4s; }

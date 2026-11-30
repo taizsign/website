@@ -100,6 +100,7 @@ return [
     'En ce moment'                             => 'Right now',
     'Ce que je ne sais <em>pas encore</em> faire.' => "What I <em>can't do yet</em>.",
     '[pas encore installé]'                    => '[not installed yet]',
+    'En train de lister... Fait'               => 'Listing... Done',
     'paquets à installer.'                     => 'packages to install.',
     "Une liste honnête vaut mieux qu'une barre de progression gonflée. Voici les compétences recherchées en administration systèmes, réseaux et bases de données que je n'ai pas encore, et que je travaille."
         => "An honest list beats an inflated progress bar. These are the in-demand systems, network and database administration skills I don't have yet, and that I'm working on.",

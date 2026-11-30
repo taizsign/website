@@ -184,9 +184,10 @@ $letters = function (string $word, int $offset = 0): string {
             </div>
 
             <div class="term apt" data-reveal data-settle>
-                <div class="term__bar"><span></span><span></span><span></span><em>raphael@homelab: ~</em></div>
+                <div class="apt__bar"><span class="apt__icon" aria-hidden="true">&gt;_</span><em>raphael@homelab: ~</em><span class="apt__ctl" aria-hidden="true"><i></i><i></i><i></i></span></div>
                 <div class="apt__body">
                     <p class="apt__line"><span class="apt__user">raphael@homelab</span>:<span class="apt__path">~</span>$ apt list --upgradable</p>
+                    <p class="apt__line"><?= $this->t('En train de lister... Fait') ?></p>
                     <ol class="apt__list">
                         <?php foreach ($goals as $goal): ?>
                             <?php $pkg = trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower((string) iconv('UTF-8', 'ASCII//TRANSLIT', $goal['name']))), '-'); ?>
