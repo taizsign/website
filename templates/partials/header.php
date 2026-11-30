@@ -29,7 +29,12 @@ $isHome = $this->isCurrent('home');
 
         <nav class="nav" aria-label="<?= $this->t('Navigation principale') ?>">
             <?php foreach ($links as [$route, $label, $prefix]): ?>
-                <a href="<?= $this->url($route) ?>"<?= $this->isCurrent($prefix) ? ' aria-current="page"' : '' ?>><?= $label ?></a>
+                <?php // la rubrique ouverte porte le trait violet ; d'une page à l'autre, il glisse jusqu'à la nouvelle ?>
+                <?php if ($this->isCurrent($prefix)): ?>
+                    <a href="<?= $this->url($route) ?>" aria-current="page"><?= $label ?><span class="nav__mark" aria-hidden="true"></span></a>
+                <?php else: ?>
+                    <a href="<?= $this->url($route) ?>"><?= $label ?></a>
+                <?php endif; ?>
             <?php endforeach; ?>
         </nav>
 
@@ -48,10 +53,10 @@ $isHome = $this->isCurrent('home');
 <div class="menu" id="menu" hidden data-menu>
     <nav class="menu__nav" aria-label="<?= $this->t('Navigation mobile') ?>">
         <?php foreach ($links as $i => [$route, $label, $prefix]): ?>
-            <a href="<?= $this->url($route) ?>"<?= $this->isCurrent($prefix) ? ' aria-current="page"' : '' ?>>
+            <a href="<?= $this->url($route) ?>"<?= $this->isCurrent($prefix) ? ' aria-current="page"' : '' ?> style="--i: <?= $i ?>">
                 <span class="menu__num">0<?= $i + 1 ?></span><?= $label ?>
             </a>
         <?php endforeach; ?>
-        <a href="#contact" data-menu-close><span class="menu__num">→</span><?= $this->t('Me contacter') ?></a>
+        <a href="#contact" data-menu-close style="--i: <?= count($links) ?>"><span class="menu__num">→</span><?= $this->t('Me contacter') ?></a>
     </nav>
 </div>

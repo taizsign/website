@@ -29,7 +29,7 @@ Pas de Symfony, pas de Laravel, pas de React. Le routeur, les contrôleurs, les 
 
 | 0 | 0 | moins de 7 ms | 136 à 227 Ko | 2 |
 |:---:|:---:|:---:|:---:|:---:|
-| dépendance Composer ou npm | requête vers un site tiers | pour générer une page | par page, polices comprises | langues, 230 textes traduits |
+| dépendance Composer ou npm | requête vers un site tiers | pour générer une page | par page, polices comprises | langues, 244 textes traduits |
 
 <sub>Mesuré sur le site en ligne en novembre 2026, cache du navigateur vide.</sub>
 
@@ -200,16 +200,18 @@ Les en-têtes sont posés par le code, pas seulement par la configuration du ser
 
 ## Le côté navigateur
 
-Quatorze modules JavaScript, sans aucune bibliothèque. Chacun s'occupe d'un comportement et ne fait rien si son élément n'est pas dans la page.
+Seize modules JavaScript, sans aucune bibliothèque. Chacun s'occupe d'un comportement et ne fait rien si son élément n'est pas dans la page.
 
 | Module | Ce qu'il fait |
 |---|---|
 | `hero.js`, `hand-data.js` | La main de *La Création d'Adam*, lue dans une carte d'intensité de 122 × 61, s'approche du papillon sans jamais le toucher |
 | `field.js` | La trame de points du fond, avec un halo violet autour du curseur |
-| `wipe.js` | La transition entre les pages, case par case depuis le point de clic |
-| `flight.js` | Une nuée de papillons à l'ouverture d'une rubrique, une seule fois par visite |
+| `wipe.js` | La transition entre les pages : la page se défait en points de la trame et la suivante s'y reforme, le titre d'un projet vole jusqu'à son dossier (View Transitions) ; ailleurs, la trame couvre l'écran case par case depuis le point de clic |
+| `motion.js` | Le mouvement des sections : titres qui montent mot à mot, lecture qui s'allume au défilement, terminal qui se tape, profondeur du héros |
+| `fetch.js` | La fenêtre de l'assistant sur l'accueil, façon macOS : déplacer, réduire, plein écran, poser une question |
+| `flight.js` | Une nuée de papillons à l'ouverture d'une rubrique, une fois par visite (à chaque fois pour Compétences et Parcours) |
 | `nightlight.js` | Un filtre de lumière bleue, allumé depuis l'icône du logo, qui se propage en cercle |
-| `topology.js` | Les paquets qui circulent sur les schémas d'architecture |
+| `topology.js` | Les schémas d'architecture qui se dessinent à leur apparition, puis les paquets qui y circulent |
 | `console.js` | La console SQL, qui fonctionne aussi sans JavaScript |
 | `boot.js`, `nav.js`, `reveal.js`, `lang.js`, `extras.js` | Le démarrage, la navigation, les apparitions, la langue, les petites interactions |
 
@@ -291,7 +293,7 @@ Sur un hébergement Apache, le fichier `public/.htaccess` fait le même travail.
 ## Crédits
 
 - *La Création d'Adam*, Michel-Ange, vers 1512, domaine public. La main de l'accueil est une carte d'intensité tirée d'une reproduction de la fresque.
-- Les polices Inter Tight et JetBrains Mono, sous licence SIL Open Font License, sont hébergées sur le site.
+- Les polices Mona Sans, Newsreader, JetBrains Mono et Inter Tight (pour le seul point-virgule), sous licence SIL Open Font License, sont hébergées sur le site.
 - Les logos des technologies appartiennent à leurs propriétaires.
 
 ## Licence

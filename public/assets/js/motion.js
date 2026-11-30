@@ -5,7 +5,6 @@
  *   puis le surligneur passe (data-words) ;
  * - « Qui je suis » : la lecture s'allume mot à mot, au rythme du défilement, et les mots
  *   surlignés se colorent quand on les atteint (data-read) ;
- * - chiffres : chaque chiffre monte de derrière une ligne, comme les titres (data-odometer) ;
  * - projets : le schéma s'incline vers le curseur, son ombre décalée part à l'opposé ;
  * - terminal : il se redresse une fois à son arrivée (CSS), puis la commande se tape au clavier ;
  * - pied de page : la trame du fond sombre s'allume autour de la souris ;
@@ -85,33 +84,6 @@ function initReading(tick) {
         lit = n;
         words.forEach((w, i) => w.classList.toggle('is-lit', i < n));
         marks.forEach(({ em, first }) => em.classList.toggle('is-lit', first >= 0 && first < n));
-    });
-}
-
-/* Chiffres : chaque chiffre monte de derrière une ligne, comme les mots des titres, sans tourner. */
-function initOdometers() {
-    document.querySelectorAll('[data-odometer] [data-count]').forEach((el, f) => {
-        const value = el.dataset.count;
-        el.removeAttribute('data-count');   // reveal.js ne le fait plus défiler
-        el.classList.add('odo');
-        el.textContent = '';
-        const label = document.createElement('span');
-        label.className = 'sr-only';
-        label.textContent = value;
-        const digits = document.createElement('span');
-        digits.setAttribute('aria-hidden', 'true');
-        [...value].forEach((d, c) => {
-            const col = document.createElement('span');
-            const strip = document.createElement('span');
-            col.className = 'odo__col';
-            strip.className = 'odo__strip';
-            strip.style.setProperty('--c', c);
-            strip.style.setProperty('--f', f);
-            strip.textContent = d;
-            col.append(strip);
-            digits.append(col);
-        });
-        el.append(label, digits);
     });
 }
 
@@ -219,7 +191,6 @@ export function initMotion() {
     const ticks = [];
     const tick = (fn) => ticks.push(fn);
     initReading(tick);
-    initOdometers();
     initTilt();
     initTyping();
     initSpotlight();

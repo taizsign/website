@@ -47,6 +47,10 @@ $alternates = $this->alternates();
     <link rel="preload" href="/assets/fonts/mona-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="<?= $this->asset('css/app.css') ?>">
+    <?php // pas de premier affichage avant que tout <main> soit lu : la transition entre pages arrive sur une page complète ?>
+    <link rel="expect" href="#contact" blocking="render">
+    <?php // une page interne survolée est préchargée : le clic l'ouvre aussitôt (Chromium ; ignoré ailleurs) ?>
+    <script type="speculationrules">{"prefetch": [{"where": {"and": [{"href_matches": "/*"}, {"not": {"href_matches": "/documents/*"}}]}, "eagerness": "moderate"}]}</script>
     <script src="<?= $this->asset('js/boot.js') ?>"></script>
     <script type="module" src="<?= $this->asset('js/app.js') ?>"></script>
 </head>

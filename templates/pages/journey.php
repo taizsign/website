@@ -18,7 +18,7 @@ usort($chrono, static fn (Milestone $a, Milestone $b): int => $a->at <=> $b->at)
     <div class="wrap journey-head">
         <div class="journey-head__title">
             <p class="crumb" data-reveal><a href="<?= $this->url('home') ?>">~</a> / <?= $this->t('parcours') ?></p>
-            <h1 class="h1" data-reveal><?= $this->t('Parcours') ?><span class="title-semi" aria-hidden="true">;</span></h1>
+            <h1 class="h1" data-reveal><?= $this->t('Parcours') ?>&#8288;<span class="title-semi" aria-hidden="true">;</span></h1>
         </div>
 
     </div>
@@ -33,7 +33,7 @@ usort($chrono, static fn (Milestone $a, Milestone $b): int => $a->at <=> $b->at)
             <?= $this->journeyProfile($milestones, $cap) ?>
         </div>
 
-        <?php // le carnet de route : la date à gauche, un repère sur le fil, puis l'étape ; l'état se lit au repère ?>
+        <?php // le carnet de route : la date en marge, puis l'étape ?>
         <ol class="legs" data-legs>
             <?php foreach ($chrono as $i => $m): ?>
                 <li class="leg is-<?= $this->e($m->state) ?>" data-step="<?= $i ?>" data-reveal>
@@ -42,7 +42,6 @@ usort($chrono, static fn (Milestone $a, Milestone $b): int => $a->at <=> $b->at)
                         <span class="leg__kind"><?= $this->e($m->kind) ?></span>
                         <?php if ($m->state === 'current'): ?><span class="leg__state"><?= $this->t($m->stateLabel()) ?></span><?php endif; ?>
                     </p>
-                    <span class="leg__mark" aria-hidden="true"></span>
                     <div class="leg__body">
                         <h2 class="leg__title"><?= $this->e($m->title) ?></h2>
                         <?= $this->text($m->body) ?>

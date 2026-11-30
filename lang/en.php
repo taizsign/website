@@ -107,8 +107,8 @@ return [
 
     // Projets
     'projets'                                  => 'projects',
-    "<em>Deux applications complètes</em> construites pendant le BTS, et <em>ce site</em>. Pour chacun, le <em>contexte</em>, l'<em>architecture</em>, des extraits du <em>code source</em> et ce que je <em>referais autrement</em> aujourd'hui."
-        => '<em>Two complete applications</em> built during my BTS, and <em>this site</em>. For each one, the <em>context</em>, the <em>architecture</em>, excerpts from the <em>source code</em> and what I would <em>do differently</em> today.',
+    "<em>Deux applications complètes</em> construites pendant le BTS, et <em>ce site</em>. Pour chacun, le contexte, l'architecture, des extraits du code source et ce que je referais autrement aujourd'hui."
+        => '<em>Two complete applications</em> built during my BTS, and <em>this site</em>. For each one, the context, the architecture, excerpts from the source code and what I would do differently today.',
     'Aussi sur GitHub'                         => 'Also on GitHub',
     'Script PowerShell qui prépare un poste Windows en une commande. Détaillé dans le <span class="u">Labo</span>.'
         => 'PowerShell script that sets up a Windows machine with a single command. Covered in the <span class="u">Lab</span>.',
@@ -138,7 +138,6 @@ return [
     'Lire la démonstration de {title}'         => 'Play the {title} demo',
     'Lire la démonstration'                    => 'Play the demo',
     'Documents'                                => 'Documents',
-    'à venir'                                  => 'coming soon',
     'Référentiel BTS SIO'                      => 'BTS SIO framework',
     'Les compétences du référentiel mobilisées par ce projet.' => 'The framework competencies this project puts to work.',
     'Projet suivant'                           => 'Next project',

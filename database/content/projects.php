@@ -337,7 +337,8 @@ public function withSecurityHeaders(): self
         'Cross-Origin-Opener-Policy' => 'same-origin',
         'Content-Security-Policy' => implode('; ', [
             "default-src 'self'",
-            "script-src 'self'",
+            // 'inline-speculation-rules' n'autorise que les règles de préchargement en ligne, aucun script
+            "script-src 'self' 'inline-speculation-rules'",
             "style-src 'self' 'unsafe-inline'",
             "img-src 'self' data:",
             "font-src 'self'",

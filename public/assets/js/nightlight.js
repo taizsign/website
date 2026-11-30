@@ -35,12 +35,16 @@ export function initNightlight() {
     anchor();
     sync();
 
-    // Tant que le filtre n'a jamais été essayé, l'icône signale discrètement qu'elle est cliquable.
-    if (stored === null) button.classList.add('is-hinting');
+    // À la première page de la visite seulement (boot.js pose .is-first) : la barre reste ensuite
+    // en place d'une page à l'autre, l'icône n'a pas à se faire remarquer à chaque clic.
+    const first = root.classList.contains('is-first');
 
-    // À chaque chargement, l'icône « démarre » pour attirer l'œil.
+    // Tant que le filtre n'a jamais été essayé, l'icône signale discrètement qu'elle est cliquable.
+    if (stored === null && first) button.classList.add('is-hinting');
+
+    // L'icône « démarre » pour attirer l'œil.
     // Si la page arrive par une transition, on attend qu'elle soit découverte.
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (first && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         const delay = root.classList.contains('is-revealing') ? 300 : 0;
         setTimeout(() => {
             button.classList.add('is-booting');

@@ -138,7 +138,7 @@ $letters = function (string $word, int $offset = 0): string {
                 <div class="figure">
                     <dt>
                         <span data-count="<?= $figures[$key] ?>"><?= $figures[$key] ?></span>
-                        <button class="figure__help" type="button" aria-label="<?= $this->t('Voir la liste') ?>" aria-expanded="false" aria-controls="figure-<?= $key ?>">?</button>
+                        <button class="figure__help" type="button" aria-label="<?= $this->t('Voir la liste') ?>" aria-expanded="false" aria-controls="figure-<?= $key ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h10M9 12h10M9 17h10"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01" stroke-width="2.6"/></svg></button>
                     </dt>
                     <dd><?= $label ?><code><?= $query ?></code></dd>
                     <div class="figure__pop" id="figure-<?= $key ?>">

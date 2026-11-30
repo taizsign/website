@@ -1,14 +1,18 @@
 /*
- * Schémas d'architecture : des paquets circulent le long des liens « flow »,
+ * Schémas d'architecture : à leur apparition, ils se dessinent (les nœuds se posent, puis les liens
+ * se tracent, voir app.css) ; ensuite des paquets circulent le long des liens « flow »,
  * et le survol d'un nœud met en évidence ses liaisons.
  * L'animation ne tourne que lorsque le schéma est visible à l'écran.
  */
 const SVG_NS = 'http://www.w3.org/2000/svg';
+const DRAW_MS = 1200; // le temps que le schéma se dessine, avant le départ des premiers paquets
 
 export function initTopologies(root = document) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     root.querySelectorAll('svg[data-topo]').forEach((svg) => {
+        // la longueur de chaque lien, pour le tracer à l'apparition (stroke-dashoffset, app.css)
+        svg.querySelectorAll('.topo-link path').forEach((path) => path.style.setProperty('--len', path.getTotalLength().toFixed(1)));
         setupFocus(svg);
         if (!reduce) setupPackets(svg);
     });
@@ -30,12 +34,13 @@ function setupPackets(svg) {
             rect.setAttribute('width', '7');
             rect.setAttribute('height', '7');
             rect.setAttribute('class', 'topo-packet');
+            rect.setAttribute('opacity', '0');
             layer.appendChild(rect);
             packets.push({ path, length, rect, offset: (i * 0.37 + k * 0.5) % 1, speed: 120 + (i % 3) * 25 });
         }
     });
 
-    let raf = 0, visible = false;
+    let raf = 0, visible = false, armed = false;
     function frame(now) {
         const t = now / 1000;
         packets.forEach((p) => {
@@ -52,7 +57,11 @@ function setupPackets(svg) {
 
     new IntersectionObserver(([entry]) => {
         visible = entry.isIntersecting;
-        if (visible && !raf) raf = requestAnimationFrame(frame);
+        if (!visible || raf) return;
+        if (armed) { raf = requestAnimationFrame(frame); return; }
+        // première apparition : les paquets partent une fois les liens tracés
+        armed = true;
+        setTimeout(() => { if (visible && !raf) raf = requestAnimationFrame(frame); }, DRAW_MS);
     }).observe(svg);
 }
 

@@ -12,7 +12,7 @@ $statusParam = $this->e($query->param('status'));
 <section class="page-head">
     <div class="wrap">
         <p class="crumb" data-reveal><a href="<?= $this->url('home') ?>">~</a> / <?= $this->t('compétences') ?></p>
-        <h1 class="h1" data-reveal><?= $this->t('Compétences') ?><span class="title-semi" aria-hidden="true">;</span></h1>
+        <h1 class="h1" data-reveal><?= $this->t('Compétences') ?>&#8288;<span class="title-semi" aria-hidden="true">;</span></h1>
         <p class="lead lead--wide" data-reveal><?= $this->t("Mes compétences sont enregistrées dans une <em>base de données</em>, chacune avec un niveau, un statut et, pour la plupart, une preuve. En cliquant sur les valeurs de la <em>requête SQL</em>, vous filtrez la liste, et c'est exactement cette requête que le serveur exécute.") ?></p>
     </div>
 </section>

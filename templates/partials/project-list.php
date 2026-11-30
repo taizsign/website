@@ -11,7 +11,8 @@
             <a class="project__link" href="<?= $this->url('project', ['slug' => $project->slug]) ?>">
                 <div class="project__text">
                     <p class="project__num"><?= $project->number() ?> <span>/ <?= $project->year ?> / <?= $this->e($project->context) ?></span></p>
-                    <h3 class="project__title"><?= $this->breakable($project->title) ?></h3>
+                    <?php // data-project-title : d'une page à l'autre, ce titre devient celui du dossier (wipe.js) ?>
+                    <h3 class="project__title" data-project-title="<?= $this->url('project', ['slug' => $project->slug]) ?>"><?= $this->breakable($project->title) ?></h3>
                     <p class="project__tagline"><?= $this->e($project->tagline) ?></p>
                     <ul class="chips" aria-label="<?= $this->t('Technologies principales') ?>">
                         <?php foreach ($project->headlineStack(4) as $tech): ?>

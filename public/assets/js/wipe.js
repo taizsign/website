@@ -1,6 +1,13 @@
 /*
- * Transition entre les pages : la page s'efface case par case depuis le point de clic,
- * avec un liseré violet sur le front de l'effacement ; la suivante apparaît de la même façon.
+ * Transition entre les pages.
+ *
+ * Dans les navigateurs qui savent faire une View Transition entre deux documents (Chromium, Safari),
+ * c'est la feuille de style qui la dessine (app.css) : la page se défait en points de la trame et la
+ * suivante s'y reforme. Ce module nomme seulement, au départ, le titre du projet qu'on ouvre, pour qu'il
+ * rejoigne le titre de son dossier (boot.js fait l'inverse au retour).
+ *
+ * Ailleurs, la page s'efface case par case depuis le point de clic, avec un liseré violet sur le front
+ * de l'effacement ; la suivante apparaît de la même façon.
  */
 const CELL = 24;
 const COVER_MS = 460;
@@ -70,6 +77,35 @@ function animate(ctx, cells, duration, covering, done) {
     requestAnimationFrame(frame);
 }
 
+/**
+ * View Transition : au moment de quitter la page, le titre du projet qu'on ouvre (dans une liste ou
+ * dans « Projet suivant ») prend le nom du titre de dossier, pour s'y transformer sur la page suivante.
+ * Un titre sorti de l'écran ne s'envole pas : il disparaîtrait d'un bord.
+ */
+function nameProjectTitles() {
+    const NAME = 'project-title';
+    const inView = (el) => {
+        const r = el.getBoundingClientRect();
+        return r.bottom > 0 && r.top < innerHeight;
+    };
+    addEventListener('pageswap', (event) => {
+        if (!event.viewTransition) return;
+        try { sessionStorage.setItem('vt-from', location.pathname); } catch { /* stockage indisponible */ }
+
+        const titles = [...document.querySelectorAll('[data-project-title]')];
+        const heading = document.querySelector('.case__title');
+        titles.forEach((el) => { el.style.viewTransitionName = ''; });
+        if (heading) heading.style.viewTransitionName = inView(heading) ? '' : 'none';
+
+        const url = event.activation?.entry?.url;
+        const to = url ? new URL(url).pathname : null;
+        const source = to && titles.find((el) => el.dataset.projectTitle === to && inView(el));
+        if (!source) return;
+        if (heading) heading.style.viewTransitionName = 'none';
+        source.style.viewTransitionName = NAME;
+    });
+}
+
 function isInternal(link, event) {
     if (!link || event.defaultPrevented || event.button !== 0) return false;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
@@ -97,6 +133,11 @@ export function initWipe() {
     }
 
     if (reduce) return;
+
+    if ('onpagereveal' in window) {
+        nameProjectTitles();
+        return;
+    }
 
     document.addEventListener('click', (event) => {
         const link = event.target.closest('a[href]');

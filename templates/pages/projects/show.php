@@ -4,12 +4,8 @@
  * @var App\Domain\Project $project
  * @var ?App\Domain\Project $next
  */
-$available = count(array_filter($project->documents, static fn ($d): bool => $d->isAvailable()));
-$pending = count($project->documents) - $available;
-$docsMeta = implode(', ', array_filter([
-    $available > 0 ? $available . "\u{00A0}PDF" : null,
-    $pending > 0 ? $pending . "\u{00A0}" . $this->t('à venir') : null,
-]));
+// seuls les documents déjà en ligne sont listés : rien d'inachevé en vitrine
+$documents = array_values(array_filter($project->documents, static fn ($d): bool => $d->isAvailable()));
 ?>
 <article class="case">
 
@@ -17,8 +13,15 @@ $docsMeta = implode(', ', array_filter([
         <div class="wrap">
             <p class="crumb" data-reveal><a href="<?= $this->url('home') ?>">~</a> / <a href="<?= $this->url('projects') ?>"><?= $this->t('projets') ?></a> / <?= $project->number() ?></p>
             <p class="case__kicker" data-reveal><?= $this->e(explode(' / ', $project->context)[0]) ?>, <?= $project->year ?></p>
-            <?php // la dernière lettre du nom arrive en sautant au chargement de la page ?>
-            <h1 class="h1 case__title" data-reveal aria-label="<?= $this->e($project->title) ?>"><span aria-hidden="true"><?= $this->breakable(mb_substr($project->title, 0, -1)) ?><span class="case__letter"><?= $this->e(mb_substr($project->title, -1)) ?></span></span></h1>
+            <?php
+            // la dernière lettre du nom arrive en sautant au chargement de la page ;
+            // elle reste collée au dernier mot (sinon le titre pourrait passer à la ligne juste avant elle)
+            $head = $this->breakable(mb_substr($project->title, 0, -1));
+            $cut = strrpos($head, '<wbr>');
+            $lead = $cut === false ? '' : substr($head, 0, $cut + 5);
+            $last = $cut === false ? $head : substr($head, $cut + 5);
+            ?>
+            <h1 class="h1 case__title" data-reveal aria-label="<?= $this->e($project->title) ?>"><span aria-hidden="true"><?= $lead ?><span class="case__end"><?= $last ?><span class="case__letter"><?= $this->e(mb_substr($project->title, -1)) ?></span></span></span></h1>
             <p class="lead lead--wide" data-reveal><?= $this->e($project->tagline) ?></p>
 
             <div class="case__bar" data-reveal>
@@ -184,27 +187,20 @@ $docsMeta = implode(', ', array_filter([
     <?php endif; ?>
 
     <!-- Documents -->
-    <?php if ($project->documents !== []): ?>
+    <?php if ($documents !== []): ?>
         <section class="section">
             <div class="wrap split">
                 <div class="split__side">
-                    <?= $this->rule($this->t('Documents'), $docsMeta) ?>
+                    <?= $this->rule($this->t('Documents'), count($documents) . "\u{00A0}PDF") ?>
                 </div>
                 <div class="split__main">
                     <ul class="rows" data-reveal>
-                        <?php foreach ($project->documents as $doc): ?>
-                            <li class="row<?= $doc->isAvailable() ? '' : ' is-pending' ?>">
-                                <?php if ($doc->isAvailable()): ?>
-                                    <a class="row__link" href="<?= $this->url('document', ['slug' => $doc->slug]) ?>" target="_blank" rel="noopener">
-                                        <span class="row__name"><?= $this->e($doc->label) ?></span>
-                                        <span class="row__meta"><?= $this->e($doc->meta) ?> ↗</span>
-                                    </a>
-                                <?php else: ?>
-                                    <span class="row__link">
-                                        <span class="row__name"><?= $this->e($doc->label) ?></span>
-                                        <span class="row__meta"><?= $this->e($doc->meta) ?>, <?= $this->t('à venir') ?></span>
-                                    </span>
-                                <?php endif; ?>
+                        <?php foreach ($documents as $doc): ?>
+                            <li class="row">
+                                <a class="row__link" href="<?= $this->url('document', ['slug' => $doc->slug]) ?>" target="_blank" rel="noopener">
+                                    <span class="row__name"><?= $this->e($doc->label) ?></span>
+                                    <span class="row__meta"><?= $this->e($doc->meta) ?> ↗</span>
+                                </a>
                             </li>
                         <?php endforeach; ?>
                     </ul>
@@ -227,7 +223,7 @@ $docsMeta = implode(', ', array_filter([
                             <h3 class="bts__title"><span><?= $this->e($code) ?></span><span class="bts__label"><?= $this->e($block['label']) ?></span></h3>
                             <ul class="bts__list">
                                 <?php foreach ($block['items'] as $itemCode => $itemLabel): ?>
-                                    <li><code><?= $this->e($itemCode) ?></code><?= $this->e($itemLabel) ?></li>
+                                    <li><code><?= $this->e($itemCode) ?></code><span><?= $this->e($itemLabel) ?></span></li>
                                 <?php endforeach; ?>
                             </ul>
                         </div>
@@ -242,7 +238,8 @@ $docsMeta = implode(', ', array_filter([
         <nav class="next" aria-label="<?= $this->t('Projet suivant') ?>">
             <a class="next__link" href="<?= $this->url('project', ['slug' => $next->slug]) ?>">
                 <span class="next__label"><?= $this->t('Projet suivant') ?> / <?= $next->number() ?></span>
-                <span class="next__title"><span><?= $this->breakable($next->title) ?></span> <span aria-hidden="true">→</span></span>
+                <?php // la flèche reste collée au dernier mot ; le titre s'envole jusqu'au dossier suivant (wipe.js) ?>
+                <span class="next__title" data-project-title="<?= $this->url('project', ['slug' => $next->slug]) ?>"><?= $this->breakable($next->title) ?>&nbsp;<span class="next__arrow" aria-hidden="true">→</span></span>
             </a>
         </nav>
     <?php endif; ?>

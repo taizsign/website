@@ -59,9 +59,10 @@ final class TopologyRenderer
             $vertical = abs($x2 - $x1) < abs($y2 - $y1);
 
             $svg[] = sprintf(
-                '<g class="topo-link%s"><path id="%s-l%d" d="M%s,%s L%s,%s" marker-end="url(#%s-arrow)"%s/>'
+                '<g class="topo-link%s" style="--i: %d"><path id="%s-l%d" d="M%s,%s L%s,%s" marker-end="url(#%s-arrow)"%s/>'
                 . '<text x="%s" y="%s" text-anchor="%s">%s</text></g>',
                 $flow ? ' is-flow' : '',
+                $i,
                 $this->e($id), $i, $x1, $y1, $x2, $y2, $this->e($id),
                 $flow ? ' data-flow' : '',
                 $vertical ? $mx + 10 : $mx,
@@ -71,14 +72,16 @@ final class TopologyRenderer
             );
         }
 
+        // --i : le rang de chaque nœud et de chaque lien, pour qu'ils apparaissent l'un après l'autre (app.css)
+        $k = 0;
         foreach ($t->nodes as $n) {
             $svg[] = sprintf(
-                '<g class="topo-node is-%s" data-node="%s">'
+                '<g class="topo-node is-%s" data-node="%s" style="--i: %d">'
                 . '<rect x="%d" y="%d" width="%d" height="%d"/>'
                 . '<rect class="topo-led" x="%d" y="%d" width="6" height="6"/>'
                 . '<text class="topo-label" x="%d" y="%d">%s</text>'
                 . '<text class="topo-sub" x="%d" y="%d">%s</text></g>',
-                $this->e($n['kind']), $this->e($n['id']),
+                $this->e($n['kind']), $this->e($n['id']), $k++,
                 $n['x'], $n['y'], $n['w'], $h,
                 $n['x'] + $n['w'] - 14, $n['y'] + 8,
                 $n['x'] + 14, $n['y'] + 28, $this->e($n['label']),

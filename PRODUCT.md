@@ -54,9 +54,10 @@ Quatre points, tous confirmés, qu'un autre candidat ne peut pas reprendre tels 
 
 **État actuel, que l'utilisateur n'a pas fixé comme règle :**
 
-- **Aucune dépendance.** Pas de framework, pas de bibliothèque JavaScript, aucune requête vers un site tiers, polices hébergées sur le site (Inter Tight, JetBrains Mono).
+- **Aucune dépendance.** Pas de framework, pas de bibliothèque JavaScript, aucune requête vers un site tiers, polices hébergées sur le site (Mona Sans, Newsreader pour le paragraphe de présentation, JetBrains Mono, et le seul point-virgule d'Inter Tight).
 - **CSP stricte.** Elle est définie dans `Response::withSecurityHeaders()`. Toute nouvelle source externe, ou tout script ou style en ligne, demande de la modifier.
 - **Mouvement réduit.** Les animations respectent `prefers-reduced-motion`.
+- **Transitions entre pages.** View Transitions entre documents (Chromium, Safari), avec préchargement des pages survolées (règles de spéculation, autorisées par `'inline-speculation-rules'` dans la CSP) ; ailleurs, l'effacement case par case de `wipe.js`.
 - **Mesures de novembre 2026 :**
   - de 136 à 227 Ko par page, polices comprises ;
   - moins de 7 ms pour générer une page.

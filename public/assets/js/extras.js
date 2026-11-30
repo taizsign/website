@@ -532,7 +532,6 @@ export function initTechSearch() {
     const empty = box.querySelector('.techsearch__empty');
     const options = [...list.querySelectorAll('.techsearch__option')];
     const projects = [...document.querySelectorAll('.project[data-techs]')];
-    const plain = (text) => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     // ce qu'on tape vraiment pour certains noms (« csharp » pour C#, « js » pour JavaScript...)
     const ALIASES = { 'c#': 'csharp c sharp', '.net': 'dotnet', javascript: 'js', 'html / css': 'html css',
         postgresql: 'postgres', 'github actions': 'ci cd', 'vps ovh': 'serveur server', ubuntu: 'linux' };
@@ -565,14 +564,25 @@ export function initTechSearch() {
         setActive(-1);
     }
 
+    // Le tri se fait en douceur quand le navigateur sait faire une View Transition typée :
+    // les dossiers écartés s'effacent, les autres glissent à leur nouvelle place (app.css).
+    const smooth = (update) => {
+        const able = 'startViewTransition' in document && typeof ViewTransition !== 'undefined'
+            && 'types' in ViewTransition.prototype && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!able) { update(); return; }
+        projects.forEach((p, i) => { p.style.viewTransitionName = `filtered-${i}`; });
+        const done = () => projects.forEach((p) => { p.style.viewTransitionName = ''; });
+        document.startViewTransition({ update, types: ['filter'] }).finished.then(done, done);
+    };
+
+    const uses = (p, key) => key === null || p.dataset.techs.split('|').includes(key);
+    // (la mise à jour peut être différée d'une image par la transition : rien n'en dépend ensuite)
+    const filter = (key) => projects.forEach((p) => p.classList.toggle('is-filtered', !uses(p, key)));
+
     function apply(tech) {
         const key = tech.toLowerCase();
-        let count = 0;
-        projects.forEach((p) => {
-            const match = p.dataset.techs.split('|').includes(key);
-            p.classList.toggle('is-filtered', !match);
-            if (match) count++;
-        });
+        const count = projects.filter((p) => uses(p, key)).length;
+        smooth(() => filter(key));
         input.value = tech;
         clear.hidden = false;
         status.textContent = (count > 1 ? box.dataset.many : box.dataset.one).replace('{n}', count).replace('{tech}', tech);
@@ -580,7 +590,7 @@ export function initTechSearch() {
     }
 
     function reset() {
-        projects.forEach((p) => p.classList.remove('is-filtered'));
+        if (projects.some((p) => p.classList.contains('is-filtered'))) smooth(() => filter(null));
         input.value = '';
         clear.hidden = true;
         status.textContent = '';
