@@ -61,42 +61,4 @@ final class ContentRepository
 
         return $names;
     }
-
-    /**
-     * Quelques chiffres tirés de la base, pour la page d'accueil.
-     *
-     * @return array{skills: int, acquired: int, learning: int, goals: int, projects: int, technologies: int}
-     */
-    public function figures(): array
-    {
-        $row = $this->db->one(
-            "SELECT COUNT(*) AS skills,
-                    SUM(status = 'acquis')   AS acquired,
-                    SUM(status = 'en cours') AS learning,
-                    SUM(status = 'objectif') AS goals,
-                    (SELECT COUNT(*) FROM project)    AS projects,
-                    (SELECT COUNT(*) FROM technology) AS technologies
-               FROM skill",
-        ) ?? [];
-
-        return array_map('intval', $row);
-    }
-
-    /**
-     * Le détail derrière chaque chiffre : les noms, sans plus.
-     *
-     * @return array{acquired: list<string>, learning: list<string>, goals: list<string>, technologies: list<string>}
-     */
-    public function figureNames(): array
-    {
-        $skills = static fn (array $rows): array => array_column($rows, 'name');
-        $byStatus = fn (string $status): array => $skills($this->db->all('SELECT name FROM skill WHERE status = ? ORDER BY level DESC, id', [$status]));
-
-        return [
-            'acquired'     => $byStatus('acquis'),
-            'learning'     => $byStatus('en cours'),
-            'goals'        => $byStatus('objectif'),
-            'technologies' => $skills($this->db->all('SELECT name FROM technology ORDER BY name COLLATE NOCASE')),
-        ];
-    }
 }

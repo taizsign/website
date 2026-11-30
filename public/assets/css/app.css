@@ -781,66 +781,93 @@ html.is-gated, html.is-gated body { overflow: hidden; }
 }
 
 
-.figures {
-    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
-    margin: clamp(64px, 8vw, 112px) 0 20px;
-    border-block: 1px solid var(--line);
+/* Les compétences : un switch 48 ports, une compétence par port.
+   Branché et allumé = acquis, branché qui clignote = en cours, port libre cerclé de violet = objectif.
+   Au survol (ou au focus, au doigt) d'un port, sa fiche s'ouvre : vers le haut pour la rangée du haut, vers le bas pour celle du bas. */
+.switch-wrap { margin: clamp(64px, 8vw, 112px) 0 0; }
+.switch {
+    position: relative; display: flex; align-items: center; gap: 18px;
+    padding: 16px 38px 16px 30px; background: #1b1b21; border: 1px solid var(--ink);
+    box-shadow: 10px 10px 0 var(--violet-tint);
 }
-.figure { position: relative; padding: 28px 24px 28px 0; }
-.figure + .figure { padding-left: 24px; border-left: 1px solid var(--line); }
-.figure dt { font-size: clamp(56px, 7vw, 104px); font-weight: 600; letter-spacing: -.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.figure dd { margin: 12px 0 0; color: var(--muted); font-size: 15px; }
-.figure dd code {
-    display: block; width: fit-content; margin-top: 8px;
-    font-size: 11px; background: none; padding: 0; color: var(--faint); white-space: normal;
+/* les oreilles du rack, une vis de chaque côté */
+.switch::before, .switch::after {
+    content: ""; position: absolute; top: 50%; width: 9px; height: 9px; margin-top: -5px; border-radius: 50%;
+    background: #0d0d10; box-shadow: inset 0 0 0 1px #3a3a46;
 }
-/* le « ? » à côté du chiffre, et la liste qui apparaît au survol */
-.figure dt { display: flex; align-items: flex-start; gap: 10px; }
-/* le bouton qui ouvre la liste : une icône de liste (un « ? » se lisait comme un doute sur le chiffre) */
-.figure__help {
-    display: grid; place-items: center; flex: none; width: 34px; height: 34px; margin-top: .1em; padding: 0;
-    border: 1.5px solid var(--violet-light); border-radius: 50%; background: var(--bg); color: var(--violet); cursor: pointer;
-    transition: background-color .2s, border-color .2s, color .2s, transform .16s var(--ease-out);
+.switch::before { left: 9px; }
+.switch::after { right: 9px; }
+.switch__mark { flex: none; font: 700 24px/1 var(--mono); color: #a98bff; }
+.switch__ports { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.switch__group {
+    display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: minmax(0, 1fr);
+    gap: 7px 5px; margin: 0; padding: 0; list-style: none;
 }
-.figure__help svg { width: 17px; height: 17px; }
-.figure__help:hover, .figure__help:focus-visible, .figure.is-open .figure__help { background: var(--violet); border-color: var(--violet); color: #fff; }
-.figure__help:active { transform: scale(.94); }
-/* la fenêtre : elle reste ouverte tant que la souris est sur le chiffre ou sur elle */
-.figure__pop {
-    position: absolute; z-index: 5; top: calc(100% - 12px); left: 0;
-    width: min(440px, 86vw); padding: 16px 18px 18px;
-    background: var(--dark); color: #e9e9ef; box-shadow: 8px 8px 0 var(--violet-tint);
-    opacity: 0; visibility: hidden; transform: translateY(6px);
-    transition: opacity .18s, transform .22s var(--ease), visibility 0s .22s;
+.port { position: relative; display: grid; gap: 4px; outline: none; }
+.port__led { justify-self: center; width: 8px; height: 3px; background: #2c2c36; }
+.port__jack {
+    position: relative; aspect-ratio: 1.15; background: #34343f; transition: background-color .15s;
+    clip-path: polygon(0 0, 100% 0, 100% 74%, 72% 74%, 72% 100%, 28% 100%, 28% 74%, 0 74%);
 }
-.figure + .figure .figure__pop { left: 24px; }
-.figure:last-child .figure__pop { left: auto; right: 0; }
-.figure.is-open .figure__pop, html:not(.js) .figure:focus-within .figure__pop { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.port__jack::before {
+    content: ""; position: absolute; inset: 1.5px;
+    clip-path: polygon(0 0, 100% 0, 100% 74%, 72% 74%, 72% 100%, 28% 100%, 28% 74%, 0 74%);
+    background: repeating-linear-gradient(90deg, #4a4a56 0 1.5px, transparent 1.5px 3.5px) 50% 3px / 56% 4px no-repeat, #0b0b0e;
+}
+/* la rangée du bas est montée tête-bêche, comme sur un vrai switch */
+.port:nth-child(even) .port__led { order: 2; }
+.port:nth-child(even) .port__jack { transform: scaleY(-1); }
+.port--up .port__jack, .port--sync .port__jack { background: #a98bff; }
+.port--up .port__jack::before, .port--sync .port__jack::before { background: linear-gradient(#d9cdfb, #d9cdfb) 50% 3px / 56% 3px no-repeat, #3a2d66; }
+.port--up .port__led, .port--sync .port__led { background: #a98bff; }
+.port--sync .port__led { animation: port-act 1.3s steps(1) infinite; animation-delay: calc(var(--i, 0) * -170ms); }
+.port--free .port__jack { background: #6a5a9c; }
+.port[tabindex] { cursor: default; }
+.port[tabindex]:hover .port__jack, .port[tabindex]:focus-visible .port__jack { background: #fff; }
+@keyframes port-act { 0%, 30%, 52%, 80% { background: #a98bff; } 18%, 42%, 66% { background: #2c2c36; } }
 
-.figure__search {
-    width: 100%; margin-bottom: 12px; padding: 9px 12px 9px 34px;
-    border: 1px solid var(--dark-line); border-radius: 0; background: #17171c;
-    color: #fff; font: 14px/1.2 var(--sans); outline: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239a9aa8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E");
-    background-repeat: no-repeat; background-position: 11px 50%; background-size: 15px;
-    transition: border-color .2s;
+.port__tip {
+    --tx: -50%; --ty: 4px;
+    position: absolute; z-index: 6; bottom: calc(100% + 12px); left: 50%; width: 270px; padding: 12px 14px 14px;
+    background: var(--dark); border: 1px solid var(--dark-line); box-shadow: 6px 6px 0 var(--violet-tint);
+    color: var(--dark-muted); font-size: 13.5px; line-height: 1.45; text-align: left;
+    opacity: 0; visibility: hidden; pointer-events: none; transform: translate(var(--tx), var(--ty));
+    transition: opacity .15s, transform .2s var(--ease-out), visibility 0s .2s;
 }
-.figure__search::placeholder { color: var(--dark-muted); }
-.figure__search:focus { border-color: var(--violet-light); }
-.figure__search::-webkit-search-cancel-button { filter: invert(1) opacity(.5); }
+.port:nth-child(even) .port__tip { --ty: -4px; bottom: auto; top: calc(100% + 12px); }
+.port:hover .port__tip, .port:focus .port__tip { --ty: 0px; opacity: 1; visibility: visible; transition-delay: 0s; }
+.switch__group:first-child .port:nth-child(-n + 6) .port__tip { --tx: 0%; left: -6px; }
+.switch__group:last-child .port:nth-child(n + 7) .port__tip { --tx: 0%; left: auto; right: -6px; }
+.port__id { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font: 11px/1.4 var(--mono); color: var(--dark-muted); }
+.port__id em { font-style: normal; color: #a98bff; }
+.port__tip strong { display: block; margin-bottom: 4px; color: #fff; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
 
-.figure__list { columns: 2; column-gap: 22px; font-size: 13.5px; line-height: 1.45; }
-/* sur petit écran, la fenêtre s'ouvre sous la grille des chiffres, sur toute la largeur */
-@media (max-width: 900px) {
-    .figures { position: relative; }
-    .figure { position: static; }
-    .figure__pop, .figure + .figure .figure__pop, .figure:last-child .figure__pop { top: calc(100% + 8px); left: 0; right: 0; width: auto; }
+/* à l'arrivée, les voyants s'allument port après port, comme un switch qui démarre */
+.js .switch-wrap[data-reveal] .port__led { opacity: 0; transition: opacity .12s linear calc(.45s + var(--i, 0) * 30ms); }
+.js .switch-wrap[data-reveal].is-visible .port__led { opacity: 1; }
+
+.switch__legend { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 26px; font-size: 15px; color: var(--muted); }
+.legend { display: inline-flex; align-items: center; gap: 9px; }
+.legend::before { content: ""; width: 10px; height: 4px; background: var(--violet); }
+.legend--sync::before { animation: legend-act 1.3s steps(1) infinite; }
+.legend--free::before { background: none; box-shadow: inset 0 0 0 1.5px var(--violet); }
+@keyframes legend-act { 0%, 30%, 52%, 80% { background: var(--violet); } 18%, 42%, 66% { background: var(--violet-light); } }
+.legend b { color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.switch__legend .link { margin-left: auto; }
+
+/* sur téléphone : deux blocs de 12 ports par rangée, et la fiche s'ouvre au-dessus du switch, sur toute sa largeur */
+@media (max-width: 640px) {
+    .switch { padding: 12px 28px 12px 24px; gap: 10px; }
+    .switch::before { left: 7px; }
+    .switch::after { right: 7px; }
+    .switch__mark { display: none; }
+    .switch__ports { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+    .switch__group { gap: 5px 3px; }
+    .port { position: static; }
+    .switch .switch__group .port:nth-child(n) .port__tip { --tx: 0%; --ty: 4px; left: 8px; right: 8px; width: auto; top: auto; bottom: calc(100% + 10px); }
+    .switch .switch__group .port:nth-child(n):is(:hover, :focus) .port__tip { --ty: 0px; }
+    .switch__legend .link { margin-left: 0; }
 }
-.figure__list li { break-inside: avoid; padding: 3px 0; color: #d6d6de; transition: color .15s, opacity .15s; }
-.figure__list.is-searching li { opacity: .38; }
-.figure__list li.is-match { color: #b293ff; opacity: 1; font-weight: 600; }
-
-.figures__note { font-size: 15px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; }
 
 /* Projets (liste) */
 
@@ -1511,10 +1538,19 @@ a.row__link:hover .row__arrow { transform: translate(3px, -3px); }
     .apt__body { font-size: 12px; padding: 12px 12px 14px; }
     .apt__ctl i { width: 34px; }
 }
-.apt__prompt { color: #16c60c; font-weight: 700; }
+.apt__prompt { color: #a98bff; font-weight: 700; }
 .apt__dim { color: #767676; }
 .apt__list { margin: 0; }
-.apt__pkg { color: #16c60c; overflow-wrap: anywhere; }
+/* deux colonnes partagées par toutes les lignes : le paquet à gauche, son commentaire à droite */
+.apt__list { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 3ch; }
+.apt__row { display: grid; grid-template-columns: subgrid; grid-template-rows: auto 1fr; grid-column: 1 / -1; }
+.apt__pkg { color: #a98bff; overflow-wrap: anywhere; }
+.apt__note { grid-column: 2; grid-row: 1 / span 2; padding-left: 2ch; text-indent: -2ch; color: #767676; }
+@media (max-width: 640px) {
+    .apt__list { grid-template-columns: minmax(0, 1fr); }
+    .apt__row { grid-template-rows: none; }
+    .apt__note { grid-column: 1; grid-row: auto; margin-left: 2ch; }
+}
 .apt__suite { color: #cccccc; }
 .apt__name { display: block; padding-left: 2ch; color: #767676; }
 .apt__caret { display: inline-block; width: .6em; height: .14em; vertical-align: -.1em; background: #cccccc; animation: caret 1.06s step-end infinite; }
@@ -2165,9 +2201,6 @@ html:active-view-transition-type(filter)::view-transition-group(*) { animation-d
 /* Responsive */
 
 @media (max-width: 1100px) {
-    .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .figure:nth-child(3) { padding-left: 0; border-left: 0; }
-    .figure:nth-child(n + 3) { border-top: 1px solid var(--line); }
     .feeds { grid-template-columns: 1fr; }
     /* héros : plus assez de largeur pour deux colonnes côte à côte. L'offre passe sous le nom,
        toujours calée à droite : la main en haut, le nom, puis l'offre, en escalier. */
@@ -2225,14 +2258,9 @@ html:active-view-transition-type(filter)::view-transition-group(*) { animation-d
     .foot__nav a, .foot__end a { display: inline-block; padding: 10px 0; }
     .foot__nav, .foot__end { gap: 0 22px; }
     .lang__flag { padding: 9px 6px; margin: -9px -6px; }
-    .figure__help { width: 40px; height: 40px; margin-left: -4px; }
     .thread { padding-left: 30px; }
     .thread__item { grid-template-columns: minmax(0, 1fr); }
     .thread__item::before { left: -30px; }
-    .figures { grid-template-columns: 1fr 1fr; }
-    .figure { padding: 20px 12px 20px 0; }
-    .figure + .figure { padding-left: 12px; }
-    .figure:nth-child(3) { padding-left: 0; }
     .foot__bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
     .insight { grid-template-columns: minmax(0, 1fr); gap: 8px; }
 

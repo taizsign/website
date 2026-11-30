@@ -402,53 +402,6 @@ export function initSkillSearch() {
 }
 
 /**
- * Les listes derrière les chiffres de l'accueil.
- * La fenêtre s'ouvre au survol du « ? » et reste ouverte tant que la souris
- * ne quitte pas le chiffre ou la fenêtre. La recherche met en violet les noms
- * qui correspondent, même avec une faute de frappe ou sans les accents.
- */
-export function initFigures() {
-    const figures = document.querySelectorAll('.figure');
-    if (!figures.length) return;
-
-    figures.forEach((figure) => {
-        const help = figure.querySelector('.figure__help');
-        const input = figure.querySelector('.figure__search');
-        const list = figure.querySelector('.figure__list');
-        if (!help || !input || !list) return;
-        const items = [...list.children];
-
-        const open = () => { figure.classList.add('is-open'); help.setAttribute('aria-expanded', 'true'); };
-        const close = () => {
-            figure.classList.remove('is-open');
-            help.setAttribute('aria-expanded', 'false');
-            if (figure.contains(document.activeElement)) document.activeElement.blur();
-        };
-
-        // Le survol n'existe qu'à la souris. Au doigt, un tap ouvre ou ferme la fenêtre,
-        // sans donner le focus à la recherche (le clavier virtuel cacherait la liste).
-        let touch = false;
-        help.addEventListener('pointerdown', (event) => { touch = event.pointerType !== 'mouse'; });
-        help.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') open(); });
-        help.addEventListener('click', () => {
-            if (figure.classList.contains('is-open')) close();
-            else { open(); if (!touch) input.focus(); }
-            touch = false;
-        });
-        // la fenêtre est dans le chiffre : quitter l'un sans entrer dans l'autre la ferme
-        figure.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') close(); });
-        figure.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); help.focus(); } });
-        figure.addEventListener('focusout', (event) => { if (!figure.contains(event.relatedTarget)) figure.classList.remove('is-open'); });
-
-        input.addEventListener('input', () => {
-            const query = plain(input.value);
-            list.classList.toggle('is-searching', query !== '');
-            items.forEach((li) => li.classList.toggle('is-match', query !== '' && matches(li.textContent, query)));
-        });
-    });
-}
-
-/**
  * Au bout de 7 secondes en haut de l'accueil, une flèche dessinée part sous le J de
  * « Jacquis » et descend vers l'indicateur de défilement : elle se trace, reste
  * une seconde, puis s'en va. Une seule fois, et seulement si l'on n'a pas encore

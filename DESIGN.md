@@ -217,7 +217,7 @@ Une palette d'encre et de papier, réchauffée d'un seul violet saturé qui anno
 - **Label** (JetBrains Mono 400, 11.5 à 12.5px, espacement 0.1 à 0.16em, en capitales) : menu, faits de l'accueil, clés des blocs, dates, compteurs, noms de flux.
 - **Code** (JetBrains Mono 400, 13.5px, interligne 1.7) : extraits de code ; le code en ligne descend à 0.86em.
 
-Les gros chiffres (compteurs de l'accueil, numéros de la page Veille) reprennent le gras serré des titres, entre 48 et 104 px.
+Les gros chiffres (numéros de la page Veille) reprennent le gras serré des titres, entre 48 et 104 px.
 
 ### Named Rules
 **La règle des trois voix.** Mona Sans parle, JetBrains Mono annote, Newsreader ne sert qu'au paragraphe où Raphaël se raconte. Aucune quatrième police (le point-virgule d'Inter Tight n'en est pas une : un seul caractère).
@@ -232,7 +232,7 @@ La grille change selon le contenu :
 - un partage 4/8, avec un résumé à gauche et le texte à droite ;
 - deux colonnes pour « Qui je suis » : le paragraphe à gauche, la fenêtre de l'assistant à droite ;
 - trois colonnes pour les axes de la veille et les flux ;
-- quatre colonnes pour les chiffres, qui passent à deux sous 1100 px ;
+- le switch de l'accueil : quatre blocs de 12 ports, deux par rangée sur téléphone ;
 - 5/7 pour une fiche projet, avec le texte à gauche et le schéma à droite ;
 - 7/5 dans le pied de page.
 
@@ -260,7 +260,7 @@ Le système est à plat. La profondeur passe par les filets, les fonds pâles et
 
 ## Shapes
 
-Les angles sont droits : fiches, champs, console, fenêtres, bulles, cadres de schéma, jalons de frise. Les boutons sont des pilules (pill). De petits arrondis restent tolérés là où la typographie l'impose : code en ligne (sm), touches de clavier (4 px), drapeaux de langue (2 px), bulles d'aide (md). Les cercles sont réservés aux points et aux boutons ronds : LED, point de progression, bouton burger, bouton de liste des chiffres de l'accueil, feux de la fenêtre de l'assistant. Le surligneur a un arrondi irrégulier (0.1em, 0.3em, 0.15em, 0.25em) pour imiter un vrai trait de feutre.
+Les angles sont droits : fiches, champs, console, fenêtres, bulles, cadres de schéma, jalons de frise. Les boutons sont des pilules (pill). De petits arrondis restent tolérés là où la typographie l'impose : code en ligne (sm), touches de clavier (4 px), drapeaux de langue (2 px), bulles d'aide (md). Les cercles sont réservés aux points et aux boutons ronds : LED, point de progression, bouton burger, vis du switch de l'accueil, feux de la fenêtre de l'assistant. Le surligneur a un arrondi irrégulier (0.1em, 0.3em, 0.15em, 0.25em) pour imiter un vrai trait de feutre.
 
 ### Named Rules
 **La règle de la pilule.** Seuls les boutons sont des pilules. Tout le reste a des angles droits.
@@ -324,7 +324,7 @@ La signature de l'accueil, dessinée dans un canvas, sans bibliothèque :
 Un seul geste par section, tiré de son contenu, jamais le même fondu répété partout (`motion.js`) :
 - **Titres :** les mots montent de derrière une ligne (1 s, 45 ms d'écart entre deux mots), puis le surligneur passe.
 - **« Qui je suis » :** la lecture s'allume mot à mot au rythme du défilement ; les mots surlignés se colorent quand on les atteint.
-- **Chiffres :** ils comptent jusqu'à leur valeur à leur apparition, sans effet de plus.
+- **Switch de l'accueil :** une compétence par port. Branché et allumé : acquis ; voyant qui clignote : en cours ; port libre cerclé de violet : objectif. Les voyants s'allument port après port à l'apparition, et la fiche du port s'ouvre au survol ou au focus.
 - **Projets :** le schéma s'incline vers la souris (7° au plus) et son ombre décalée part à l'opposé, comme sous une lampe.
 - **Terminal :** il arrive incliné, comme un écran qu'on pose, et se redresse une seule fois. La commande se tape ensuite à un rythme de frappe humain, puis la liste sort.
 - **Pied de page :** la trame du fond sombre s'allume en violet autour de la souris, comme celle de la page claire.
