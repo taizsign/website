@@ -128,7 +128,6 @@ $letters = function (string $word, int $offset = 0): string {
         <?php
         // Un switch 48 ports : une compétence par port, dans l'ordre acquis, en cours, objectif.
         $state = ['acquis' => 'up', 'en cours' => 'sync', 'objectif' => 'free'];
-        $count = array_count_values(array_column($skills, 'status'));
         $ports = array_chunk(array_pad($skills, max(48, count($skills)), null), 12);
         ?>
         <figure class="switch-wrap" data-reveal>
@@ -156,10 +155,8 @@ $letters = function (string $word, int $offset = 0): string {
                     <?php endforeach; ?>
                 </div>
             </div>
-            <figcaption class="switch__legend">
-                <?php foreach ($state as $status => $class): ?>
-                    <span class="legend legend--<?= $class ?>"><?= $this->t($status) ?> <b><?= $count[$status] ?? 0 ?></b></span>
-                <?php endforeach; ?>
+            <span class="switch__shadow" aria-hidden="true"></span>
+            <figcaption class="switch__foot">
                 <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences →') ?></a>
             </figcaption>
         </figure>
