@@ -144,7 +144,7 @@ $letters = function (string $word, int $offset = 0): string {
                                     <li class="port port--<?= $state[$skill['status']] ?>" tabindex="0" style="--i: <?= $n ?>">
                                         <span class="port__led"></span><span class="port__jack"></span>
                                         <span class="port__tip">
-                                            <span class="port__id">Gi0/<?= $n + 1 ?><em><?= $this->t($skill['status']) ?></em></span>
+                                            <span class="port__id">Gi0/<?= $n + 1 ?><a href="<?= $this->url('skills') ?>"><?= $this->t('À voir dans mes compétences') ?></a></span>
                                             <strong><?= $this->e($skill['name']) ?></strong>
                                             <?= $this->e((string) $skill['detail']) ?>
                                         </span>

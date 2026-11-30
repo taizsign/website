@@ -86,6 +86,7 @@ return [
     '{n} projets utilisent {tech}'             => '{n} projects use {tech}',
     'Interroger mes compétences →'             => 'Query my skills →',
     'Mes compétences, une par port'            => 'My skills, one per port',
+    'À voir dans mes compétences'              => 'More in my skills',
     "De la <em>base de données</em><br>jusqu'au <em>serveur</em>." => 'From the <em>database</em><br>all the way to the <em>server</em>.',
     'En ce moment'                             => 'Right now',
     'Ce que je ne sais <em>pas encore</em> faire.' => "What I <em>can't do yet</em>.",

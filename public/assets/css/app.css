@@ -870,11 +870,20 @@ html.is-gated, html.is-gated body { overflow: hidden; }
     transition: opacity .15s, transform .2s var(--ease-out), visibility 0s .2s;
 }
 .port:nth-child(even) .port__tip { --ty: -4px; bottom: auto; top: calc(100% + 12px); }
-.port:hover .port__tip, .port:focus .port__tip { --ty: 0px; opacity: 1; visibility: visible; transition-delay: 0s; }
+/* la fiche reste ouverte quand la souris passe du port à elle (le pont ::before couvre l'écart), pour cliquer son lien */
+.port:hover .port__tip, .port:focus-within .port__tip { --ty: 0px; opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.port__tip::before { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
+.port:nth-child(even) .port__tip::before { top: auto; bottom: 100%; }
 .switch__group:first-child .port:nth-child(-n + 6) .port__tip { --tx: 0%; left: -6px; }
 .switch__group:last-child .port:nth-child(n + 7) .port__tip { --tx: 0%; left: auto; right: -6px; }
 .port__id { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; font: 11px/1.4 var(--mono); color: var(--dark-muted); }
-.port__id em { font-style: normal; color: #a98bff; }
+/* le lien passé au surligneur, comme les textes en base sur fond sombre ; au survol, le trait monte jusqu'en haut des lettres */
+.port__id a {
+    color: #fff; text-decoration: none; white-space: nowrap; padding: 0 .2em; margin: 0 -.2em;
+    background: linear-gradient(rgba(106, 46, 224, .75), rgba(106, 46, 224, .75)) no-repeat 0 90% / 100% .5em;
+    border-radius: .1em .3em .15em .25em; transition: background-size .2s var(--ease-out);
+}
+.port__id a:hover, .port__id a:focus-visible { background-size: 100% 100%; }
 .port__tip strong { display: block; margin-bottom: 4px; color: #fff; font-size: 15.5px; font-weight: 600; letter-spacing: -.01em; }
 
 /* à l'arrivée, les voyants s'allument port après port, comme un switch qui démarre */
@@ -892,7 +901,7 @@ html.is-gated, html.is-gated body { overflow: hidden; }
     .switch__group { gap: 5px 3px; }
     .port { position: static; }
     .switch .switch__group .port:nth-child(n) .port__tip { --tx: 0%; --ty: 4px; left: 8px; right: 8px; width: auto; top: auto; bottom: calc(100% + 10px); }
-    .switch .switch__group .port:nth-child(n):is(:hover, :focus) .port__tip { --ty: 0px; }
+    .switch .switch__group .port:nth-child(n):is(:hover, :focus-within) .port__tip { --ty: 0px; }
     .switch__foot { justify-content: flex-start; }
 }
 
