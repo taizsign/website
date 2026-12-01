@@ -22,6 +22,8 @@ $alternates = $this->alternates();
     <meta name="description" content="<?= $this->e($pageDescription) ?>">
     <meta name="author" content="<?= $this->e($site['name']) ?>">
     <meta name="theme-color" content="#ffffff">
+    <?php // l'extension Dark Reader réécrivait toute la feuille de style à chaque page : la main et la nuée gelaient (Brave) ?>
+    <meta name="darkreader-lock">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="<?= $this->e($site['name']) ?>">
     <meta property="og:url" content="<?= $this->e($site['url'] . $alternates[$locale]['url']) ?>">

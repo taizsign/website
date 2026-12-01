@@ -110,9 +110,11 @@ export function initHero(section) {
 
     const hand = { k: 1, cos: 1, sin: 0, fx: 0, fy: 0 };
     let W = 0, H = 0, dpr = 1, tx = 0, ty = 0, dir = [-1, 0], angle = 0, ceil = -1e9;
+    // place du canvas dans le document, mesurée par layout() : à chaque image, seul le défilement la déplace
+    let originX = 0, originY = 0;
     let particles = [], t0 = 0, litAt = 0, lit = false, last = 0;
     let touching = false, flown = false;
-    let raf = 0, visible = true;
+    let raf = 0, visible = true, started = false;
     const pointer = { x: -1e4, y: -1e4 };
 
     function toScreen(u, v) {
@@ -143,6 +145,7 @@ export function initHero(section) {
 
         // le « l » peut être encore en train de monter (entrée du nom) : on vise sa place finale
         const cr = canvas.getBoundingClientRect(), pr = perch.getBoundingClientRect();
+        originX = cr.left + scrollX; originY = cr.top + scrollY;
         const letter = perch.closest('.ch');
         const moving = letter ? getComputedStyle(letter).transform : 'none';
         const shift = moving && moving !== 'none' ? new DOMMatrixReadOnly(moving).m42 : 0;
@@ -176,7 +179,10 @@ export function initHero(section) {
         ].filter(Boolean);
         // l'offre et les boutons gardent de l'air : la main ne s'en approche pas à moins de 24 px
         const asides = [offer && box(rect(offer), null, 24), ...buttons.map((b) => box(rect(b), null, 24))].filter(Boolean);
-        const inside = (bs, x, high, low) => bs.some(([x0, y0, x1, y1]) => x > x0 && x < x1 && low > y0 && high < y1);
+        const inside = (bs, x, high, low) => {
+            for (const b of bs) if (x > b[0] && x < b[2] && low > b[1] && high < b[3]) return true;
+            return false;
+        };
 
         // Les points de la main mal placés : « hard » ne doit jamais arriver (barre, lignes du haut,
         // offre, boutons, bas du héros) ; « soft », ce sont des cases qui frôlent le nom.
@@ -191,22 +197,41 @@ export function initHero(section) {
             }
             return { hard, soft };
         };
-        // un point sur cent peut frôler le nom (le haut du « l »), aucun ne touche le reste
-        const fits = (pts, s, d) => { const m = misses(pts, s, d); return m.hard === 0 && m.soft <= pts.length * 0.01; };
+        // un point sur cent peut frôler le nom (le haut du « l »), aucun ne touche le reste.
+        // Même règle que misses(), mais on s'arrête au premier point qui la viole : compter tous les points
+        // de chaque taille essayée (jusqu'à 23 tailles × 5 angles) gelait le démarrage de la main
+        const fits = (pts, s, d) => {
+            const limit = pts.length * 0.01, up = 30 * Math.max(0, d[1]), down = 30 * Math.max(0, -d[1]);
+            let soft = 0;
+            for (const [X, Y] of pts) {
+                const x = tx + s * X, y = ty + s * Y, high = y - up, low = y + down;
+                if (high < barLine || low > H - 24 || (high < metaLine && x < factsEnd) || inside(asides, x, high, low)) return false;
+                if ((x - tx) ** 2 + (y - ty) ** 2 >= 44 * 44 && inside(names, x, high, low) && ++soft > limit) return false;
+            }
+            return true;
+        };
 
         // Plusieurs angles possibles, de la main qui descend vers le « l » à celle qui remonte
         // vers lui : on garde le plus horizontal, sauf si un autre permet une main nettement plus grande.
         // Sur mobile, la main descend du coin en haut à droite, dans l'espace libre au-dessus du nom.
+        // Même fenêtre et même mise en page, même pose : en revenant sur l'accueil (le logo),
+        // la main reprend celle trouvée plus tôt dans la visite au lieu de refaire toute la recherche.
+        const key = JSON.stringify([narrow, ideal, H, tx, ty, barLine, metaLine, factsEnd, names, asides],
+            (k, v) => (typeof v === 'number' ? Math.round(v * 10) / 10 : v));
         let best = null;
-        for (const slope of narrow ? [0.85] : [0.16, 0.32, 0, 0.5, -0.2]) {
-            const n = Math.hypot(1, slope), d = [-1 / n, slope / n];
-            const a = Math.atan2(d[1], d[0]) - BASE_ANGLE;
-            const pts = outline(a);
-            let s = ideal;
-            while (s > ideal * 0.5 && !fits(pts, s, d)) s *= 0.97;
-            // si aucun angle ne tient, on garde celui qui déborde le moins
-            const miss = fits(pts, s, d) ? 0 : (({ hard, soft }) => hard * 10 + soft)(misses(pts, s, d));
-            if (!best || miss < best.miss || (miss === best.miss && s > best.s * 1.15)) best = { s, d, a, miss };
+        try { const memo = JSON.parse(sessionStorage.getItem('hero-pose')); if (memo?.key === key) best = memo.best; } catch { /* stockage indisponible */ }
+        if (!best) {
+            for (const slope of narrow ? [0.85] : [0.16, 0.32, 0, 0.5, -0.2]) {
+                const n = Math.hypot(1, slope), d = [-1 / n, slope / n];
+                const a = Math.atan2(d[1], d[0]) - BASE_ANGLE;
+                const pts = outline(a);
+                let s = ideal;
+                while (s > ideal * 0.5 && !fits(pts, s, d)) s *= 0.97;
+                // si aucun angle ne tient, on garde celui qui déborde le moins
+                const miss = fits(pts, s, d) ? 0 : (({ hard, soft }) => hard * 10 + soft)(misses(pts, s, d));
+                if (!best || miss < best.miss || (miss === best.miss && s > best.s * 1.15)) best = { s, d, a, miss };
+            }
+            try { sessionStorage.setItem('hero-pose', JSON.stringify({ key, best })); } catch { /* tant pis */ }
         }
         dir = best.d;
         angle = best.a;
@@ -288,7 +313,8 @@ export function initHero(section) {
             } else if (reach < 0.8) touching = false;
         }
 
-        const cr = canvas.getBoundingClientRect();
+        // sans getBoundingClientRect : le lire à chaque image forçait un recalcul de la mise en page (240 fois par seconde)
+        const cr = { left: originX - scrollX, top: originY - scrollY };
         const scroll = reduce ? 0 : clamp01(-cr.top / (H * 0.75));
         const mx = pointer.x - cr.left, my = pointer.y - cr.top;
         const pull = 1 - Math.exp(-dt * 10);
@@ -402,7 +428,8 @@ export function initHero(section) {
     }
 
     function loop() {
-        if (!reduce && visible && !frozen && !document.hidden && !raf) raf = requestAnimationFrame(frame);
+        // rien avant le départ (polices et transition entre pages) : la boucle tournait à vide pendant la transition
+        if (started && !reduce && visible && !frozen && !document.hidden && !raf) raf = requestAnimationFrame(frame);
     }
 
     new IntersectionObserver(([entry]) => {
@@ -430,10 +457,15 @@ export function initHero(section) {
         }, 100);
     });
 
-    // Attendre les polices : la position du « l » en dépend.
-    (document.fonts?.ready ?? Promise.resolve()).then(() => {
+    // Attendre les polices (la position du « l » en dépend) et la fin de la transition entre les pages
+    // (boot.js) : arrivée par le logo, la main se forme sur une page déjà découverte, comme après F5.
+    // Une image de plus : la fin de la transition recalcule les styles de toute la page, la main ne la paie pas.
+    Promise.all([document.fonts?.ready, window.pageRevealed]).then(() => new Promise((next) => {
+        requestAnimationFrame(() => setTimeout(next));
+    })).then(() => {
         build(settled);
         t0 = performance.now();
+        started = true;
         if (settled) { lit = true; litAt = t0 - WAVE; section.classList.add('is-lit'); }
         section.classList.add('is-waking');
         if (reduce) frame(t0);

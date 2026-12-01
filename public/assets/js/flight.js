@@ -6,10 +6,17 @@
  *
  * Pas sur la page d'accueil, pas sur le détail d'un projet, pas en revenant en arrière,
  * et une seule fois par rubrique et par visite pour ne pas lasser.
+ *
+ * Tout le mouvement est confié au compositeur du navigateur : chaque vol est calculé une fois,
+ * en images clés le long de sa courbe (Web Animations, transform et opacity), et les deux ailes
+ * sont des éléments à part qui battent seuls (CSS, transform). Aucune boucle JavaScript, aucun
+ * dessin à chaque image : une page occupée ne peut plus figer la nuée. Elle part une fois la
+ * transition entre les pages terminée (boot.js).
  */
 
 const DURATION = 3000;
-const SVG_NS = 'http://www.w3.org/2000/svg';
+const STEPS = 32;              // images clés par vol, réparties à distance égale sur la courbe
+const RATIO = 36 / 44;         // hauteur / largeur du dessin (viewBox -22 -20 44 36)
 
 // [aile du haut, aile du bas]
 const COLORS = [
@@ -27,13 +34,16 @@ const WING = `
     <path d="M-1 0 C -8 1, -17 5, -14 12 C -11 16, -4 9, -1 2 Z" class="wing__bottom"/>
     <circle cx="-13" cy="-9" r="2.2" class="wing__spot"/>`;
 
+// l'aile gauche occupe la moitié gauche du dessin, la droite en est le miroir ; le corps passe par-dessus
 const MARKUP = `
-    <g class="wing">${WING}</g>
-    <g transform="scale(-1 1)"><g class="wing">${WING}</g></g>
-    <g class="butterfly__body">
-        <ellipse cx="0" cy="1" rx="1.6" ry="8"/>
-        <path d="M-0.5 -6 C -2 -11, -4 -14, -6 -15 M0.5 -6 C 2 -11, 4 -14, 6 -15"/>
-    </g>`;
+    <span class="flyer__wing flyer__wing--l"><svg viewBox="-22 -20 22 36">${WING}</svg></span>
+    <span class="flyer__wing flyer__wing--r"><svg viewBox="0 -20 22 36"><g transform="scale(-1 1)">${WING}</g></svg></span>
+    <svg class="flyer__body" viewBox="-22 -20 44 36">
+        <g class="butterfly__body">
+            <ellipse cx="0" cy="1" rx="1.6" ry="8"/>
+            <path d="M-0.5 -6 C -2 -11, -4 -14, -6 -15 M0.5 -6 C 2 -11, 4 -14, 6 -15"/>
+        </g>
+    </svg>`;
 
 const rand = (min, max) => min + Math.random() * (max - min);
 
@@ -71,7 +81,7 @@ function bezier(p, t) {
 /**
  * Le paramètre t d'une Bézier n'avance pas à vitesse constante le long de la courbe.
  * On mesure la longueur cumulée sur 120 points, puis on convertit « fraction de distance »
- * en t : le papillon parcourt la même distance à chaque image.
+ * en t : les images clés sont à distance égale, le papillon avance donc d'un pas régulier.
  */
 function arcTable(curve, steps = 120) {
     const lengths = [0];
@@ -95,19 +105,21 @@ function paramAtDistance(lengths, fraction) {
     return (lo + (target - lengths[lo]) / span) / (lengths.length - 1);
 }
 
+/** Un papillon : son élément et les images clés de tout son vol. */
 function makeButterfly(index, W, H) {
     const [top, bottom] = COLORS[index % COLORS.length];
     const size = rand(28, 46) * (W < 640 ? 0.8 : 1);
+    const height = size * RATIO;
 
-    const svg = document.createElementNS(SVG_NS, 'svg');
-    svg.setAttribute('viewBox', '-22 -20 44 36');
-    svg.setAttribute('class', 'flyer');
-    svg.style.width = `${size}px`;
-    svg.style.setProperty('--c1', top);
-    svg.style.setProperty('--c2', bottom);
-    svg.style.setProperty('--flap', `${rand(0.2, 0.26).toFixed(3)}s`);
-    svg.style.setProperty('--phase', `${-rand(0, 0.26).toFixed(3)}s`);
-    svg.innerHTML = MARKUP;
+    const el = document.createElement('span');
+    el.className = 'flyer';
+    el.style.width = `${size.toFixed(1)}px`;
+    el.style.height = `${height.toFixed(1)}px`;
+    el.style.setProperty('--c1', top);
+    el.style.setProperty('--c2', bottom);
+    el.style.setProperty('--flap', `${rand(0.2, 0.26).toFixed(3)}s`);
+    el.style.setProperty('--phase', `${-rand(0, 0.26).toFixed(3)}s`);
+    el.innerHTML = MARKUP;
 
     // Départ : en bas de la page, côté gauche.
     const start = [W * rand(0.03, 0.2), H * rand(0.6, 0.88)];
@@ -129,25 +141,45 @@ function makeButterfly(index, W, H) {
         [start[0] + (2 * dx) / 3 + nx * bend, start[1] + (2 * dy) / 3 + ny * bend],
         end,
     ];
+    const lengths = arcTable(curve);
 
     const delay = rand(0, 550);
+    // chaque papillon finit sa course avant la fin des 3 secondes
+    const duration = DURATION - delay - rand(0, 350);
+    const sway = { amp: rand(3, 6), phase: rand(0, Math.PI * 2) };
+    const scale = rand(0.85, 1.15);
 
-    return {
-        svg,
-        size,
-        curve,
-        lengths: arcTable(curve),
-        delay,
-        // chaque papillon finit sa course avant la fin des 3 secondes
-        duration: DURATION - delay - rand(0, 350),
-        sway: { amp: rand(3, 6), phase: rand(0, Math.PI * 2) },
-        scale: rand(0.85, 1.15),
-    };
+    const frames = [];
+    for (let k = 0; k <= STEPS; k++) {
+        const t = k / STEPS;
+        const [[x, y], [tx, ty]] = bezier(curve, paramAtDistance(lengths, t));
+
+        // léger balancement, lent et régulier (une oscillation sur tout le vol)
+        const tl = Math.hypot(tx, ty) || 1;
+        const s = sway.amp * Math.sin(Math.PI * 2 * t + sway.phase);
+        const px = x + (-ty / tl) * s;
+        const py = y + (tx / tl) * s;
+
+        // la tête suit la direction du vol
+        const heading = Math.atan2(tx, -ty) * 180 / Math.PI;
+        const rotate = Math.max(-70, Math.min(70, heading * 0.8));
+
+        // apparition en douceur sur les 300 premières millisecondes
+        const a = Math.min(1, (t * duration) / 300);
+        const ease = a * a * (3 - 2 * a);
+
+        frames.push({
+            offset: t,
+            opacity: +ease.toFixed(3),
+            transform: `translate3d(${(px - size / 2).toFixed(1)}px, ${(py - height / 2).toFixed(1)}px, 0) `
+                + `rotate(${rotate.toFixed(1)}deg) scale(${(scale * (0.6 + 0.4 * ease)).toFixed(3)})`,
+        });
+    }
+
+    return { el, frames, delay, duration };
 }
 
-export function initFlight() {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !isSectionOpening()) return;
-
+function release() {
     const W = innerWidth, H = innerHeight;
     const count = W < 640 ? 6 : 10;
 
@@ -156,47 +188,16 @@ export function initFlight() {
     layer.setAttribute('aria-hidden', 'true');
 
     const flock = Array.from({ length: count }, (_, i) => makeButterfly(i, W, H));
-    flock.forEach((b) => layer.appendChild(b.svg));
+    flock.forEach((b) => layer.appendChild(b.el));
     document.body.appendChild(layer);
 
-    const t0 = performance.now();
+    const flights = flock.map((b) => b.el.animate(b.frames, { duration: b.duration, delay: b.delay, easing: 'linear', fill: 'both' }));
+    Promise.allSettled(flights.map((f) => f.finished)).then(() => layer.remove());
+    // filet de sécurité si une animation ne se termine jamais (onglet caché, navigateur qui l'annule)
+    setTimeout(() => layer.remove(), DURATION + 1500);
+}
 
-    function frame(now) {
-        const elapsed = now - t0;
-
-        for (const b of flock) {
-            const local = (elapsed - b.delay) / b.duration;
-            if (local <= 0) continue;
-
-            // vitesse constante le long de la courbe
-            const t = Math.min(1, local);
-            const [[x, y], [dx, dy]] = bezier(b.curve, paramAtDistance(b.lengths, t));
-
-            // léger balancement, lent et régulier (une oscillation sur tout le vol)
-            const len = Math.hypot(dx, dy) || 1;
-            const sway = b.sway.amp * Math.sin(Math.PI * 2 * t + b.sway.phase);
-            const px = x + (-dy / len) * sway;
-            const py = y + (dx / len) * sway;
-
-            // la tête suit la direction du vol
-            const heading = Math.atan2(dx, -dy) * 180 / Math.PI;
-            const rotate = Math.max(-70, Math.min(70, heading * 0.8));
-
-            // apparition en douceur sur les 300 premières millisecondes
-            const appear = Math.min(1, (elapsed - b.delay) / 300);
-            const ease = appear * appear * (3 - 2 * appear);
-
-            b.svg.style.opacity = ease.toFixed(3);
-            b.svg.style.transform =
-                `translate3d(${(px - b.size / 2).toFixed(2)}px, ${(py - b.size / 2).toFixed(2)}px, 0) ` +
-                `rotate(${rotate.toFixed(2)}deg) scale(${(b.scale * (0.6 + 0.4 * ease)).toFixed(3)})`;
-        }
-
-        if (elapsed < DURATION) requestAnimationFrame(frame);
-        else layer.remove();
-    }
-
-    requestAnimationFrame(frame);
-    // filet de sécurité si l'onglet passe en arrière-plan pendant l'animation
-    setTimeout(() => layer.remove(), DURATION + 500);
+export function initFlight() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !isSectionOpening()) return;
+    (window.pageRevealed ?? Promise.resolve()).then(release);
 }

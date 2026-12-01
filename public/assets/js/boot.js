@@ -50,6 +50,15 @@
         var r = el.getBoundingClientRect();
         return r.bottom > 0 && r.top < window.innerHeight;
     }
+
+    // Les animations d'arrivée (la main, la nuée) attendent que la page soit découverte :
+    // à la fin de la View Transition s'il y en a une. Pendant la transition, la page est redessinée
+    // à travers le masque de points à chaque image, et la main comme la nuée y gelaient.
+    var revealed;
+    window.pageRevealed = new Promise(function (resolve) { revealed = resolve; });
+    if (!('onpagereveal' in window)) revealed();
+    setTimeout(function () { revealed(); }, 3000); // filet de sécurité : jamais d'attente sans fin
+
     window.addEventListener('pagereveal', function (event) {
         var titles = document.querySelectorAll('[data-project-title], .case__title');
         var i;
@@ -57,7 +66,8 @@
         for (i = 0; i < titles.length; i++) titles[i].style.viewTransitionName = '';
 
         var transition = event.viewTransition;
-        if (!transition) return;
+        if (!transition) { revealed(); return; }
+        transition.finished.then(revealed, revealed);
         root.classList.add('vt');
 
         var from = null;
