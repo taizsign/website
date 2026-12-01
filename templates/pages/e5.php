@@ -18,10 +18,15 @@
         <?php if ($slides === []): ?>
             <p class="lead"><?= $this->t('Les diapositives arrivent bientôt.') ?></p>
         <?php else: ?>
+            <?php
+            // shortcut: les copies en 480 et 960 px (img/e5/480, img/e5/960) sont faites à la main ; à refaire si les diapositives changent
+            $copy = fn (string $slide, int $width): string => $this->asset(str_replace('img/e5/', "img/e5/{$width}/", $slide));
+            ?>
             <div class="deck" data-deck>
                 <div class="deck__stage" data-deck-stage>
                     <?php foreach ($slides as $i => $slide): ?>
-                        <img class="deck__slide<?= $i === 0 ? ' is-active' : '' ?>" src="<?= $this->asset($slide) ?>" alt="<?= $this->t('Diapositive {n}', ['n' => $i + 1]) ?>" loading="<?= $i === 0 ? 'eager' : 'lazy' ?>" data-slide>
+                        <?php $attr = $i === 0 ? '' : 'data-'; // les suivantes, empilées sous la première, se chargent à l'approche (extras.js) ?>
+                        <img class="deck__slide<?= $i === 0 ? ' is-active' : '' ?>" <?= $attr ?>src="<?= $this->asset($slide) ?>" <?= $attr ?>srcset="<?= $copy($slide, 480) ?> 480w, <?= $copy($slide, 960) ?> 960w, <?= $this->asset($slide) ?> 1920w" sizes="(min-width: 1500px) 1360px, 90vw" width="1920" height="1080" alt="<?= $this->t('Diapositive {n}', ['n' => $i + 1]) ?>" data-slide>
                     <?php endforeach; ?>
                 </div>
                 <div class="deck__controls">
@@ -32,7 +37,7 @@
                 </div>
                 <ol class="deck__thumbs">
                     <?php foreach ($slides as $i => $slide): ?>
-                        <li><button type="button" class="<?= $i === 0 ? 'is-active' : '' ?>" data-deck-go="<?= $i ?>" aria-label="<?= $this->t('Aller à la diapositive {n}', ['n' => $i + 1]) ?>"><img src="<?= $this->asset($slide) ?>" alt="" loading="lazy"></button></li>
+                        <li><button type="button" class="<?= $i === 0 ? 'is-active' : '' ?>" data-deck-go="<?= $i ?>" aria-label="<?= $this->t('Aller à la diapositive {n}', ['n' => $i + 1]) ?>"><img src="<?= $copy($slide, 480) ?>" alt="" width="480" height="270" loading="lazy"></button></li>
                     <?php endforeach; ?>
                 </ol>
             </div>

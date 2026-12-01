@@ -3,6 +3,8 @@
  * @var App\View\View $this
  * @var array<string, mixed> $site
  * @var list<App\Domain\Project> $projects
+ * @var array<string, int> $figures
+ * @var array<string, list<string>> $details
  * @var list<array<string, mixed>> $skills
  * @var list<array<string, mixed>> $goals
  * @var ?App\Domain\Milestone $next
@@ -126,42 +128,81 @@ $letters = function (string $word, int $offset = 0): string {
         </div>
 
         <?php
-        // Un switch 48 ports : une compétence par port, dans l'ordre acquis, en cours, objectif.
-        $state = ['acquis' => 'up', 'en cours' => 'sync', 'objectif' => 'free'];
-        $ports = array_chunk(array_pad($skills, max(48, count($skills)), null), 12);
+        $rows = [
+            ['acquired', $this->t('compétences acquises'), $this->t("WHERE statut = 'acquis'")],
+            ['learning', $this->t("en cours d'apprentissage"), $this->t("WHERE statut = 'en cours'")],
+            ['goals', $this->t('objectifs pour la suite'), $this->t("WHERE statut = 'objectif'")],
+            ['technologies', $this->t('outils et technologies dans mes {n} projets', ['n' => count($projects)]), 'SELECT COUNT(*) FROM technology'],
+        ];
         ?>
-        <figure class="switch-wrap" data-reveal>
-            <div class="switch">
-                <span class="switch__mark" aria-hidden="true">;</span>
-                <div class="switch__ports" role="group" aria-label="<?= $this->t('Mes compétences, une par port') ?>">
-                    <?php foreach ($ports as $g => $group): ?>
-                        <ul class="switch__group">
-                            <?php foreach ($group as $k => $skill): ?>
-                                <?php $n = $g * 12 + $k; ?>
-                                <?php if ($skill === null): ?>
-                                    <li class="port" aria-hidden="true"><span class="port__led"></span><span class="port__jack"></span></li>
-                                <?php else: ?>
-                                    <li class="port port--<?= $state[$skill['status']] ?>" tabindex="0" style="--i: <?= $n ?>">
-                                        <span class="port__led"></span><span class="port__jack"></span>
-                                        <span class="port__tip">
-                                            <span class="port__id">Gi0/<?= $n + 1 ?><a href="<?= $this->url('skills') ?>"><?= $this->t('À voir dans mes compétences') ?></a></span>
-                                            <strong><?= $this->e($skill['name']) ?></strong>
-                                            <?= $this->e((string) $skill['detail']) ?>
-                                        </span>
-                                    </li>
-                                <?php endif; ?>
-                            <?php endforeach; ?>
-                        </ul>
+        <div class="stats" data-stats data-view="figures">
+            <div class="stats__views">
+                <span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span>
+                <dl class="figures stats__view" data-reveal>
+                    <?php foreach ($rows as [$key, $label, $query]): ?>
+                        <div class="figure">
+                            <dt>
+                                <span data-count="<?= $figures[$key] ?>"><?= $figures[$key] ?></span>
+                                <button class="figure__help" type="button" aria-label="<?= $this->t('Voir la liste') ?>" aria-expanded="false" aria-controls="figure-<?= $key ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 7h10M9 12h10M9 17h10"/><path d="M4.5 7h.01M4.5 12h.01M4.5 17h.01" stroke-width="2.6"/></svg></button>
+                            </dt>
+                            <dd><?= $label ?><code><?= \App\View\Highlighter::highlight($query, 'sql') ?></code></dd>
+                            <div class="figure__pop" id="figure-<?= $key ?>">
+                                <input class="figure__search" type="search" placeholder="<?= $this->t('Rechercher') ?>" aria-label="<?= $this->t('Rechercher dans la liste') ?>" autocomplete="off" spellcheck="false">
+                                <ul class="figure__list">
+                                    <?php foreach ($details[$key] as $name): ?>
+                                        <li><?= $this->e($name) ?></li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </div>
+                        </div>
                     <?php endforeach; ?>
-                </div>
+                </dl>
+                <?php
+                // Un switch 48 ports : une compétence par port, dans l'ordre acquis, en cours, objectif.
+                $state = ['acquis' => 'up', 'en cours' => 'sync', 'objectif' => 'free'];
+                $ports = array_chunk(array_pad($skills, max(48, count($skills)), null), 12);
+                ?>
+                <figure class="switch-wrap stats__view" data-reveal>
+                    <div class="switch">
+                        <span class="switch__mark" aria-hidden="true">;</span>
+                        <div class="switch__ports" role="group" aria-label="<?= $this->t('Mes compétences, une par port') ?>">
+                            <?php foreach ($ports as $g => $group): ?>
+                                <ul class="switch__group">
+                                    <?php foreach ($group as $k => $skill): ?>
+                                        <?php $n = $g * 12 + $k; ?>
+                                        <?php if ($skill === null): ?>
+                                            <li class="port" aria-hidden="true"><span class="port__led"></span><span class="port__jack"></span></li>
+                                        <?php else: ?>
+                                            <li class="port port--<?= $state[$skill['status']] ?>" tabindex="0" style="--i: <?= $n ?>">
+                                                <span class="port__led"></span><span class="port__jack"></span>
+                                                <span class="port__tip">
+                                                    <span class="port__id">Gi0/<?= $n + 1 ?><a href="<?= $this->url('skills') ?>"><?= $this->t('À voir dans mes compétences') ?></a></span>
+                                                    <strong><?= $this->e($skill['name']) ?></strong>
+                                                    <?= $this->e((string) $skill['detail']) ?>
+                                                </span>
+                                            </li>
+                                        <?php endif; ?>
+                                    <?php endforeach; ?>
+                                </ul>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                    <span class="switch__shadow" aria-hidden="true"></span>
+                </figure>
             </div>
-            <span class="switch__shadow" aria-hidden="true"></span>
-            <figcaption class="switch__foot">
-                <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences →') ?></a>
-            </figcaption>
-        </figure>
+            <div class="figures__note" data-reveal>
+                <p><span class="stats__say" data-for="figures"><?= $this->t('Ces chiffres sortent de la base SQLite qui fait tourner ce site.') ?></span><span class="stats__say" data-for="switch"><?= $this->t('Chaque port est une compétence, tirée de la base SQLite qui fait tourner ce site.') ?></span> <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences →') ?></a></p>
+                <button class="plug" type="button" data-plug>
+                    <svg class="plug__art" viewBox="0 0 76 24" aria-hidden="true">
+                        <g class="plug__jack"><rect class="plug__cable" x="-30" y="10" width="52" height="4"/><rect class="plug__head" x="20" y="6" width="18" height="12" rx="1.5"/><rect class="plug__latch" x="25" y="3.5" width="8" height="3"/><path class="plug__pins" d="M33 9v6M35 9v6"/></g>
+                        <rect class="plug__port" x="44" y="3" width="26" height="18" rx="1.5"/><rect class="plug__hole" x="47" y="7" width="20" height="11"/>
+                        <rect class="plug__led" x="66" y="0" width="6" height="2.4"/>
+                    </svg>
+                    <span class="plug__say" data-for="figures"><?= $this->t('Brancher le switch') ?></span><span class="plug__say" data-for="switch"><?= $this->t('Débrancher') ?></span>
+                </button>
+            </div>
+        </div>
     </div>
-    <a class="hero__scroll" href="#projets" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (02) Projets -->
@@ -169,12 +210,11 @@ $letters = function (string $word, int $offset = 0): string {
     <div class="wrap">
         <div class="section__head projects-head">
             <?= $this->rule($this->t('Projets'), $this->plural(count($projects), 'dossier')) ?>
-            <h2 class="h2" data-reveal data-words><?= $this->t("De la <em>base de données</em><br>jusqu'au <em>serveur</em>.") ?></h2>
+            <h2 class="h2" data-reveal data-words><?= $this->t("De la <em>base de&nbsp;données</em><br>jusqu'au <em>serveur</em>.") ?></h2>
         </div>
 
         <?= $this->partial('partials/project-list', ['projects' => $projects]) ?>
     </div>
-    <a class="hero__scroll" href="#cap" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (03) Le cap -->
@@ -211,5 +251,4 @@ $letters = function (string $word, int $offset = 0): string {
             </div>
         </div>
     </div>
-    <a class="hero__scroll" href="#contact" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>

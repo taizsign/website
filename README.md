@@ -21,7 +21,7 @@ Les contenus vivent dans SQLite, et tout le site existe en français et en angla
 
 ## L'idée
 
-Je voulais un portfolio qui **prouve ce qu'il raconte**. Le switch de l'accueil sort de la base (un port par compétence), la page Compétences affiche la vraie requête SQL qu'elle exécute, et tout le code est ici.
+Je voulais un portfolio qui **prouve ce qu'il raconte**. Les chiffres de l'accueil sortent de la base (et se changent en switch, un port par compétence), la page Compétences affiche la vraie requête SQL qu'elle exécute, et tout le code est ici.
 
 Pas de Symfony, pas de Laravel, pas de React. Le routeur, les contrôleurs, les vues et l'accès aux données sont écrits à la main, et le site tourne sur n'importe quel serveur PHP, même sans Composer.
 

@@ -21,6 +21,8 @@ final class HomeController extends AbstractController
         return $this->render('pages/home', [
             'title'    => null,
             'projects' => $this->container->projects()->all(),
+            'figures'  => $content->figures(),
+            'details'  => $content->figureNames(),
             'skills'   => $skills['rows'],
             'goals'    => $goals['rows'],
             'next'     => $next[0] ?? null,

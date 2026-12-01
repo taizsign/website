@@ -40,7 +40,7 @@ $rackU = max(12, $totalU + 2);
     <div class="wrap">
         <div class="section__head">
             <?= $this->rule($this->t('En production'), 'raphael-jacquis.fr') ?>
-            <h2 class="h2" data-reveal><?= $this->t('Un VPS,<br>un domaine, trois services.') ?></h2>
+            <h2 class="h2" data-reveal><?= $this->t('Un VPS,<br>un domaine, trois&nbsp;services.') ?></h2>
         </div>
         <figure class="arch" data-reveal>
             <?= $this->topology($infra, 'topo-infra') ?>

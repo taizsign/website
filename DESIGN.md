@@ -65,13 +65,13 @@ typography:
     lineHeight: 1.6
   rule:
     fontFamily: "Mona Sans, system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "15px"
+    fontSize: "15.5px"
     fontWeight: 500
     lineHeight: 1.35
     letterSpacing: "-0.01em"
   label:
     fontFamily: "JetBrains Mono, ui-monospace, Cascadia Mono, Consolas, monospace"
-    fontSize: "12px"
+    fontSize: "12.5px"
     fontWeight: 400
     letterSpacing: "0.14em"
   code:
@@ -213,11 +213,13 @@ Une palette d'encre et de papier, réchauffée d'un seul violet saturé qui anno
 - **Statement** (Newsreader 400, clamp(22px, 2.35vw, 34px), interligne 1.28) : le grand paragraphe de présentation de l'accueil.
 - **Lead** (400, clamp(18px, 1.45vw, 21px), interligne 1.55) : les chapeaux, en graphite, sur 46 caractères (62 en version large).
 - **Body** (400, 17px, interligne 1.6) : le texte courant, sur 62 à 64 caractères au plus.
-- **Rule** (500, 15px) : l'intitulé de section façon sommaire.
-- **Label** (JetBrains Mono 400, 11.5 à 12.5px, espacement 0.1 à 0.16em, en capitales) : menu, faits de l'accueil, clés des blocs, dates, compteurs, noms de flux.
+- **Rule** (500, 15.5px) : l'intitulé de section façon sommaire.
+- **Label** (JetBrains Mono 400, 11.5 ou 12.5px, espacement 0.1 à 0.16em, en capitales) : menu, faits de l'accueil, clés des blocs, dates, compteurs, noms de flux.
 - **Code** (JetBrains Mono 400, 13.5px, interligne 1.7) : extraits de code ; le code en ligne descend à 0.86em.
 
-Les gros chiffres (numéros de la page Veille) reprennent le gras serré des titres, entre 48 et 104 px.
+Les petites tailles n'ont que quatre crans, en variables CSS : 11.5px (`--fs-2xs`, étiquettes et dates), 12.5px (`--fs-xs`, métadonnées, menu, barres de fenêtre), 13.5px (`--fs-sm`, code et notes) et 15.5px (`--fs-md`, textes secondaires et listes). Seuls les textes des schémas SVG, mesurés dans leur dessin, et les champs de saisie gardent leur taille propre ; sur écran tactile, les champs passent à 16px pour que la page ne zoome pas quand on les touche.
+
+Les gros chiffres (compteurs de l'accueil, numéros de la page Veille) reprennent le gras serré des titres, entre 48 et 104 px.
 
 ### Named Rules
 **La règle des trois voix.** Mona Sans parle, JetBrains Mono annote, Newsreader ne sert qu'au paragraphe où Raphaël se raconte. Aucune quatrième police (le point-virgule d'Inter Tight n'en est pas une : un seul caractère).
@@ -232,7 +234,7 @@ La grille change selon le contenu :
 - un partage 4/8, avec un résumé à gauche et le texte à droite ;
 - deux colonnes pour « Qui je suis » : le paragraphe à gauche, la fenêtre de l'assistant à droite ;
 - trois colonnes pour les axes de la veille et les flux ;
-- le switch de l'accueil : quatre blocs de 12 ports, deux par rangée sur téléphone ;
+- quatre colonnes pour les chiffres de l'accueil, qui passent à deux sous 1100 px ; leur variante en switch : quatre blocs de 12 ports, deux par rangée sur téléphone ;
 - 5/7 pour une fiche projet, avec le texte à gauche et le schéma à droite ;
 - 7/5 dans le pied de page.
 
@@ -260,7 +262,7 @@ Le système est à plat. La profondeur passe par les filets, les fonds pâles et
 
 ## Shapes
 
-Les angles sont droits : fiches, champs, console, fenêtres, bulles, cadres de schéma, jalons de frise. Les boutons sont des pilules (pill). De petits arrondis restent tolérés là où la typographie l'impose : code en ligne (sm), touches de clavier (4 px), drapeaux de langue (2 px), bulles d'aide (md). Les cercles sont réservés aux points et aux boutons ronds : LED, point de progression, bouton burger, vis du switch de l'accueil, feux de la fenêtre de l'assistant. Le surligneur a un arrondi irrégulier (0.1em, 0.3em, 0.15em, 0.25em) pour imiter un vrai trait de feutre.
+Les angles sont droits : fiches, champs, console, fenêtres, bulles, cadres de schéma, jalons de frise. Les boutons sont des pilules (pill). De petits arrondis restent tolérés là où la typographie l'impose : code en ligne (sm), touches de clavier (4 px), drapeaux de langue (2 px), bulles d'aide (md). Les cercles sont réservés aux points et aux boutons ronds : LED, point de progression, bouton burger, bouton de liste des chiffres de l'accueil, vis du switch, feux de la fenêtre de l'assistant. Le surligneur a un arrondi irrégulier (0.1em, 0.3em, 0.15em, 0.25em) pour imiter un vrai trait de feutre.
 
 ### Named Rules
 **La règle de la pilule.** Seuls les boutons sont des pilules. Tout le reste a des angles droits.
@@ -274,7 +276,7 @@ Des composants nets et réactifs : angles droits et filets d'encre au repos ; au
 - **Primary :** fond encre de nuit, texte blanc, Mona Sans 500 en 15 px. Au survol ou au focus, il passe au violet surligneur, monte de 2 px et prend la lueur violette. La flèche à droite s'envole en diagonale pendant qu'une autre arrive.
 - **Ghost :** fond blanc à 75 % avec un léger flou, texte encre, contour filet ; le contour passe à l'encre au survol.
 - **Pressed :** léger écrasement (échelle 0.97) pendant 0.1 s.
-- **Copier (pied de page) :** pilule de 40 px en mono 12 px sur fond sombre ; elle devient violette une fois la copie faite.
+- **Copier (pied de page) :** pilule de 40 px en mono 12.5 px sur fond sombre ; elle devient violette une fois la copie faite.
 
 ### Chips
 - **Style :** pas de badges. Les technologies s'écrivent comme une ligne de fiche technique : JetBrains Mono 12.5 px en graphite, un logo de 15 px, et un « / » en filet appuyé entre chaque élément.
@@ -293,7 +295,7 @@ Des composants nets et réactifs : angles droits et filets d'encre au repos ; au
 
 ### Navigation
 - **Barre :** logo à gauche, puis les deux drapeaux de langue séparés par un filet. La langue active est en couleur et soulignée de violet ; l'autre est grisée et se hisse au survol.
-- **Liens :** JetBrains Mono 12 px en capitales, espacement 0.14em, couleur crayon. Le lien survolé passe à l'encre, et un trait violet de 1.5 px se trace de gauche à droite. La rubrique ouverte porte ce trait en permanence ; d'une page à l'autre, il glisse jusqu'à la nouvelle rubrique.
+- **Liens :** JetBrains Mono 12.5 px en capitales, espacement 0.14em, couleur crayon. Le lien survolé passe à l'encre, et un trait violet de 1.5 px se trace de gauche à droite. La rubrique ouverte porte ce trait en permanence ; d'une page à l'autre, il glisse jusqu'à la nouvelle rubrique.
 - **Mobile :** sous 900 px, un burger rond ouvre un menu plein écran blanc. Les liens y font 34 à 56 px en graisse 600, numérotés en mono, séparés par des filets ; ils montent l'un après l'autre à l'ouverture (40 ms d'écart) ; le lien actif est violet.
 - **Logo :** « raphaël » s'écrit de gauche à droite à la première page de la visite seulement ; ensuite la barre reste en place d'une page à l'autre.
 
@@ -324,6 +326,8 @@ La signature de l'accueil, dessinée dans un canvas, sans bibliothèque :
 Un seul geste par section, tiré de son contenu, jamais le même fondu répété partout (`motion.js`) :
 - **Titres :** les mots montent de derrière une ligne (1 s, 45 ms d'écart entre deux mots), puis le surligneur passe.
 - **« Qui je suis » :** la lecture s'allume mot à mot au rythme du défilement ; les mots surlignés se colorent quand on les atteint.
+- **Chiffres :** ils comptent jusqu'à leur valeur à leur apparition, sans effet de plus.
+- **Chiffres ou switch :** l'accueil montre les chiffres, posés sur la trame sans tableau, chacun avec sa requête SQL colorée dans une puce violette ; une prise RJ45 dessinée (« Brancher le switch ») bascule : la prise entre dans le port, son voyant s'allume. Chaque chiffre vole jusqu'à son bloc de 12 ports et s'y fond pendant que le switch se pose (View Transitions, 0,7 s), puis les voyants se rallument en cascade. Sans View Transitions ou en mouvement réduit, la bascule est immédiate.
 - **Switch de l'accueil :** une compétence par port. Branché et allumé : acquis ; voyant qui clignote : en cours ; port libre cerclé de violet : objectif. Les voyants s'allument port après port à l'apparition, et la fiche du port s'ouvre au survol ou au focus.
 - **Projets :** le schéma s'incline vers la souris (7° au plus) et son ombre décalée part à l'opposé, comme sous une lampe.
 - **Terminal :** il arrive incliné, comme un écran qu'on pose, et se redresse une seule fois. La commande se tape ensuite à un rythme de frappe humain, puis la liste sort.

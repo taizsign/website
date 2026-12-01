@@ -83,6 +83,19 @@ export function initBunny() {
         const line = groundLine.getBoundingClientRect();
         ground = { x1: line.left - box.left, x2: line.right - box.left, y: line.top - box.top, ground: true };
 
+        // tout le texte du pied de page, ligne par ligne, sans le jambage des lettres : il ne doit rien cacher
+        const texts = [];
+        const walker = document.createTreeWalker(foot, NodeFilter.SHOW_TEXT);
+        for (let node; (node = walker.nextNode());) {
+            if (!node.textContent.trim() || bunny.contains(node)) continue;
+            const range = document.createRange();
+            range.selectNodeContents(node);
+            for (const r of range.getClientRects()) {
+                texts.push({ top: r.top - box.top, bottom: r.bottom - box.top - r.height * .25, x1: r.left - box.left, x2: r.right - box.left });
+            }
+        }
+        const tall = bunny.offsetHeight;
+
         const found = [];
         foot.querySelectorAll('.foot__title, .foot__address, .foot__note, .foot__time').forEach((el) => {
             const size = parseFloat(getComputedStyle(el).fontSize);
@@ -97,9 +110,12 @@ export function initBunny() {
                 if (same) { same.x1 = Math.min(same.x1, r.left - box.left); same.x2 = Math.max(same.x2, r.right - box.left); }
                 else lines.push({ top, x1: r.left - box.left, x2: r.right - box.left });
             }
-            // il se pose sur le haut des minuscules, pas au-dessus de la boîte du texte
+            // il se pose sur le haut des minuscules, pas au-dessus de la boîte du texte,
+            // et seulement là où son corps ne couvrirait pas la ligne du dessus
             lines.forEach((l) => {
-                if (l.x2 - l.x1 > HALF * 3) found.push({ x1: l.x1, x2: l.x2, y: l.top + size * .43 });
+                const y = l.top + size * .43;
+                const covers = texts.some((t) => t.bottom > y - tall && t.top < l.top - size * .25 && t.x2 > l.x1 && t.x1 < l.x2);
+                if (l.x2 - l.x1 > HALF * 3 && !covers) found.push({ x1: l.x1, x2: l.x2, y });
             });
         });
         platforms = [ground, ...found];
@@ -402,6 +418,99 @@ export function initSkillSearch() {
 }
 
 /**
+ * Les listes derrière les chiffres de l'accueil.
+ * La fenêtre s'ouvre au survol du « ? » et reste ouverte tant que la souris
+ * ne quitte pas le chiffre ou la fenêtre. La recherche met en violet les noms
+ * qui correspondent, même avec une faute de frappe ou sans les accents.
+ */
+export function initFigures() {
+    const figures = document.querySelectorAll('.figure');
+    if (!figures.length) return;
+
+    figures.forEach((figure) => {
+        const help = figure.querySelector('.figure__help');
+        const input = figure.querySelector('.figure__search');
+        const list = figure.querySelector('.figure__list');
+        if (!help || !input || !list) return;
+        const items = [...list.children];
+
+        const open = () => { figure.classList.add('is-open'); help.setAttribute('aria-expanded', 'true'); };
+        const close = () => {
+            figure.classList.remove('is-open');
+            help.setAttribute('aria-expanded', 'false');
+            if (figure.contains(document.activeElement)) document.activeElement.blur();
+        };
+
+        // Le survol n'existe qu'à la souris. Au doigt, un tap ouvre ou ferme la fenêtre,
+        // sans donner le focus à la recherche (le clavier virtuel cacherait la liste).
+        let touch = false;
+        help.addEventListener('pointerdown', (event) => { touch = event.pointerType !== 'mouse'; });
+        help.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') open(); });
+        help.addEventListener('click', () => {
+            if (figure.classList.contains('is-open')) close();
+            else { open(); if (!touch) input.focus(); }
+            touch = false;
+        });
+        // la fenêtre est dans le chiffre : quitter l'un sans entrer dans l'autre la ferme
+        figure.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') close(); });
+        figure.addEventListener('keydown', (event) => { if (event.key === 'Escape') { close(); help.focus(); } });
+        figure.addEventListener('focusout', (event) => { if (!figure.contains(event.relatedTarget)) figure.classList.remove('is-open'); });
+
+        input.addEventListener('input', () => {
+            const query = plain(input.value);
+            list.classList.toggle('is-searching', query !== '');
+            items.forEach((li) => li.classList.toggle('is-match', query !== '' && matches(li.textContent, query)));
+        });
+    });
+}
+
+/**
+ * Accueil : les chiffres, ou le switch. Par défaut les chiffres ; on branche la prise pour passer au switch.
+ * Avec les View Transitions, chaque chiffre vole jusqu'à son bloc de 12 ports et s'y fond pendant
+ * que le switch se pose, puis les voyants s'allument port après port (et l'inverse au retour).
+ * Le switch est en 3D : une capture de transition l'aplatirait. On anime donc le switch entier,
+ * et quatre repères invisibles (.stats__ghost), posés sur les blocs de ports, servent de cible aux chiffres.
+ */
+export function initStats() {
+    const stats = document.querySelector('[data-stats]');
+    if (!stats) return;
+    const plug = stats.querySelector('[data-plug]');
+    const views = stats.querySelector('.stats__views');
+    const wrap = stats.querySelector('.switch-wrap');
+    const groups = stats.querySelectorAll('.switch__group');
+    const ghosts = stats.querySelectorAll('.stats__ghost');
+
+    const place = () => {
+        const box = views.getBoundingClientRect();
+        groups.forEach((group, i) => {
+            const r = group.getBoundingClientRect();
+            Object.assign(ghosts[i].style, { left: `${r.left - box.left}px`, top: `${r.top - box.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+        });
+    };
+
+    const show = (view) => {
+        stats.dataset.view = view;
+        if (view !== 'switch') return;
+        place();
+        // les voyants s'éteignent, puis se rallument en cascade (la transition CSS de [data-reveal])
+        wrap.classList.add('is-booting');
+        requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.remove('is-booting')));
+    };
+
+    plug.addEventListener('click', () => {
+        const view = stats.dataset.view === 'switch' ? 'figures' : 'switch';
+        const able = 'startViewTransition' in document && typeof ViewTransition !== 'undefined'
+            && 'types' in ViewTransition.prototype && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!able) { show(view); return; }
+        place();
+        stats.classList.add('is-morphing');
+        // si la transition est annulée (par exemple pendant celle de l'arrivée sur la page), la bascule se fait quand même
+        const done = () => { stats.classList.remove('is-morphing'); if (stats.dataset.view !== view) show(view); };
+        document.startViewTransition({ update: () => show(view), types: ['stats'] }).finished.then(done, done);
+    });
+}
+
+/**
  * Au bout de 7 secondes en haut de l'accueil, une flèche dessinée part sous le J de
  * « Jacquis » et descend vers l'indicateur de défilement : elle se trace, reste
  * une seconde, puis s'en va. Une seule fois, et seulement si l'on n'a pas encore
@@ -635,10 +744,21 @@ export function initDeck() {
     const stage = deck.querySelector('[data-deck-stage]');
     let index = 0;
 
+    // empilées, les diapositives seraient toutes chargées d'un coup : on ne charge que la vue et la suivante
+    const load = (slide) => {
+        if (!slide?.dataset.src) return;
+        slide.srcset = slide.dataset.srcset;
+        slide.src = slide.dataset.src;
+        delete slide.dataset.src;
+    };
+    load(slides[1]);
+
     function go(n) {
         slides[index].classList.remove('is-active');
         thumbs[index]?.classList.remove('is-active');
         index = (n + slides.length) % slides.length;
+        load(slides[index]);
+        load(slides[(index + 1) % slides.length]);
         slides[index].classList.add('is-active');
         thumbs[index]?.classList.add('is-active');
         current.textContent = index + 1;
