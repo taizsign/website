@@ -318,9 +318,10 @@ strong { font-weight: 600; }
     -webkit-mask-size: 260% 100%; mask-size: 260% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
     animation: logo-write 1.6s var(--ease-out) .25s both;
 }
+/* sans flou, comme le nom du héros (voir ch-rise) : le bord fondu du masque suffit */
 @keyframes logo-write {
-    from { -webkit-mask-position: 100% 0; mask-position: 100% 0; filter: blur(2px); }
-    to { -webkit-mask-position: 0 0; mask-position: 0 0; filter: blur(0); }
+    from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+    to { -webkit-mask-position: 0 0; mask-position: 0 0; }
 }
 .bar:has(.bar__cta:hover, .bar__cta:focus-visible) .brand,
 .bar:has(.bar__cta:hover, .bar__cta:focus-visible) .logo { color: var(--violet); }
@@ -584,7 +585,9 @@ a.lang__flag:hover img, a.lang__flag:focus-visible img {
 
 /* le nom apparaît lettre par lettre, puis le point-virgule tombe et rebondit */
 .hero__title .ch { display: inline-block; animation: ch-rise .9s var(--ease-out) backwards; animation-delay: calc(.15s + var(--i) * 55ms); }
-@keyframes ch-rise { from { transform: translateY(.3em); opacity: 0; filter: blur(8px); } }
+/* pas de flou animé : dans Chrome, chaque taille de flou traversée demande un programme graphique
+   compilé à la première visite, et la page gelait 10 à 140 ms à chaque fois pendant l'arrivée de la main */
+@keyframes ch-rise { from { transform: translateY(.3em); opacity: 0; } }
 .hero__semi {
     font-family: "Inter Tight", var(--sans); font-stretch: 100%; font-weight: 600;
     display: inline-block; color: var(--violet); transform-origin: 50% 85%;
@@ -931,8 +934,9 @@ html:active-view-transition-type(stats)::view-transition-new(stat-3), html:activ
 /* le switch se pose (et repart vers le bas au retour), avec son ombre */
 html:active-view-transition-type(stats)::view-transition-new(switch-view):only-child { animation: stats-land .7s var(--ease-out) .12s both; }
 html:active-view-transition-type(stats)::view-transition-old(switch-view):only-child { animation: stats-lift .4s var(--ease-out) both; }
-@keyframes stats-out { 0%, 35% { opacity: 1; filter: none; } 100% { opacity: 0; filter: blur(5px); } }
-@keyframes stats-in { 0% { opacity: 0; filter: blur(5px); } 65%, 100% { opacity: 1; filter: none; } }
+/* fondu sans flou animé (voir ch-rise) */
+@keyframes stats-out { 0%, 35% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes stats-in { 0% { opacity: 0; } 65%, 100% { opacity: 1; } }
 @keyframes stats-land { from { opacity: 0; transform: translateY(40px) scale(.96); } }
 @keyframes stats-lift { to { opacity: 0; transform: translateY(30px) scale(.97); } }
 

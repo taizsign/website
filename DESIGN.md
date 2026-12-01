@@ -375,5 +375,6 @@ Une boîte à angles droits cerclée d'encre, avec une barre de titre en mono et
 - **Don't** présenter les technologies en badges ou en pastilles : une ligne en mono séparée par des « / ».
 - **Don't** ajouter une deuxième couleur d'accent. Le vert et le rouge ne disent que l'état d'un service, l'ambre que le filtre de nuit.
 - **Don't** poser d'ombre grise floue sous une fiche ou un panneau.
+- **Don't** animer un flou (`filter: blur()` dont le rayon change) : dans Chrome et Brave, chaque taille de flou traversée demande un programme graphique compilé à la première visite, et l'image gèle de 10 à 140 ms à chaque fois. Un flou fixe reste possible.
 - **Don't** introduire une quatrième police, ni étendre Newsreader au-delà du paragraphe « Qui je suis ».
 - **Don't** construire une mise en page qui sent la production d'IA, comme des grilles de cartes identiques avec une icône chacune : la structure vient des filets, des intitulés en sommaire et des vraies données.
