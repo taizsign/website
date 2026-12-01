@@ -270,7 +270,9 @@ export function initHero(section) {
         last = now;
 
         const ms = now - t0;
-        if (!lit && ms >= LEAD + SPREAD + FLY) ignite();
+        // à 60 % de leur vol, les derniers points ont fait 98 % du chemin (fin très amortie) :
+        // attendre la toute fin laissait la main immobile une demi-seconde avant le contact
+        if (!lit && ms >= LEAD + SPREAD + FLY * 0.6) ignite();
         const th = lit ? (now - litAt) / 1000 : 0;
         const reach = reduce ? 1 : (Math.cos(th * 0.7) + 1) / 2;
         pose(reach, now / 1000);

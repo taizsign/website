@@ -711,16 +711,37 @@ html.is-gated, html.is-gated body { overflow: hidden; }
 
 /* Le papillon du « l » : quand l'index le touche pour la première fois, il s'envole, fait un tour
    et revient se poser ; ensuite, à chaque nouvel effleurement, il sursaute à peine (hero.js). */
-.hero .butterfly.is-flying { animation: flit 1.9s var(--ease) both; }
+.hero .butterfly.is-flying { animation: flit 1.9s linear both; }
 .hero .butterfly.is-flying .wing { animation-duration: .45s; }
 .hero .butterfly.is-startled { animation: startle .8s var(--ease-out) both; }
 .hero .butterfly.is-startled .wing { animation-duration: .9s; }
+/* le vol passe par les mêmes points (22, 48, 74 et 90 %) mais en courbe continue : avec une courbe
+   d'accélération par étape, il s'arrêtait net en l'air à chacun ; les étapes sont donc linéaires */
 @keyframes flit {
-    0%, 100% { transform: var(--perch); }
-    22% { transform: var(--perch) translate(20%, -170%) rotate(18deg); }
-    48% { transform: var(--perch) translate(-110%, -240%) rotate(-40deg) scaleX(-1); }
-    74% { transform: var(--perch) translate(-70%, -90%) rotate(-30deg) scaleX(-1); }
-    90% { transform: var(--perch) translate(-6%, -18%) rotate(2deg); }
+    0%, 100% { transform: var(--perch) translate(0%, 0%) rotate(0deg) scaleX(1); }
+    4.17% { transform: var(--perch) translate(3.3%, -12.8%) rotate(2.2deg) scaleX(1); }
+    8.33% { transform: var(--perch) translate(10.9%, -44.9%) rotate(7.4deg) scaleX(1); }
+    12.5% { transform: var(--perch) translate(19.1%, -86.9%) rotate(13.4deg) scaleX(1); }
+    16.67% { transform: var(--perch) translate(24.1%, -129.6%) rotate(17.9deg) scaleX(1); }
+    20.83% { transform: var(--perch) translate(22.2%, -163.4%) rotate(18.7deg) scaleX(1); }
+    25% { transform: var(--perch) translate(10.4%, -184.8%) rotate(14.2deg) scaleX(0.93); }
+    29.17% { transform: var(--perch) translate(-10.3%, -204%) rotate(5.4deg) scaleX(0.63); }
+    33.33% { transform: var(--perch) translate(-36%, -220.6%) rotate(-5.9deg) scaleX(0.19); }
+    37.5% { transform: var(--perch) translate(-62.9%, -233.4%) rotate(-17.9deg) scaleX(-0.28); }
+    41.67% { transform: var(--perch) translate(-87%, -241%) rotate(-29deg) scaleX(-0.7); }
+    45.83% { transform: var(--perch) translate(-104.7%, -242.3%) rotate(-37.3deg) scaleX(-0.96); }
+    50% { transform: var(--perch) translate(-112.6%, -235.6%) rotate(-41.5deg) scaleX(-1); }
+    54.17% { transform: var(--perch) translate(-113.3%, -219.1%) rotate(-43deg) scaleX(-1); }
+    58.33% { transform: var(--perch) translate(-108.7%, -195.1%) rotate(-42.5deg) scaleX(-1); }
+    62.5% { transform: var(--perch) translate(-100.3%, -166.6%) rotate(-40.3deg) scaleX(-1); }
+    66.67% { transform: var(--perch) translate(-89.7%, -136.8%) rotate(-37.1deg) scaleX(-1); }
+    70.83% { transform: var(--perch) translate(-78.3%, -108.5%) rotate(-33.2deg) scaleX(-1); }
+    75% { transform: var(--perch) translate(-67.3%, -84.7%) rotate(-28.8deg) scaleX(-0.98); }
+    79.17% { transform: var(--perch) translate(-51.5%, -63.7%) rotate(-21.1deg) scaleX(-0.51); }
+    83.33% { transform: var(--perch) translate(-32.2%, -44.4%) rotate(-11deg) scaleX(0.25); }
+    87.5% { transform: var(--perch) translate(-14.2%, -27.1%) rotate(-1.8deg) scaleX(0.87); }
+    91.67% { transform: var(--perch) translate(-2.4%, -12.7%) rotate(3.2deg) scaleX(1); }
+    95.83% { transform: var(--perch) translate(0.5%, -3.3%) rotate(1.9deg) scaleX(1); }
 }
 @keyframes startle {
     0%, 100% { transform: var(--perch); }
