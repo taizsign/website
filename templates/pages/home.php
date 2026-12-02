@@ -59,7 +59,7 @@ $letters = function (string $word, int $offset = 0): string {
         </div>
     </div>
 
-    <a class="hero__scroll" href="#intro" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
+    <a class="scroll-cue" href="#intro" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
     <!-- une flèche dessinée à la main, du J de Jacquis vers l'indicateur de défilement, si l'on reste en haut -->
     <svg class="nudge" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-nudge>
         <path class="nudge__shaft" pathLength="1"/>
@@ -136,7 +136,19 @@ $letters = function (string $word, int $offset = 0): string {
         ];
         ?>
         <?php $logos = array_column($skills, 'logo', 'name'); ?>
-        <div class="stats" data-stats data-view="figures">
+        <div class="stats" id="chiffres" data-stats data-view="figures">
+            <a class="scroll-cue" href="#chiffres" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
+            <div class="figures__note" data-reveal>
+                <p class="figures__lead"><span class="stats__say" data-for="figures"><?= $this->t('Ces chiffres sortent de la base SQLite qui fait tourner ce site.') ?></span><span class="stats__say" data-for="switch"><?= $this->t('Chaque port est une compétence, tirée de la base SQLite qui fait tourner ce site.') ?></span> <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences') ?></a></p>
+                <button class="btn plug" type="button" data-plug>
+                    <svg class="plug__art" viewBox="0 0 76 24" aria-hidden="true">
+                        <g class="plug__jack"><rect class="plug__cable" x="-30" y="10" width="52" height="4"/><rect class="plug__head" x="20" y="6" width="18" height="12" rx="1.5"/><rect class="plug__latch" x="25" y="3.5" width="8" height="3"/><path class="plug__pins" d="M33 9v6M35 9v6"/></g>
+                        <rect class="plug__port" x="44" y="3" width="26" height="18" rx="1.5"/><rect class="plug__hole" x="47" y="7" width="20" height="11"/>
+                        <rect class="plug__led" x="66" y="0" width="6" height="2.4"/>
+                    </svg>
+                    <span class="plug__say" data-for="figures"><?= $this->t('Allumer le switch&nbsp;<span class="plug__q">?</span>') ?></span><span class="plug__say" data-for="switch"><?= $this->t('Éteindre le switch&nbsp;<span class="plug__q">?</span>') ?></span>
+                </button>
+            </div>
             <div class="stats__views">
                 <span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span>
                 <dl class="figures stats__view" data-reveal>
@@ -192,19 +204,9 @@ $letters = function (string $word, int $offset = 0): string {
                     <span class="switch__shadow" aria-hidden="true"></span>
                 </figure>
             </div>
-            <div class="figures__note" data-reveal>
-                <p><span class="stats__say" data-for="figures"><?= $this->t('Ces chiffres sortent de la base SQLite qui fait tourner ce site.') ?></span><span class="stats__say" data-for="switch"><?= $this->t('Chaque port est une compétence, tirée de la base SQLite qui fait tourner ce site.') ?></span> <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences →') ?></a></p>
-                <button class="plug" type="button" data-plug>
-                    <svg class="plug__art" viewBox="0 0 76 24" aria-hidden="true">
-                        <g class="plug__jack"><rect class="plug__cable" x="-30" y="10" width="52" height="4"/><rect class="plug__head" x="20" y="6" width="18" height="12" rx="1.5"/><rect class="plug__latch" x="25" y="3.5" width="8" height="3"/><path class="plug__pins" d="M33 9v6M35 9v6"/></g>
-                        <rect class="plug__port" x="44" y="3" width="26" height="18" rx="1.5"/><rect class="plug__hole" x="47" y="7" width="20" height="11"/>
-                        <rect class="plug__led" x="66" y="0" width="6" height="2.4"/>
-                    </svg>
-                    <span class="plug__say" data-for="figures"><?= $this->t('Brancher le switch') ?></span><span class="plug__say" data-for="switch"><?= $this->t('Débrancher') ?></span>
-                </button>
-            </div>
         </div>
     </div>
+    <a class="scroll-cue" href="#projets" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (02) Projets -->
@@ -217,6 +219,7 @@ $letters = function (string $word, int $offset = 0): string {
 
         <?= $this->partial('partials/project-list', ['projects' => $projects]) ?>
     </div>
+    <a class="scroll-cue" href="#cap" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
 
 <!-- (03) Le cap -->
@@ -253,4 +256,5 @@ $letters = function (string $word, int $offset = 0): string {
             </div>
         </div>
     </div>
+    <a class="scroll-cue" href="#contact" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>

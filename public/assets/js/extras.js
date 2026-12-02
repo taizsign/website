@@ -610,7 +610,7 @@ export function initNudge() {
     const hero = nudge?.closest('.hero');
     const letter = hero?.querySelector('.hero__title > span:nth-child(2) .ch');
     const aside = hero?.querySelector('.hero__aside');
-    const cue = hero?.querySelector('.hero__scroll');
+    const cue = hero?.querySelector('.scroll-cue');
     if (!nudge || !letter || !cue || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     // le tracé est calculé au moment voulu, d'après la place réelle du J, de l'offre et de l'indicateur
