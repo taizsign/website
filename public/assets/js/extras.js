@@ -546,6 +546,9 @@ export function initFigures() {
             const query = plain(input.value);
             list.classList.toggle('is-searching', query !== '');
             items.forEach((li) => li.classList.toggle('is-match', query !== '' && matches(li.textContent, query)));
+            // la liste défile : le premier nom trouvé ne doit pas rester caché plus bas
+            const first = list.querySelector('.is-match');
+            list.scrollTop = first ? first.offsetTop - list.offsetTop : 0;
         });
     });
 }

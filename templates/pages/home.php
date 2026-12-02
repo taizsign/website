@@ -135,6 +135,7 @@ $letters = function (string $word, int $offset = 0): string {
             ['technologies', $this->t('outils et technologies dans mes {n} projets', ['n' => count($projects)]), 'SELECT COUNT(*) FROM technology'],
         ];
         ?>
+        <?php $logos = array_column($skills, 'logo', 'name'); ?>
         <div class="stats" data-stats data-view="figures">
             <div class="stats__views">
                 <span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span><span class="stats__ghost" aria-hidden="true"></span>
@@ -150,7 +151,8 @@ $letters = function (string $word, int $offset = 0): string {
                                 <input class="figure__search" type="search" placeholder="<?= $this->t('Rechercher') ?>" aria-label="<?= $this->t('Rechercher dans la liste') ?>" autocomplete="off" spellcheck="false">
                                 <ul class="figure__list">
                                     <?php foreach ($details[$key] as $name): ?>
-                                        <li><?= $this->e($name) ?></li>
+                                        <?php $logo = isset($logos[$name]) ? $this->asset('img/logos/' . $logos[$name] . '.svg') : $this->techLogo($name); ?>
+                                        <li><img src="<?= $logo ?>" alt="" width="18" height="18" loading="lazy"><span><?= $this->e($name) ?></span></li>
                                     <?php endforeach; ?>
                                 </ul>
                             </div>

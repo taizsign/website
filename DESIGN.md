@@ -137,12 +137,12 @@ components:
     rounded: "{rounded.none}"
     padding: "clamp(28px, 4vw, 44px)"
     width: "min(560px, 100%)"
-  popover-dark:
-    backgroundColor: "{colors.dark}"
-    textColor: "#e9e9ef"
-    rounded: "{rounded.none}"
-    padding: "16px 18px 18px"
-    width: "min(440px, 86vw)"
+  popover-glass:
+    backgroundColor: "rgba(255, 255, 255, 0.48)"
+    textColor: "{colors.ink}"
+    rounded: "16px"
+    padding: "6px 10px 12px"
+    width: "min(500px, 86vw)"
   code-inline:
     backgroundColor: "{colors.violet-tint}"
     textColor: "{colors.violet-ink}"
@@ -194,7 +194,7 @@ Une palette d'encre et de papier, réchauffée d'un seul violet saturé qui anno
 - **Crayon clair** (faint) : les numéros de ligne, les compteurs, les textes d'aide et les indications de source.
 - **Filet** (line) : les séparations entre éléments d'une liste, les bordures calmes.
 - **Filet appuyé** (line-strong) : les contours de champs, les points de conduite des intitulés, le soulignement des liens au repos, les liaisons des schémas, les liens vers les objectifs dans l'arbre des compétences et le trait sous le champ de recherche des compétences.
-- **Nuit d'encre** (dark), **Ardoise** (dark-2), **Filet de nuit** (dark-line), **Gris lune** (dark-muted) : les sections sombres (pied de page, bulles de liste, barres de code), avec leurs surfaces, filets et textes secondaires.
+- **Nuit d'encre** (dark), **Ardoise** (dark-2), **Filet de nuit** (dark-line), **Gris lune** (dark-muted) : les sections sombres (pied de page, barres de code), avec leurs surfaces, filets et textes secondaires.
 
 ### Signaux
 - **Vert sonde** (signal-up) et **Rouge sonde** (signal-down) : uniquement l'état réel d'un service surveillé (LED, sondes, historique).
@@ -259,10 +259,10 @@ Trois points de rupture : 1100 px (grilles allégées), 900 px (tout passe sur u
 
 ## Elevation & Depth
 
-Le système est à plat. La profondeur passe par les filets, les fonds pâles et la trame de points, pas par des ombres. Une seule exception : tout ce qui flotte au-dessus de la page (fenêtre d'avertissement, listes déroulantes, bulles de liste) porte une ombre nette, décalée vers le bas à droite, en lavande de marge, sans aucun flou. Les sections sombres reprennent la trame en points blancs très légers sur fond d'encre. Exception assumée : la fenêtre de l'assistant, sur l'accueil, imite une fenêtre macOS (coins arrondis de 12 px, fond translucide flouté, ombre douce) ; c'est un objet reconnaissable posé sur la page, pas un panneau du site.
+Le système est à plat. La profondeur passe par les filets, les fonds pâles et la trame de points, pas par des ombres. Une seule exception : tout ce qui flotte au-dessus de la page (fenêtre d'avertissement, listes déroulantes) porte une ombre nette, décalée vers le bas à droite, en lavande de marge, sans aucun flou. Les sections sombres reprennent la trame en points blancs très légers sur fond d'encre. Deux exceptions assumées. Les listes des chiffres de l'accueil sont en verre dépoli (blanc à 48 %, flou fixe de 36 px, coins de 16 px, ombre douce violette, logo devant chaque nom). Et la fenêtre de l'assistant, sur l'accueil, imite une fenêtre macOS (coins arrondis de 12 px, fond translucide flouté, ombre douce) ; c'est un objet reconnaissable posé sur la page, pas un panneau du site.
 
 ### Shadow Vocabulary
-- **Ombre de fiche** (`box-shadow: 8px 8px 0 #f3effe`) : listes déroulantes, bulles de liste, panneaux posés au-dessus du contenu.
+- **Ombre de fiche** (`box-shadow: 8px 8px 0 #f3effe`) : listes déroulantes, panneaux posés au-dessus du contenu.
 - **Ombre de fiche réduite** (`box-shadow: 6px 6px 0 #f3effe`) : la note d'une compétence ouverte en bas de l'écran d'un téléphone.
 - **Ombre de fenêtre** (`box-shadow: 12px 12px 0 #f3effe`) : la fenêtre d'avertissement des pages datées.
 - **Halo de focus** (`box-shadow: 0 0 0 4px #f3effe`) : champ actif, point de progression, jalon en cours (5 à 7 px selon la taille).
