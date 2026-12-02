@@ -6,14 +6,12 @@
  */
 $formatter = new IntlDateFormatter($this->locale() === 'fr' ? 'fr_FR' : 'en_GB', IntlDateFormatter::MEDIUM, IntlDateFormatter::NONE, 'Europe/Paris', pattern: 'd MMM');
 $intro = $watch['intro'] ?? [];
-$eventYears = array_map(static fn ($e): string => $e->eventParts()['year'], $watch['event'] ?? []);
-$years = $eventYears === [] ? null : reset($eventYears) . ' → ' . end($eventYears);
 ?>
 <?= $this->partial('partials/gate', ['key' => 'watch', 'text' => $this->t("Cette veille a été réalisée pour les épreuves du BTS SIO de 2026 et n'a pas été mise à jour depuis.")]) ?>
 <section class="page-head">
     <div class="wrap">
         <p class="crumb" data-reveal><a href="<?= $this->url('home') ?>">~</a> / <?= $this->t('veille') ?></p>
-        <?= $this->rule($this->t('Veille technologique'), $this->t('édition 2026')) ?>
+        <?= $this->rule($this->t('Veille technologique')) ?>
         <h1 class="h1 h1--long" data-reveal><?= $this->t("L'IA générative dans le développement logiciel") ?>&#8288;<span class="title-semi" aria-hidden="true">;</span></h1>
         <p class="lead lead--wide" data-reveal><?= $this->t("De l'assistant de code à l'agent autonome.") ?></p>
     </div>
@@ -23,7 +21,7 @@ $years = $eventYears === [] ? null : reset($eventYears) . ' → ' . end($eventYe
     <div class="wrap">
         <?php if (isset($intro[0])): ?>
             <blockquote class="question" data-reveal>
-                <?= $this->rule($this->t('Problématique'), null, false, false) ?>
+                <?= $this->rule($this->t('Problématique'), false, false) ?>
                 <p class="question__text"><?= $this->inline($intro[0]->body) ?></p>
             </blockquote>
         <?php endif; ?>
@@ -48,7 +46,7 @@ $years = $eventYears === [] ? null : reset($eventYears) . ' → ' . end($eventYe
 <section class="section">
     <div class="wrap">
         <div class="section__head">
-            <?= $this->rule($this->t('Axes de recherche'), $this->plural(count($watch['axis'] ?? []), 'axe')) ?>
+            <?= $this->rule($this->t('Axes de recherche')) ?>
         </div>
         <ol class="axes">
             <?php foreach ($watch['axis'] ?? [] as $i => $axis): ?>
@@ -66,7 +64,7 @@ $years = $eventYears === [] ? null : reset($eventYears) . ' → ' . end($eventYe
 <section class="section section--timeline">
     <div class="wrap">
         <div class="section__head">
-            <?= $this->rule($this->t('Chronologie'), $years) ?>
+            <?= $this->rule($this->t('Chronologie')) ?>
             <p class="lead" data-reveal><?= $this->t('Faites défiler horizontalement.') ?></p>
         </div>
     </div>
@@ -87,7 +85,7 @@ $years = $eventYears === [] ? null : reset($eventYears) . ' → ' . end($eventYe
 <section class="section">
     <div class="wrap">
         <div class="section__head">
-            <?= $this->rule($this->t('Synthèse'), $this->plural(count($watch['insight'] ?? []), 'enseignement')) ?>
+            <?= $this->rule($this->t('Synthèse')) ?>
         </div>
         <ol class="insights">
             <?php foreach ($watch['insight'] ?? [] as $i => $insight): ?>
@@ -106,7 +104,7 @@ $years = $eventYears === [] ? null : reset($eventYears) . ' → ' . end($eventYe
 <section class="section">
     <div class="wrap">
         <div class="section__head">
-            <?= $this->rule($this->t('Le fil, en direct'), $this->t('actualisé toutes les heures')) ?>
+            <?= $this->rule($this->t('Le fil, en direct')) ?>
             <p class="lead" data-reveal><?= $this->t('Les derniers articles de mes flux, récupérés par le serveur et mis en cache une heure. Votre navigateur ne contacte aucun de ces sites.') ?></p>
         </div>
         <div class="feeds">
@@ -136,7 +134,7 @@ $years = $eventYears === [] ? null : reset($eventYears) . ' → ' . end($eventYe
 <section class="section">
     <div class="wrap split">
         <div class="split__side">
-            <?= $this->rule($this->t('Sources'), $this->plural(count($watch['source'] ?? []), 'source')) ?>
+            <?= $this->rule($this->t('Sources')) ?>
         </div>
         <div class="split__main">
             <ul class="rows" data-reveal>

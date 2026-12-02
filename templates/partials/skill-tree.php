@@ -15,7 +15,6 @@
  * Fournis par skill-results.php :
  * @var array<string, string> $domains
  * @var array<int, string> $levels
- * @var callable(list<array<string, mixed>>): string $summary
  * @var callable(array<string, mixed>): list<string> $proofLinks
  * @var string $order  clé de tri de la requête (niveau, statut, domaine, nom)
  */
@@ -147,7 +146,7 @@ $uid = 0;
 
         <?php foreach ($plates as $domain => $skills): $tree = $layout($skills); ?>
             <section class="plate" data-reveal>
-                <h2 class="rule plate__head"><span class="rule__title"><?= $domains[$domain] ?></span><span class="rule__dots" aria-hidden="true"></span><span class="rule__meta"><?= $summary($skills) ?></span></h2>
+                <h2 class="rule plate__head"><span class="rule__title"><?= $domains[$domain] ?></span><span class="rule__dots" aria-hidden="true"></span></h2>
 
                 <div class="tree-scroll">
                     <div class="tree" style="--cols: <?= $tree['cols'] ?>; --rows: <?= $tree['rows'] ?>">

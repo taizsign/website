@@ -14,7 +14,7 @@ $now = new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'));
 ?>
 <footer class="foot" id="contact">
     <div class="wrap">
-        <?= $this->rule($this->t('Contact'), null, true, false) ?>
+        <?= $this->rule($this->t('Contact'), true, false) ?>
 
         <div class="foot__main">
             <div class="foot__pitch">
@@ -54,8 +54,8 @@ $now = new DateTimeImmutable('now', new DateTimeZone('Europe/Paris'));
                 <?php endforeach; ?>
             </nav>
             <span class="foot__end">
-                <a href="<?= $this->e(rtrim((string) $site['github'], '/')) ?>/website" rel="noopener" target="_blank"><?= $this->t('Code source') ?> ↗</a>
-                <a href="#top"><?= $this->t('Haut de page') ?> ↑</a>
+                <a href="<?= $this->e(rtrim((string) $site['github'], '/')) ?>/website" rel="noopener" target="_blank"><?= $this->t('Code source') ?></a>
+                <a href="#top"><?= $this->t('Haut de page') ?></a>
             </span>
         </div>
     </div>

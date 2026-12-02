@@ -51,7 +51,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
     <!-- Architecture -->
     <section class="section section--arch">
         <div class="wrap">
-            <?= $this->rule($this->t('Architecture'), $this->plural(count($project->architecture->nodes), 'composant')) ?>
+            <?= $this->rule($this->t('Architecture')) ?>
             <figure class="arch" data-reveal>
                 <figcaption><?= $this->inline($project->architectureCaption) ?></figcaption>
                 <?= $this->topology($project->architecture, 'topo-case') ?>
@@ -82,7 +82,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
     <section class="section">
         <div class="wrap">
             <div class="section__head">
-                <?= $this->rule($this->t("Ce que j'ai construit"), $this->plural(count($project->sections('build')), 'réalisation')) ?>
+                <?= $this->rule($this->t("Ce que j'ai construit")) ?>
             </div>
             <ol class="thread">
                 <?php foreach ($project->sections('build') as $section): ?>
@@ -100,7 +100,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
         <section class="section">
             <div class="wrap">
                 <div class="section__head">
-                    <?= $this->rule($this->t('Extraits de code'), $this->plural(count($project->excerpts), 'extrait')) ?>
+                    <?= $this->rule($this->t('Extraits de code')) ?>
                     <p class="lead" data-reveal><?= $this->t('Du code copié tel quel depuis les dépôts&nbsp;:') ?></p>
                 </div>
                 <div class="excerpts">
@@ -127,7 +127,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
         <section class="section section--dark">
             <div class="wrap">
                 <div class="section__head">
-                    <?= $this->rule($this->t('Avec du recul'), $this->plural(count($project->sections('retro')), 'point'), true) ?>
+                    <?= $this->rule($this->t('Avec du recul'), true) ?>
                     <h2 class="h2" data-reveal><?= $this->t('Ce que je<br>referais autrement.') ?></h2>
                     <p class="lead" data-reveal><?= $this->t("Relu aujourd'hui avec un œil plus systèmes et bases de données. Rien de tout ça n'empêchait le projet de fonctionner&nbsp;; tout ça compterait en production.") ?></p>
                 </div>
@@ -148,7 +148,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
     <section class="section">
         <div class="wrap">
             <div class="section__head">
-                <?= $this->rule($this->t('Stack'), $this->plural(array_sum(array_map('count', $project->stack)), 'technologie')) ?>
+                <?= $this->rule($this->t('Stack')) ?>
             </div>
             <?php // une colonne par couche, les technologies empilées dessous comme une fiche technique ?>
             <div class="stack" data-reveal>
@@ -171,7 +171,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
         <section class="section">
             <div class="wrap split">
                 <div class="split__side">
-                    <?= $this->rule($this->t('Démonstration'), $this->t('vidéo')) ?>
+                    <?= $this->rule($this->t('Démonstration')) ?>
                     <p class="split__summary" data-reveal><?= $this->t("La vidéo ne se charge qu'au clic&nbsp;: pas de cookie YouTube tant que vous ne l'avez pas demandée.") ?></p>
                 </div>
                 <div class="split__main">
@@ -191,7 +191,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
         <section class="section">
             <div class="wrap split">
                 <div class="split__side">
-                    <?= $this->rule($this->t('Documents'), count($documents) . "\u{00A0}PDF") ?>
+                    <?= $this->rule($this->t('Documents')) ?>
                 </div>
                 <div class="split__main">
                     <ul class="rows" data-reveal>
@@ -214,7 +214,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
         <section class="section">
             <div class="wrap">
                 <div class="section__head">
-                    <?= $this->rule($this->t('Référentiel BTS SIO'), $this->plural(array_sum(array_map(static fn (array $b): int => count($b['items']), $project->competencies)), 'compétence')) ?>
+                    <?= $this->rule($this->t('Référentiel BTS SIO')) ?>
                     <p class="lead" data-reveal><?= $this->t('Les compétences du référentiel mobilisées par ce projet.') ?></p>
                 </div>
                 <div class="bts">

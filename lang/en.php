@@ -108,7 +108,7 @@ return [
     'paquets à installer.'                     => 'packages to install.',
     "Une liste honnête vaut mieux qu'une barre de progression gonflée. Voici les compétences recherchées en administration systèmes, réseaux et bases de données que je n'ai pas encore, et que je travaille."
         => "An honest list beats an inflated progress bar. These are the in-demand systems, network and database administration skills I don't have yet, and that I'm working on.",
-    'Voir le parcours et la suite →'           => 'See my journey and what comes next →',
+    'Voir le parcours et la suite'             => 'See my journey and what comes next',
 
     // Projets
     'projets'                                  => 'projects',
@@ -137,7 +137,6 @@ return [
         => 'Reread today with a more systems and database minded eye. None of this kept the project from working, but all of it would matter in production.',
     'Stack'                                    => 'Stack',
     'Démonstration'                            => 'Demo',
-    'vidéo'                                    => 'video',
     "La vidéo ne se charge qu'au clic&nbsp;: pas de cookie YouTube tant que vous ne l'avez pas demandée."
         => 'The video only loads when you click it, so there is no YouTube cookie until you ask for one.',
     'Lire la démonstration de {title}'         => 'Play the {title} demo',
@@ -186,6 +185,11 @@ return [
     "L'anneau dit le niveau"                   => 'The ring shows the level',
     'La couleur dit le statut'                 => 'Colour shows the status',
     'Preuve'                                   => 'Evidence',
+    'Voir la maquette en 3D'                   => 'View the 3D model',
+    'Maquette en 3D, les flèches du clavier la font tourner' => '3D model, use the arrow keys to rotate it',
+    'Cliquez sur une couche, glissez pour tourner, molette pour zoomer' => 'Click a layer, drag to rotate, scroll to zoom',
+    'Couches du projet'                        => 'Project layers',
+    'Touchez une couche, glissez pour tourner' => 'Tap a layer, drag to rotate',
     'Preuves'                                  => 'Evidence',
     'Survolez ou touchez une compétence pour voir ce qui y mène et lire ses preuves.' => 'Hover over or tap a skill to see what leads to it and read its evidence.',
     'Débloquée par'                            => 'Unlocked by',
@@ -232,7 +236,6 @@ return [
     "Veille technologique : l'IA générative dans le développement logiciel, de l'assistant à l'agent autonome."
         => 'Tech watch: generative AI in software development, from coding assistant to autonomous agent.',
     'Veille technologique'                     => 'Tech watch',
-    'édition 2026'                             => '2026 edition',
     "L'IA générative dans le développement logiciel" => 'Generative AI in software development',
     "De l'assistant de code à l'agent autonome." => 'From coding assistant to autonomous agent.',
     'Problématique'                            => 'Research question',
@@ -244,7 +247,6 @@ return [
     'à suivre…'                                => 'to be continued…',
     'Synthèse'                                 => 'Takeaways',
     'Le fil, en direct'                        => 'Live feed',
-    'actualisé toutes les heures'              => 'refreshed every hour',
     'Les derniers articles de mes flux, récupérés par le serveur et mis en cache une heure. Votre navigateur ne contacte aucun de ces sites.'
         => 'The latest articles from the feeds I follow, fetched by the server and cached for an hour. Your browser never contacts any of these sites.',
     'Flux indisponible pour le moment.'        => 'Feed unavailable right now.',
@@ -277,7 +279,6 @@ return [
     'VPS OVH / Ubuntu'                         => 'OVH VPS / Ubuntu',
     'API REST'                                 => 'REST API',
     'État des services'                        => 'Service status',
-    'relevé toutes les 5 min'                  => 'checked every 5 min',
     "Sonde HTTP lancée par ce serveur. Chaque barre de l'historique est un relevé." => 'HTTP probe run by this server. Each bar in the history is one check.',
     'service'                                  => 'service',
     'état'                                     => 'status',
@@ -328,20 +329,11 @@ return [
 
     // Pluriels (View::plural) : forme au singulier et au pluriel
     'acquise'      => 'acquired',     'acquises'      => 'acquired',
-    'axe'          => 'area',         'axes'          => 'areas',
-    'composant'    => 'component',    'composants'    => 'components',
     'compétence'   => 'skill',
-    'dossier'      => 'case study',   'dossiers'      => 'case studies',
-    'enseignement' => 'takeaway',     'enseignements' => 'takeaways',
-    'extrait'      => 'excerpt',      'extraits'      => 'excerpts',
     'ligne'        => 'row',          'lignes'        => 'rows',
     'objectif'     => 'goal',         'objectifs'     => 'goals',
-    'point'        => 'point',        'points'        => 'points',
     'relevé'       => 'check',        'relevés'       => 'checks',
-    'réalisation'  => 'feature',      'réalisations'  => 'features',
     'source'       => 'source',       'sources'       => 'sources',
-    'technologie'  => 'technology',   'technologies'  => 'technologies',
-    'élément'      => 'item',         'éléments'      => 'items',
 
     // Accueil : la fiche système
     'Réduire'                                  => 'Minimise',

@@ -39,7 +39,7 @@ $rackU = max(12, $totalU + 2);
 <section class="section section--tight">
     <div class="wrap">
         <div class="section__head">
-            <?= $this->rule($this->t('En production'), 'raphael-jacquis.fr') ?>
+            <?= $this->rule($this->t('En production')) ?>
             <h2 class="h2" data-reveal><?= $this->t('Un VPS,<br>un domaine, trois&nbsp;services.') ?></h2>
         </div>
         <figure class="arch" data-reveal>
@@ -50,7 +50,7 @@ $rackU = max(12, $totalU + 2);
         <?php if ($showProbes): ?>
         <div class="probes" data-reveal>
             <div class="probes__head">
-                <?= $this->rule($this->t('État des services'), $this->t('relevé toutes les 5 min'), false, false) ?>
+                <?= $this->rule($this->t('État des services'), false, false) ?>
                 <p class="probes__note"><?= $this->t("Sonde HTTP lancée par ce serveur. Chaque barre de l'historique est un relevé.") ?></p>
             </div>
             <table class="probes__table">
@@ -107,7 +107,7 @@ $rackU = max(12, $totalU + 2);
 <section class="section section--dark">
     <div class="wrap lab">
         <div class="lab__text">
-            <?= $this->rule($this->t('Homelab'), $this->plural(count($units), 'élément'), true) ?>
+            <?= $this->rule($this->t('Homelab'), true) ?>
             <h2 class="h2" data-reveal><?= $this->t('La baie,<br>en construction.') ?></h2>
             <p class="lead" data-reveal><?= $this->t("Le homelab, c'est l'endroit où je peux tout casser. Chaque brique sert à pratiquer une compétence d'administration avant d'en avoir besoin pour de vrai. Survolez un élément.") ?></p>
             <ul class="lab__legend" data-reveal>
@@ -147,7 +147,7 @@ $rackU = max(12, $totalU + 2);
 <section class="section">
     <div class="wrap split">
         <div class="split__side">
-            <?= $this->rule($this->t('Outil maison'), 'PowerShell') ?>
+            <?= $this->rule($this->t('Outil maison')) ?>
             <h2 class="h3" data-reveal>setup-computer</h2>
             <p class="split__summary" data-reveal><?= $this->t("Préparer un poste Windows neuf en une seule commande, au lieu d'une heure de clics.") ?></p>
             <a class="link" href="https://github.com/taizsign/setup-computer" target="_blank" rel="noopener" data-reveal><?= $this->t('Voir le script sur GitHub ↗') ?></a>

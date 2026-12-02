@@ -56,7 +56,7 @@
 
 <section class="section section--tight">
     <div class="wrap">
-        <?= $this->rule($this->t('Aussi sur GitHub'), 'github.com/taizsign') ?>
+        <?= $this->rule($this->t('Aussi sur GitHub')) ?>
         <ul class="rows" data-reveal>
             <li class="row">
                 <a class="row__link" href="https://github.com/taizsign/setup-computer" target="_blank" rel="noopener">

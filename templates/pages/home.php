@@ -136,8 +136,7 @@ $letters = function (string $word, int $offset = 0): string {
         ];
         ?>
         <?php $logos = array_column($skills, 'logo', 'name'); ?>
-        <div class="stats" id="chiffres" data-stats data-view="figures">
-            <a class="scroll-cue" href="#chiffres" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
+        <div class="stats" data-stats data-view="figures">
             <div class="figures__note" data-reveal>
                 <p class="figures__lead"><span class="stats__say" data-for="figures"><?= $this->t('Ces chiffres sortent de la base SQLite qui fait tourner ce site.') ?></span><span class="stats__say" data-for="switch"><?= $this->t('Chaque port est une compétence, tirée de la base SQLite qui fait tourner ce site.') ?></span> <a class="link" href="<?= $this->url('skills') ?>"><?= $this->t('Interroger mes compétences') ?></a></p>
                 <button class="btn plug" type="button" data-plug>
@@ -213,11 +212,11 @@ $letters = function (string $word, int $offset = 0): string {
 <section class="section section--projects" id="projets">
     <div class="wrap">
         <div class="section__head projects-head">
-            <?= $this->rule($this->t('Projets'), $this->plural(count($projects), 'dossier')) ?>
+            <?= $this->rule($this->t('Projets')) ?>
             <h2 class="h2" data-reveal data-words><?= $this->t("De la <em>base de&nbsp;données</em><br>jusqu'au <em>serveur</em>.") ?></h2>
         </div>
 
-        <?= $this->partial('partials/project-list', ['projects' => $projects]) ?>
+        <?= $this->partial('partials/project-towers', ['projects' => $projects]) ?>
     </div>
     <a class="scroll-cue" href="#cap" aria-label="<?= $this->t('Descendre') ?>"><span></span></a>
 </section>
@@ -225,13 +224,13 @@ $letters = function (string $word, int $offset = 0): string {
 <!-- (03) Le cap -->
 <section class="section section--cap" id="cap">
     <div class="wrap">
-        <?= $this->rule($this->t('En ce moment'), $this->plural(count($goals), 'objectif')) ?>
+        <?= $this->rule($this->t('En ce moment')) ?>
         <div class="cap">
             <div class="cap__text">
                 <h2 class="h2 cap__title" data-reveal data-words><?= $this->t('Ce que je ne sais <em>pas encore</em> faire.') ?></h2>
                 <p class="lead" data-reveal><?= $this->t("Une liste honnête vaut mieux qu'une barre de progression gonflée. Voici les compétences recherchées en administration systèmes, réseaux et bases de données que je n'ai pas encore, et que je travaille.") ?></p>
                 <?php if ($next !== null): ?>
-                    <a class="link" href="<?= $this->url('journey') ?>" data-reveal><?= $this->t('Voir le parcours et la suite →') ?></a>
+                    <a class="link" href="<?= $this->url('journey') ?>" data-reveal><?= $this->t('Voir le parcours et la suite') ?>&nbsp;<span class="arrow"><?= $this->partial('partials/arrow') ?><?= $this->partial('partials/arrow') ?></span></a>
                 <?php endif; ?>
             </div>
 

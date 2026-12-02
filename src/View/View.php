@@ -147,17 +147,15 @@ final class View
     }
 
     /**
-     * Intitulé de section façon sommaire : « Titre ········· information ».
-     * L'information de droite est une donnée réelle (un nombre, une date), pas un numéro.
+     * Intitulé de section façon sommaire : « Titre ········· », les points de conduite s'effacent vers la droite.
      */
-    public function rule(string $title, ?string $meta = null, bool $dark = false, bool $reveal = true): string
+    public function rule(string $title, bool $dark = false, bool $reveal = true): string
     {
         return sprintf(
-            '<p class="rule%s"%s><span class="rule__title">%s</span><span class="rule__dots" aria-hidden="true"></span>%s</p>',
+            '<p class="rule%s"%s><span class="rule__title">%s</span><span class="rule__dots" aria-hidden="true"></span></p>',
             $dark ? ' rule--dark' : '',
             $reveal ? ' data-reveal' : '',
             $this->e($title),
-            $meta === null ? '' : '<span class="rule__meta">' . $this->e($meta) . '</span>',
         );
     }
 
@@ -194,7 +192,7 @@ final class View
             'mstest' => 'tests', 'phpunit' => 'tests', 'sonarlint' => 'tests',
             'phpdocumentor' => 'php', 'php' => 'php', 'composer' => 'php', 'pdo' => 'dba',
             'mysql' => 'mysql', 'sqlite' => 'sqlite', 'postgresql' => 'postgresql',
-            'vps' => 'server', 'winscp' => 'server', 'ubuntu' => 'linux', 'linux' => 'linux', 'nginx' => 'nginx',
+            'vps' => 'server', 'ovh' => 'server', 'winscp' => 'server', 'ubuntu' => 'linux', 'linux' => 'linux', 'nginx' => 'nginx',
             'github actions' => 'githubactions', 'git' => 'git', 'docker' => 'docker',
             'symfony' => 'symfony', 'doctrine' => 'doctrine', 'twig' => 'twig',
             'javascript' => 'javascript', 'python' => 'python', 'powershell' => 'powershell', 'claude' => 'ai',

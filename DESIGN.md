@@ -313,7 +313,7 @@ Des composants nets et réactifs : angles droits et filets d'encre au repos ; au
 - **Logo :** « raphaël » s'écrit de gauche à droite à la première page de la visite seulement ; ensuite la barre reste en place d'une page à l'autre.
 
 ### Intitulé en sommaire
-La signature de chaque section : le titre à gauche, une ligne de points de conduite de 7 px qui se trace à l'apparition, et une information en crayon à droite en chiffres tabulaires (« Projets ........ 3 dossiers »).
+La signature de chaque section : le titre à gauche, puis une ligne de points de conduite de 7 px qui se trace à l'apparition et s'efface en dégradé vers la droite. Rien au bout.
 
 ### Trame de points
 Un canvas fixe derrière tout le site : une grille de points de 1.2 px tous les 12 px, à 11 % d'encre. Autour du curseur, un halo de 170 px fait grossir les points et les fait passer au violet. Entre deux pages, c'est dans cette trame que la page se défait et que la suivante se reforme (voir Transitions entre pages).
@@ -340,7 +340,7 @@ Un seul geste par section, tiré de son contenu, jamais le même fondu répété
 - **Titres :** les mots montent de derrière une ligne (1 s, 45 ms d'écart entre deux mots), puis le surligneur passe.
 - **« Qui je suis » :** la lecture s'allume mot à mot au rythme du défilement ; les mots surlignés se colorent quand on les atteint.
 - **Chiffres :** ils comptent jusqu'à leur valeur à leur apparition, sans effet de plus.
-- **Chiffres ou switch :** l'accueil montre les chiffres, posés sur la trame sans tableau, chacun avec sa requête SQL colorée dans une puce violette ; un bouton noir en pilule, avec une prise RJ45 dessinée (« Allumer le switch ? », le « ? » en violet de nuit, en encre quand le bouton passe au violet), bascule : la prise tend deux fois vers le port à l'apparition ; au clic, la prise entre dans le port, son voyant s'allume. Chaque chiffre vole jusqu'à son bloc de 12 ports et s'y fond pendant que le switch se pose (View Transitions, 0,7 s), puis les voyants se rallument en cascade. Sans View Transitions ou en mouvement réduit, la bascule est immédiate.
+- **Chiffres ou switch :** l'accueil montre les chiffres, posés sur la trame sans tableau, chacun avec sa requête SQL colorée dans une puce violette ; un bouton rectangulaire à fond d'encre, coins de 8 px, sans ombre, avec une prise dessinée (« Allumer le switch ? », le « ? » en violet de nuit, en encre quand le bouton passe au violet), bascule : la prise tend deux fois vers le port à l'apparition ; au clic, la prise entre dans le port, son voyant s'allume. Chaque chiffre vole jusqu'à son bloc de 12 ports et s'y fond pendant que le switch se pose (View Transitions, 0,7 s), puis les voyants se rallument en cascade. Sans View Transitions ou en mouvement réduit, la bascule est immédiate.
 - **Switch de l'accueil :** une compétence par port. Branché et allumé : acquis ; voyant qui clignote : en cours ; port libre cerclé de violet : objectif. Les voyants s'allument port après port à l'apparition, et la fiche du port s'ouvre au survol ou au focus.
 - **Projets :** le schéma s'incline vers la souris (7° au plus) et son ombre décalée part à l'opposé, comme sous une lampe.
 - **Terminal :** il arrive incliné, comme un écran qu'on pose, et se redresse une seule fois. La commande se tape ensuite à un rythme de frappe humain, puis la liste sort.
@@ -370,10 +370,15 @@ Sur l'accueil, à côté du paragraphe « Qui je suis », une fenêtre façon ma
 ### Console SQL
 Une boîte à angles droits cerclée d'encre, avec une barre de titre en mono et une gouttière de numéros de ligne en papier perle. Les paramètres de la requête sont des jetons cliquables, en lavis lavande soulignés de violet ; un jeton décoché est barré en crayon clair. Une ligne d'état en mono donne le résultat et déplie la requête exécutée.
 
+### Maquettes des projets (accueil)
+Un projet par colonne, en dalles isométriques : une couche par dalle, de l'interface (blanche) au serveur (violet), lue dans la stack du projet. Trait d'encre de 1,25 px, nom de la couche écrit sur la face gauche, logo posé sur le dessus, technologies en mono à droite. À l'apparition, les dalles se déploient ; au survol, elles s'écartent de 12 px et un paquet descend de couche en couche. Une colonne sous 1100 px. Dessous, le titre souligné de violet et « Lire le dossier » précédé d'une icône d'explorateur de fichiers (dossier jaune à languette bleue, la seule couleur hors palette) qui s'ouvre au survol. La liste avec schémas reste propre à la page Projets.
+
+Un clic sur une maquette l'ouvre en 3D (viewer.js, CSS 3D sans bibliothèque) : fenêtre plein écran, page floutée derrière (flou fixe de 22 px, blanc à 58 %, animations de la page en pause), modèle au centre qu'on tourne en glissant ou aux flèches, molette pour zoomer. Le titre et sa phrase seuls en haut à gauche, l'aide surlignée dessous (au premier geste, le surligneur se retire vers la droite et elle s'efface), le lien vers le dossier en bas. Un clic sur une couche passe les autres en fil de fer ; un trait d'encre terminé par un carré violet la relie à son nom en grand et à ses technologies, qui montent de derrière une ligne. Échap et un clic dans le vide referment la couche, puis la fenêtre ; la croix ferme tout.
+
 ### Arbre des compétences
 Sous la console, chaque domaine est un arbre de compétences, comme dans un jeu : chaque compétence est reliée à celles qui la débloquent (Linux, puis Bash, puis Ansible). Le même HTML sort du serveur avec ou sans JavaScript ; quand la console relance la requête, les arbres sont redessinés et une compétence dont le prérequis est filtré remonte d'une colonne.
 - **Deux vues :** sous la console, un sélecteur en pilules (« Arbre », « Cases », l'active en encre) bascule entre la matrice de cases à étoiles (par défaut) et l'arbre ; le choix est gardé dans le navigateur, et sans JavaScript seules les cases s'affichent.
-- **Planches :** une par domaine, ouverte par l'intitulé en sommaire (titre en 600, de 17 à 20 px, décompte à droite, sous le titre sous 640 px).
+- **Planches :** une par domaine, ouverte par l'intitulé en sommaire (titre en 600, de 17 à 20 px).
 - **Grille :** une colonne par cran de prérequis, de gauche à droite ; dans une colonne, les compétences se rangent près de leurs parents. 134 px par rang. Les liens sont des courbes SVG sur la même grille, en 2 px violet (vers une compétence acquise), 3 px trait de surligneur (en cours), pointillés filet appuyé (objectif).
 - **Compétence :** un disque de 64 px avec le logo, entouré d'un anneau dont l'arc violet fait un quart de tour par niveau (rien à « À apprendre »). Acquise : disque lavande ; en cours : nom violet ; objectif : anneau en pointillés, logo grisé, nom en crayon. Dessous, le nom en 600 et le niveau en mono capitale.
 - **Survol, focus, toucher :** la compétence grossit (1.08) avec un halo plein, le chemin qui y mène s'allume et le reste de l'arbre s'estompe ; sa fiche s'ouvre dessous (fond blanc, filet appuyé, ombre de fiche) : niveau et statut, détail, « Débloquée par », preuves liées aux dossiers. Un clic l'épingle, Échap la referme.
@@ -385,7 +390,7 @@ Sous la console, chaque domaine est un arbre de compétences, comme dans un jeu 
 
 ### Do:
 - **Do** réserver le violet surligneur (#6a2ee0) aux marques, aux états actifs et aux réponses à un geste ; utiliser le trait de surligneur (#d9cdfb) pour les bandes et la lavande de marge (#f3effe) pour les lavis.
-- **Do** ouvrir chaque section par l'intitulé en sommaire (titre, points de conduite, information à droite).
+- **Do** ouvrir chaque section par l'intitulé en sommaire (titre, points de conduite qui s'effacent).
 - **Do** écrire étiquettes, dates, compteurs, menu et code en JetBrains Mono de 11.5 à 12.5 px, en capitales espacées de 0.1 à 0.16em pour les étiquettes.
 - **Do** donner l'ombre de fiche (8px 8px 0 #f3effe) à tout ce qui flotte, et l'ombre de fenêtre (12px 12px 0) à une fenêtre modale.
 - **Do** faire répondre chaque élément interactif au survol : un trait qui se trace, une flèche qui s'envole ou un lavis qui apparaît, entre 0.2 et 0.6 s, avec les courbes du site.
