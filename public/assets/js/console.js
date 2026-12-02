@@ -53,11 +53,15 @@ export function initConsole(form) {
         status.querySelector('[data-sql]').textContent = data.sql;
 
         // HTML produit par le serveur à partir de valeurs échappées (gabarit partials/skill-results.php).
+        // Le champ de recherche fait partie de ce HTML : ce qu'on y a tapé passe à la nouvelle planche.
+        const queries = [...result.querySelectorAll('[data-skill-search]')].map((input) => input.value);
         result.innerHTML = data.html;
-        result.classList.remove('is-live');
-        void result.offsetWidth; // relance l'animation d'entrée des compétences
-        result.classList.add('is-live');
-        initReveal(result); // l'en-tête de la matrice (et ses étoiles) apparaît à nouveau
+        result.querySelectorAll('[data-skill-search]').forEach((search, i) => {
+            if (!queries[i]) return;
+            search.value = queries[i];
+            search.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+        initReveal(result); // les noms de la nouvelle planche se posent à nouveau
     }
 
     form.addEventListener('change', run);

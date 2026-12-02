@@ -37,6 +37,7 @@ final class SkillController extends AbstractController
         $html = $view->partial('partials/skill-results', [
             'rows'     => $result['rows'],
             'projects' => $this->container->content()->projectNames(),
+            'order'    => $query->order,
         ]);
 
         return Response::json([

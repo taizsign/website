@@ -23,7 +23,7 @@ $isHome = $this->isCurrent('home');
                 </svg>
                 <span class="nightlight__tip" aria-hidden="true" data-nightlight-tip><?= $this->t('Filtre lumière bleue') ?></span>
             </button>
-            <a class="logo" href="<?= $this->url('home') ?>" aria-label="<?= $this->t('Accueil') ?>">raphaël</a>
+            <a class="logo" href="<?= $this->url('home') ?>" data-no-wipe data-restart aria-label="<?= $this->t('Accueil') ?>">raphaël</a>
             <?= $this->partial('partials/lang') ?>
         </div>
 

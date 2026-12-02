@@ -117,6 +117,16 @@ components:
     rounded: "{rounded.none}"
     padding: "0 14px 0 16px"
     height: "52px"
+  input-tester:
+    backgroundColor: "transparent"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.none}"
+    padding: "4px 0 10px"
+  specimen-note-sheet:
+    backgroundColor: "{colors.bg}"
+    textColor: "{colors.ink-2}"
+    rounded: "{rounded.none}"
+    padding: "16px 18px"
   console:
     backgroundColor: "{colors.bg}"
     textColor: "{colors.ink}"
@@ -169,11 +179,11 @@ Le site refuse les mises en page qui sentent la production d'IA. Sa structure vi
 Une palette d'encre et de papier, réchauffée d'un seul violet saturé qui annote la page.
 
 ### Primary
-- **Violet surligneur** (violet) : la seule couleur d'accent. Il marque ce qui compte : point-virgule après les titres, numéros de projet, soulignement du menu actif, trait des liens au survol, LED des services, paquets qui circulent sur les schémas, curseur de la console. Il ne remplit une surface qu'en réponse à une action : bouton principal survolé, étiquette « Lire le dossier », copie réussie, sélection de texte.
+- **Violet surligneur** (violet) : la seule couleur d'accent. Il marque ce qui compte : point-virgule après les titres, numéros de projet, soulignement du menu actif, trait des liens au survol, LED des services, paquets qui circulent sur les schémas, curseur de la console, anneaux de niveau et liens de l'arbre des compétences. Il ne remplit une surface qu'en réponse à une action : bouton principal survolé, étiquette « Lire le dossier », copie réussie, sélection de texte.
 - **Trait de surligneur** (violet-light) : la bande pâle passée sous les mots clés, l'aile basse du papillon, les cadres pointillés des groupes sur les schémas, le début du dégradé de la barre de lecture.
 - **Lavande de marge** (violet-tint) : le lavis pâle des survols, le fond du code en ligne et des nœuds de données, le halo de focus des champs, et l'ombre décalée de tout ce qui flotte.
 - **Encre violette** (violet-ink) : le texte des mots surlignés, du code en ligne et des mots clés SQL de la console.
-- **Violet de nuit** (violet-night) : le violet lisible sur fond sombre (mots clés dans les blocs de code, étoiles dans les bulles sombres).
+- **Violet de nuit** (violet-night) : le violet lisible sur fond sombre (mots clés dans les blocs de code).
 
 ### Neutral
 - **Page blanche** (bg) : le fond de toutes les pages et des surfaces au repos.
@@ -183,7 +193,7 @@ Une palette d'encre et de papier, réchauffée d'un seul violet saturé qui anno
 - **Crayon** (muted) : les informations secondaires, la méta des intitulés, les liens du menu au repos.
 - **Crayon clair** (faint) : les numéros de ligne, les compteurs, les textes d'aide et les indications de source.
 - **Filet** (line) : les séparations entre éléments d'une liste, les bordures calmes.
-- **Filet appuyé** (line-strong) : les contours de champs, les points de conduite des intitulés, le soulignement des liens au repos, les liaisons des schémas.
+- **Filet appuyé** (line-strong) : les contours de champs, les points de conduite des intitulés, le soulignement des liens au repos, les liaisons des schémas, les liens vers les objectifs dans l'arbre des compétences et le trait sous le champ de recherche des compétences.
 - **Nuit d'encre** (dark), **Ardoise** (dark-2), **Filet de nuit** (dark-line), **Gris lune** (dark-muted) : les sections sombres (pied de page, bulles de liste, barres de code), avec leurs surfaces, filets et textes secondaires.
 
 ### Signaux
@@ -253,6 +263,7 @@ Le système est à plat. La profondeur passe par les filets, les fonds pâles et
 
 ### Shadow Vocabulary
 - **Ombre de fiche** (`box-shadow: 8px 8px 0 #f3effe`) : listes déroulantes, bulles de liste, panneaux posés au-dessus du contenu.
+- **Ombre de fiche réduite** (`box-shadow: 6px 6px 0 #f3effe`) : la note d'une compétence ouverte en bas de l'écran d'un téléphone.
 - **Ombre de fenêtre** (`box-shadow: 12px 12px 0 #f3effe`) : la fenêtre d'avertissement des pages datées.
 - **Halo de focus** (`box-shadow: 0 0 0 4px #f3effe`) : champ actif, point de progression, jalon en cours (5 à 7 px selon la taille).
 - **Lueur violette** (`box-shadow: 0 8px 22px -8px` violet à 70 %) : sous le bouton principal, seulement au survol ou au focus.
@@ -292,6 +303,8 @@ Des composants nets et réactifs : angles droits et filets d'encre au repos ; au
 - **Focus :** contour violet et halo lavande de 4 px.
 - **Liste de suggestions :** cadre filet appuyé, ombre de fiche, option active en lavis lavande avec le nom en encre violette.
 - **Sur fond sombre :** fond ardoise, contour filet de nuit qui passe au trait de surligneur au focus.
+- **Champ testeur (compétences) :** pas de cadre ni de loupe. Le texte tapé s'écrit en Mona Sans 500, de 22 à 30 px, sur un seul trait de filet appuyé de 1 px. Au focus, le trait passe au violet sur 2 px. Le libellé en crayon 13.5 px est au-dessus ; le décompte en mono 12.5 px, encre violette, est en dessous et annoncé aux lecteurs d'écran. La croix d'effacement est dessinée par le site, en crayon, violette au survol.
+- **Recherche tolérante :** les champs qui cherchent un nom (testeur des compétences, listes des chiffres de l'accueil) ignorent les accents et la casse. Sous 4 lettres, seul un morceau exact compte ; à partir de 4 lettres, une faute est tolérée, deux à partir de 6.
 
 ### Navigation
 - **Barre :** logo à gauche, puis les deux drapeaux de langue séparés par un filet. La langue active est en couleur et soulignée de violet ; l'autre est grisée et se hisse au survol.
@@ -356,6 +369,17 @@ Sur l'accueil, à côté du paragraphe « Qui je suis », une fenêtre façon ma
 
 ### Console SQL
 Une boîte à angles droits cerclée d'encre, avec une barre de titre en mono et une gouttière de numéros de ligne en papier perle. Les paramètres de la requête sont des jetons cliquables, en lavis lavande soulignés de violet ; un jeton décoché est barré en crayon clair. Une ligne d'état en mono donne le résultat et déplie la requête exécutée.
+
+### Arbre des compétences
+Sous la console, chaque domaine est un arbre de compétences, comme dans un jeu : chaque compétence est reliée à celles qui la débloquent (Linux, puis Bash, puis Ansible). Le même HTML sort du serveur avec ou sans JavaScript ; quand la console relance la requête, les arbres sont redessinés et une compétence dont le prérequis est filtré remonte d'une colonne.
+- **Deux vues :** sous la console, un sélecteur en pilules (« Arbre », « Cases », l'active en encre) bascule entre la matrice de cases à étoiles (par défaut) et l'arbre ; le choix est gardé dans le navigateur, et sans JavaScript seules les cases s'affichent.
+- **Planches :** une par domaine, ouverte par l'intitulé en sommaire (titre en 600, de 17 à 20 px, décompte à droite, sous le titre sous 640 px).
+- **Grille :** une colonne par cran de prérequis, de gauche à droite ; dans une colonne, les compétences se rangent près de leurs parents. 134 px par rang. Les liens sont des courbes SVG sur la même grille, en 2 px violet (vers une compétence acquise), 3 px trait de surligneur (en cours), pointillés filet appuyé (objectif).
+- **Compétence :** un disque de 64 px avec le logo, entouré d'un anneau dont l'arc violet fait un quart de tour par niveau (rien à « À apprendre »). Acquise : disque lavande ; en cours : nom violet ; objectif : anneau en pointillés, logo grisé, nom en crayon. Dessous, le nom en 600 et le niveau en mono capitale.
+- **Survol, focus, toucher :** la compétence grossit (1.08) avec un halo plein, le chemin qui y mène s'allume et le reste de l'arbre s'estompe ; sa fiche s'ouvre dessous (fond blanc, filet appuyé, ombre de fiche) : niveau et statut, détail, « Débloquée par », preuves liées aux dossiers. Un clic l'épingle, Échap la referme.
+- **Téléphone :** l'arbre défile à l'horizontale ; la fiche s'ouvre en bas de l'écran, à 12 px des bords, avec l'ombre de fiche réduite.
+- **Légende :** « L'anneau dit le niveau » (cinq anneaux), « La couleur dit le statut », et une phrase qui dit qu'une compétence se survole ou se touche.
+- **Mouvement :** à l'apparition, l'arbre pousse de gauche à droite : chaque colonne éclot (280 ms d'écart), puis ses liens apparaissent. Animations réduites : tout est posé.
 
 ## Do's and Don'ts
 

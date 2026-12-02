@@ -381,9 +381,10 @@ function matches(name, query) {
     const text = plain(name);
     if (text.includes(query)) return true;
     const words = text.split(/[^a-z0-9#+.]+/).filter(Boolean);
-    const tolerance = query.length >= 6 ? 2 : query.length >= 3 ? 1 : 0;
+    // sous 4 lettres, seul un morceau exact compte : « win » ne doit pas allumer « Linux »
+    const tolerance = query.length >= 6 ? 2 : query.length >= 4 ? 1 : 0;
     if (tolerance && words.some((w) => distance(w.slice(0, query.length), query) <= tolerance)) return true;
-    if (query.length >= 3) {
+    if (query.length >= 4) {
         let i = 0;
         for (const ch of text.replace(/\s+/g, '')) if (ch === query[i]) i++;
         if (i === query.length && text.length <= query.length * 3) return true;
@@ -392,28 +393,113 @@ function matches(name, query) {
 }
 
 /**
- * Page Compétences : la barre de recherche met en avant les compétences qui correspondent
- * et estompe les autres. Écoute au niveau du document, car la console remplace la grille
- * (et la barre) à chaque nouvelle requête.
+ * Page Compétences : les arbres de compétences (partials/skill-results.php).
+ * Survolée, touchée ou atteinte au clavier, une compétence allume le chemin qui y mène
+ * (data-req : les compétences qui la débloquent) et ouvre sa fiche. Un clic l'épingle ;
+ * une autre compétence, un clic ailleurs ou Échap la referme (Échap fait aussi taire la fiche
+ * ouverte par le survol ou le focus). Le champ met en avant les noms qui correspondent.
+ * Écoute au niveau du document, car la console remplace les arbres à chaque nouvelle requête.
  */
-export function initSkillSearch() {
+export function initSpecimen() {
+    // le choix de la vue (cases par défaut, ou arbre), gardé d'une visite à l'autre
+    const switcher = document.querySelector('[data-view-switch]');
+    const result = document.querySelector('[data-result]');
+    if (switcher && result) {
+        const show = (view) => {
+            result.dataset.view = view;
+            switcher.querySelectorAll('[data-view]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+        };
+        let saved = null;
+        try { saved = localStorage.getItem('skills-view'); } catch {}
+        show(saved === 'arbre' ? 'arbre' : 'cases');
+        switcher.hidden = false;
+        switcher.addEventListener('click', (event) => {
+            const button = event.target.closest('[data-view]');
+            if (!button) return;
+            show(button.dataset.view);
+            try { localStorage.setItem('skills-view', button.dataset.view); } catch {}
+        });
+    }
+
     document.addEventListener('input', (event) => {
         const input = event.target.closest?.('[data-skill-search]');
         if (!input) return;
-        const result = input.closest('.result') || document;
-        const count = result.querySelector('[data-skill-count]');
+        // chaque vue (arbre, cases) a son champ ; il ne cherche que dans sa vue
+        const view = input.closest('[data-skill-view]');
+        const count = view.querySelector('[data-skill-count]');
         const query = plain(input.value);
         let found = 0;
-        result.querySelectorAll('.matrix .sk').forEach((sk) => {
-            const hit = query !== '' && matches(sk.querySelector('.sk__name')?.textContent ?? '', query);
-            sk.classList.toggle('is-match', hit);
-            sk.classList.toggle('is-dim', query !== '' && !hit);
+        view.querySelectorAll('.name, .sk').forEach((name) => {
+            const hit = query !== '' && matches(name.querySelector('.name__text, .sk__name').textContent, query);
+            name.classList.toggle('is-match', hit);
+            name.classList.toggle('is-dim', query !== '' && !hit);
             if (hit) found++;
         });
-        result.querySelector('.matrix')?.classList.toggle('is-searching', query !== '');
-        if (count) {
-            count.textContent = query === '' ? '' : found === 0 ? count.dataset.none : found === 1 ? count.dataset.one : count.dataset.many.replace('{n}', found);
+        count.textContent = query === '' ? '' : found === 0 ? count.dataset.none : found === 1 ? count.dataset.one : count.dataset.many.replace('{n}', found);
+    });
+
+    // allume une compétence et tout ce qui y mène ; sans compétence, éteint l'arbre
+    const light = (tree, name) => {
+        tree.querySelectorAll('.is-path').forEach((el) => el.classList.remove('is-path'));
+        if (!name) return;
+        const seen = new Set();
+        const walk = (key) => {
+            if (!key || seen.has(key)) return;
+            seen.add(key);
+            const node = tree.querySelector(`.name[data-key="${key}"]`);
+            node?.classList.add('is-path');
+            node?.dataset.req.split(' ').forEach(walk);
+        };
+        walk(name.dataset.key);
+        tree.querySelectorAll('.link').forEach((link) => link.classList.toggle('is-path', seen.has(link.dataset.from) && seen.has(link.dataset.to)));
+    };
+    const relight = (tree) => light(tree, tree.querySelector('.name.is-open'));
+
+    const close = (keep) => document.querySelectorAll('.name.is-open').forEach((name) => {
+        if (name === keep) return;
+        name.classList.remove('is-open');
+        name.querySelector('.name__btn').setAttribute('aria-expanded', 'false');
+        relight(name.closest('.tree'));
+    });
+
+    document.addEventListener('pointerover', (event) => {
+        const name = event.target.closest?.('.name');
+        if (name && !name.contains(event.relatedTarget)) light(name.closest('.tree'), name);
+    });
+    document.addEventListener('focusin', (event) => {
+        const name = event.target.closest?.('.name');
+        if (!name) return;
+        close(name);
+        light(name.closest('.tree'), name);
+    });
+    const leave = (event) => {
+        const name = event.target.closest?.('.name');
+        if (!name || name.contains(event.relatedTarget)) return;
+        name.classList.remove('is-hushed');
+        relight(name.closest('.tree'));
+    };
+    document.addEventListener('pointerout', leave);
+    document.addEventListener('focusout', leave);
+
+    document.addEventListener('click', (event) => {
+        const button = event.target.closest?.('.name__btn');
+        if (!button) {
+            if (!event.target.closest?.('.name__note')) close();
+            return;
         }
+        const name = button.closest('.name');
+        close(name);
+        name.classList.remove('is-hushed');
+        button.setAttribute('aria-expanded', String(name.classList.toggle('is-open')));
+        light(name.closest('.tree'), name);
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        const focused = document.activeElement?.closest?.('.name');
+        if (focused && focused.querySelector('.name__note').contains(document.activeElement)) focused.querySelector('.name__btn').focus();
+        document.querySelectorAll('.name:hover, .name:focus-within').forEach((name) => name.classList.add('is-hushed'));
+        close();
+        document.querySelectorAll('.tree').forEach((tree) => light(tree, null));
     });
 }
 

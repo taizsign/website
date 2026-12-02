@@ -65,8 +65,15 @@ $statusParam = $this->e($query->param('status'));
             </div>
         </form>
 
-        <div class="result" data-result aria-live="polite">
-            <?= $this->partial('partials/skill-results', ['rows' => $result['rows'], 'projects' => $projects]) ?>
+        <?php // le choix de la vue reste hors des résultats : la console les remplace à chaque requête ?>
+        <div class="view-switch" role="group" aria-label="<?= $this->t('Affichage des compétences') ?>" data-view-switch hidden>
+            <button class="view-switch__btn" type="button" data-view="arbre" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="3" cy="8" r="2"/><circle cx="13" cy="3.5" r="2"/><circle cx="13" cy="12.5" r="2"/><path d="M5 8c4 0 4-4.5 6-4.5M5 8c4 0 4 4.5 6 4.5"/></svg><?= $this->t('Arbre') ?></button>
+            <button class="view-switch__btn" type="button" data-view="cases" aria-pressed="true"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5"/><rect x="9.5" y="1.5" width="5" height="5"/><rect x="1.5" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/></svg><?= $this->t('Cases') ?></button>
+        </div>
+
+        <?php // pas de zone annoncée ici : la ligne d'état de la console annonce déjà le nombre de lignes ?>
+        <div class="result" data-result>
+            <?= $this->partial('partials/skill-results', ['rows' => $result['rows'], 'projects' => $projects, 'order' => $query->order]) ?>
         </div>
     </div>
 </section>

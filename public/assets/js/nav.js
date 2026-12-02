@@ -3,6 +3,15 @@
  * masquée quand on descend, rappelée dès qu'on remonte. Menu plein écran sur mobile.
  */
 export function initNav() {
+    // le logo relance le site comme une première visite : mémoire de la visite effacée, vrai chargement, sans transition
+    document.querySelector('[data-restart]')?.addEventListener('click', (event) => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        try { sessionStorage.clear(); } catch { /* stockage indisponible */ }
+        addEventListener('pageswap', (e) => e.viewTransition?.skipTransition(), { once: true });
+        location.assign(event.currentTarget.href);
+    });
+
     const bar = document.querySelector('[data-bar]');
     if (!bar) return;
 
