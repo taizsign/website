@@ -60,16 +60,6 @@ final class Response
         return $clone;
     }
 
-    public function status(): int
-    {
-        return $this->status;
-    }
-
-    public function body(): string
-    {
-        return $this->body;
-    }
-
     /**
      * En-têtes de sécurité appliqués à toutes les réponses (doublés dans .htaccess
      * pour Apache, mais présents ici pour que le site soit protégé avec n'importe quel serveur).

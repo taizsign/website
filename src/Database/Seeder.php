@@ -146,7 +146,7 @@ final class Seeder
                 [$label, $slug] = is_array($proof) ? $proof : [$proof, null];
                 $this->db->execute(
                     'INSERT INTO skill_proof (skill_id, position, label, project_id) VALUES (?, ?, ?, ?)',
-                    [$skillId, $i + 1, $label, $slug !== null ? ($projectIds[$slug] ?? null) : null],
+                    [$skillId, $i + 1, $label, $slug === null ? null : $projectIds[$slug] ?? throw new \RuntimeException("Compétence « {$name} » : projet inconnu « {$slug} »")],
                 );
             }
         }

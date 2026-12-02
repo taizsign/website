@@ -37,15 +37,17 @@ switch ($command) {
     case 'db:query':
         $sql = $argv[2] ?? '';
         $locale = $argv[3] ?? Translator::DEFAULT;
-        if (!preg_match('/^\s*(SELECT|WITH|PRAGMA)\b/i', $sql)) {
-            fwrite(STDERR, "Lecture seule : SELECT, WITH ou PRAGMA uniquement.\n");
+        if (!preg_match('/^\s*(SELECT|WITH)\b/i', $sql)) {
+            fwrite(STDERR, "Lecture seule : SELECT ou WITH uniquement.\n");
             exit(1);
         }
         if (!isset(Translator::LOCALES[$locale])) {
             fwrite(STDERR, "Langue inconnue : {$locale}\n");
             exit(1);
         }
-        $rows = Container::schema($root, $locale)->open()->all($sql);
+        $db = Container::schema($root, $locale)->open();
+        $db->script('PRAGMA query_only = ON'); // « WITH … DELETE » passerait le filtre
+        $rows = $db->all($sql);
         foreach ($rows as $row) {
             echo implode(' | ', array_map(static fn ($v): string => (string) $v, $row)), "\n";
         }

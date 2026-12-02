@@ -46,7 +46,6 @@ final class SkillController extends AbstractController
             'label'  => $view->plural($result['count'], 'ligne'),  // « 11 lignes », « 11 rows »
             'ms'     => $result['ms'],
             'html'   => $html,
-            'params' => $query->toQuery(),
         ])->withHeader('Cache-Control', 'no-store');
     }
 

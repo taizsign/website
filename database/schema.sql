@@ -104,7 +104,7 @@ CREATE TABLE skill (
     id     INTEGER PRIMARY KEY,
     name   TEXT    NOT NULL UNIQUE,
     domain TEXT    NOT NULL CHECK (domain IN ('systèmes', 'réseaux', 'bdd', 'dev', 'outils')),
-    level  INTEGER NOT NULL CHECK (level BETWEEN 0 AND 5),
+    level  INTEGER NOT NULL CHECK (level BETWEEN 0 AND 4),
     status TEXT    NOT NULL CHECK (status IN ('acquis', 'en cours', 'objectif')),
     detail TEXT    NOT NULL,
     logo   TEXT    NOT NULL CHECK (logo GLOB '[a-z0-9]*')  /* fichier public/assets/img/logos/<logo>.svg */

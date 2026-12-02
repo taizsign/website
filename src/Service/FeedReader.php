@@ -77,6 +77,9 @@ final class FeedReader
             return $cached;
         }
 
+        // Aucun cache : on retient l'échec, pour ne pas faire attendre chaque visiteur.
+        file_put_contents($cacheFile, '[]', LOCK_EX);
+
         return [];
     }
 
@@ -130,7 +133,10 @@ final class FeedReader
             $items[] = $this->item((string) $entry->title, $link, (string) ($entry->published ?: $entry->updated));
         }
 
-        return array_values(array_filter($items, static fn (array $i): bool => $i['title'] !== '' && str_starts_with($i['url'], 'http')));
+        $items = array_values(array_filter($items, static fn (array $i): bool => $i['title'] !== '' && str_starts_with($i['url'], 'http')));
+
+        // Aucun article : page d'erreur ou flux cassé, l'ancien cache vaut mieux.
+        return $items === [] ? null : $items;
     }
 
     /**

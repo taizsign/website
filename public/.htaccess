@@ -21,12 +21,12 @@ ServerSignature Off
     Header unset X-Powered-By
 </IfModule>
 
-# Cache long pour les fichiers versionnés (?v=…)
+# Cache long pour les fichiers versionnés (?v=…) ; pas le JavaScript, les modules importés n'ont pas de version
 <IfModule mod_expires.c>
     ExpiresActive On
     ExpiresByType text/css "access plus 1 year"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access"
+    ExpiresByType text/javascript "access"
     ExpiresByType font/woff2 "access plus 1 year"
     ExpiresByType image/png "access plus 1 month"
     ExpiresByType image/svg+xml "access plus 1 month"

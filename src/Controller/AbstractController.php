@@ -23,6 +23,8 @@ abstract class AbstractController
 
     protected function notFound(): Response
     {
+        $this->container->view()->share('route', 'error'); // pas d'adresse canonique, drapeaux vers l'accueil
+
         return (new ErrorController($this->container))->notFound();
     }
 

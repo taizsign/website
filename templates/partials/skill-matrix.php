@@ -12,27 +12,13 @@
  *
  * @var App\View\View $this
  * @var list<array<string, mixed>> $rows
- * @var array<string, string> $projects  slug => titre
+ * Fournis par skill-results.php :
+ * @var array<string, string> $domains
+ * @var array<int, string> $levels
+ * @var callable(list<array<string, mixed>>): string $summary
+ * @var callable(array<string, mixed>): list<string> $proofLinks
  */
 use App\Service\SkillQuery;
-
-$domains = [
-    'systèmes' => $this->t('Systèmes'),
-    'réseaux'  => $this->t('Réseaux'),
-    'bdd'      => $this->t('Bases de données'),
-    'dev'      => $this->t('Développement'),
-    'outils'   => $this->t('Outils et cloud'),
-];
-$levels = [
-    0 => $this->t('À apprendre'),
-    1 => $this->t('Notions'),
-    2 => $this->t('En pratique'),
-    3 => $this->t('Autonome'),
-    4 => $this->t('Confirmé'),
-];
-
-// preuves qui renvoient vers une page du site plutôt que vers un projet
-$pages = [$this->t('Veille technologique') => $this->url('watch')];
 
 // domaine => niveau => compétences (dans l'ordre renvoyé par la requête)
 $matrix = [];
@@ -44,27 +30,8 @@ foreach ($rows as $row) {
 }
 $matrix = array_filter($matrix, static fn (array $cells): bool => array_merge(...array_values($cells)) !== []);
 
-$summary = function (array $cells): string {
-    $count = array_count_values(array_column(array_merge(...array_values($cells)), 'status'));
-    $parts = [];
-    if (isset($count['acquis'])) {
-        $parts[] = $this->plural($count['acquis'], 'acquise');
-    }
-    if (isset($count['en cours'])) {
-        $parts[] = $this->t('{n}&nbsp;en cours', ['n' => $count['en cours']]);
-    }
-    if (isset($count['objectif'])) {
-        $parts[] = $this->plural($count['objectif'], 'objectif');
-    }
-
-    return implode(', ', $parts);
-};
-
 $uid = 0;
 ?>
-<?php if ($matrix === []): ?>
-    <p class="skills-empty"><?= $this->t('Aucune ligne. La requête est valide, elle ne renvoie simplement rien&nbsp;: réactivez une valeur.') ?></p>
-<?php else: ?>
     <div class="skills-bar">
         <div class="skills-search">
             <svg class="skills-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
@@ -91,7 +58,7 @@ $uid = 0;
             <div class="matrix__row" role="row">
                 <div class="matrix__domain" role="rowheader">
                     <strong><?= $domains[$domain] ?></strong>
-                    <span><?= $summary($cells) ?></span>
+                    <span><?= $summary(array_merge(...array_values($cells))) ?></span>
                 </div>
 
                 <?php foreach ($cells as $level => $skills): ?>
@@ -102,8 +69,7 @@ $uid = 0;
                                 <?php foreach ($skills as $row):
                                     $id = 'sk-' . ++$uid;
                                     $status = str_replace(' ', '-', $row['status']);
-                                    $proofs = $row['proof'] === null ? [] : explode(' | ', $row['proof']);
-                                    $linked = array_intersect_key($projects, array_flip($row['projects']));
+                                    $proofs = $proofLinks($row);
                                 ?>
                                     <li class="sk sk--<?= $this->e($status) ?><?= $level >= 4 ? ' sk--end' : '' ?>" style="--i: <?= $uid ?>">
                                         <button class="sk__btn" type="button" aria-describedby="<?= $id ?>">
@@ -120,7 +86,7 @@ $uid = 0;
                                             </div>
                                             <p class="sk__detail"><?= $this->e($row['detail']) ?></p>
                                             <?php if ($proofs !== []): ?>
-                                                <p class="sk__proof"><?php foreach ($proofs as $k => $proof): $slug = array_search($proof, $linked, true); ?><?= $k > 0 ? '<span class="sk__sep">,</span> ' : '' ?><?php if ($slug !== false): ?><a href="<?= $this->url('project', ['slug' => (string) $slug]) ?>"><?= $this->e($proof) ?></a><?php elseif (isset($pages[$proof])): ?><a href="<?= $pages[$proof] ?>"><?= $this->e($proof) ?></a><?php else: ?><span><?= $this->e($proof) ?></span><?php endif; ?><?php endforeach; ?></p>
+                                                <p class="sk__proof"><?= implode('<span class="sk__sep">,</span> ', $proofs) ?></p>
                                             <?php endif; ?>
                                         </div>
                                     </li>
@@ -132,4 +98,3 @@ $uid = 0;
             </div>
         <?php endforeach; ?>
     </div>
-<?php endif; ?>

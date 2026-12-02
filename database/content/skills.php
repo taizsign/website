@@ -2,7 +2,7 @@
 
 /*
  * Compétences.
- *  niveau : 0 à 5 (0 = pas encore commencé)
+ *  niveau : 0 à 4 (0 = pas encore commencé)
  *  statut : acquis | en cours | objectif
  *  « objectif » = compétences très demandées pour l'administration systèmes, réseaux
  *  et bases de données, que je travaille en ce moment.

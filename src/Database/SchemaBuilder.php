@@ -34,25 +34,36 @@ final class SchemaBuilder
             return $db;
         }
 
-        $lock = fopen($this->file . '.lock', 'c');
-        flock($lock, LOCK_EX);
-
-        try {
+        $this->locked(function () use ($fingerprint): void {
             // Une autre requête a peut-être reconstruit la base pendant qu'on attendait le verrou.
             if ($this->openIfUpToDate($fingerprint) === null) {
-                $this->rebuild($fingerprint);
+                $this->build($fingerprint);
             }
-        } finally {
-            flock($lock, LOCK_UN);
-            fclose($lock);
-        }
+        });
 
         return Database::sqlite($this->file);
     }
 
-    public function rebuild(?string $fingerprint = null): void
+    public function rebuild(): void
     {
-        $fingerprint ??= $this->fingerprint();
+        $this->locked(fn () => $this->build($this->fingerprint()));
+    }
+
+    private function locked(callable $work): void
+    {
+        $lock = fopen($this->file . '.lock', 'c');
+        flock($lock, LOCK_EX);
+
+        try {
+            $work();
+        } finally {
+            flock($lock, LOCK_UN);
+            fclose($lock);
+        }
+    }
+
+    private function build(string $fingerprint): void
+    {
         $probes = $this->savedProbes();
 
         $tmp = $this->file . '.build';

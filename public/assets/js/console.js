@@ -28,14 +28,14 @@ export function initConsole(form) {
 
     async function run() {
         controller?.abort();
-        controller = new AbortController();
+        const current = controller = new AbortController();
         status.classList.add('is-loading');
         const query = params();
 
         try {
             const response = await fetch(`${endpoint}?${query}`, {
                 headers: { Accept: 'application/json' },
-                signal: controller.signal,
+                signal: current.signal,
             });
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
             render(await response.json());
@@ -43,7 +43,8 @@ export function initConsole(form) {
         } catch (error) {
             if (error.name !== 'AbortError') form.submit();
         } finally {
-            status.classList.remove('is-loading');
+            // annulée par une requête plus récente : l'indicateur est à elle
+            if (controller === current) status.classList.remove('is-loading');
         }
     }
 

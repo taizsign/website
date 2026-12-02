@@ -260,6 +260,7 @@ Le site répond sur http://127.0.0.1:8000. Les deux bases SQLite se construisent
 | `php bin/console i18n:check` | Liste les textes de l'interface qui n'ont pas de traduction anglaise |
 | `php bin/console feeds:refresh` | Relit les flux RSS de la page Veille |
 | `php bin/console cache:clear` | Vide le cache des flux |
+| `php tests/run.php` | Lance les vérifications (filtres, flux, traductions, arbre) |
 | `php bin/console routes` | Liste les routes dans chaque langue |
 
 ## En production

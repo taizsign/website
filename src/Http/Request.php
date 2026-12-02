@@ -11,14 +11,12 @@ final class Request
 {
     /**
      * @param array<string, mixed>  $query
-     * @param array<string, string> $headers
      * @param array<string, mixed>  $cookies
      */
     public function __construct(
         public readonly string $method,
         public readonly string $path,
         private readonly array $query = [],
-        private readonly array $headers = [],
         private readonly array $cookies = [],
     ) {
     }
@@ -28,14 +26,7 @@ final class Request
         $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
         $path = '/' . trim(rawurldecode($path), '/');
 
-        $headers = [];
-        foreach ($_SERVER as $key => $value) {
-            if (str_starts_with($key, 'HTTP_')) {
-                $headers[strtolower(str_replace('_', '-', substr($key, 5)))] = (string) $value;
-            }
-        }
-
-        return new self(strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET'), $path, $_GET, $headers, $_COOKIE);
+        return new self(strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET'), $path, $_GET, $_COOKIE);
     }
 
     public function query(string $key, mixed $default = null): mixed
@@ -62,11 +53,6 @@ final class Request
     public function hasQuery(string $key): bool
     {
         return array_key_exists($key, $this->query);
-    }
-
-    public function header(string $name): ?string
-    {
-        return $this->headers[strtolower($name)] ?? null;
     }
 
     public function cookie(string $name): ?string

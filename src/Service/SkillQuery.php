@@ -172,20 +172,6 @@ final class SkillQuery
         return $sql . ';';
     }
 
-    /**
-     * Paramètres d'URL équivalents (pour les liens sans JavaScript).
-     *
-     * @return array<string, string>
-     */
-    public function toQuery(): array
-    {
-        return [
-            $this->param('domain') => implode(',', array_map(fn (string $d): string => $this->dialect['domains'][$d], $this->domains)),
-            $this->param('status') => implode(',', array_map(fn (string $s): string => $this->dialect['statuses'][$s], $this->statuses)),
-            $this->param('order')  => $this->dialect['orders'][$this->order],
-        ];
-    }
-
     // Vocabulaire, pour le gabarit de la console
 
     public function view(): string

@@ -12,35 +12,20 @@
  *
  * @var App\View\View $this
  * @var list<array<string, mixed>> $rows
- * @var array<string, string> $projects  slug => titre
+ * Fournis par skill-results.php :
+ * @var array<string, string> $domains
+ * @var array<int, string> $levels
+ * @var callable(list<array<string, mixed>>): string $summary
+ * @var callable(array<string, mixed>): list<string> $proofLinks
  * @var string $order  clé de tri de la requête (niveau, statut, domaine, nom)
  */
 use App\Service\SkillQuery;
 
-$order ??= 'niveau';
-
-$domains = [
-    'systèmes' => $this->t('Systèmes'),
-    'réseaux'  => $this->t('Réseaux'),
-    'bdd'      => $this->t('Bases de données'),
-    'dev'      => $this->t('Développement'),
-    'outils'   => $this->t('Outils et cloud'),
-];
-$levels = [
-    4 => $this->t('Confirmé'),
-    3 => $this->t('Autonome'),
-    2 => $this->t('En pratique'),
-    1 => $this->t('Notions'),
-    0 => $this->t('À apprendre'),
-];
 $statuses = [
     'acquis'   => $this->t('Acquis'),
     'en cours' => $this->t('En cours'),
     'objectif' => $this->t('Objectif'),
 ];
-
-// preuves qui renvoient vers une page du site plutôt que vers un projet
-$pages = [$this->t('Veille technologique') => $this->url('watch')];
 
 // compétence => celles qui la débloquent, dans son domaine
 $requires = [
@@ -80,7 +65,11 @@ $keyOf = static fn (array $row): string => $row['logo'] === 'windows' && str_con
 $layout = static function (array $skills) use ($requires, $keyOf): array {
     $nodes = [];
     foreach ($skills as $row) {
-        $nodes[$keyOf($row)] = $row;
+        $k = $keyOf($row);
+        while (isset($nodes[$k])) {
+            $k .= '2'; // logo déjà pris : une compétence ne doit pas en effacer une autre
+        }
+        $nodes[$k] = $row;
     }
     $parents = [];
     foreach ($nodes as $k => $_) {
@@ -111,22 +100,6 @@ $layout = static function (array $skills) use ($requires, $keyOf): array {
     return ['nodes' => $nodes, 'parents' => $parents, 'x' => $x, 'y' => $y, 'cols' => count($tiers), 'rows' => $rows];
 };
 
-$summary = function (array $skills): string {
-    $count = array_count_values(array_column($skills, 'status'));
-    $parts = [];
-    if (isset($count['acquis'])) {
-        $parts[] = $this->plural($count['acquis'], 'acquise');
-    }
-    if (isset($count['en cours'])) {
-        $parts[] = $this->t('{n}&nbsp;en cours', ['n' => $count['en cours']]);
-    }
-    if (isset($count['objectif'])) {
-        $parts[] = $this->plural($count['objectif'], 'objectif');
-    }
-
-    return implode(', ', $parts);
-};
-
 // anneau de niveau : un quart de tour par niveau, sur un cercle de longueur 4 (rien au niveau 0)
 $ring = static fn (int $level): string => sprintf(
     '<svg class="ring" viewBox="0 0 40 40" aria-hidden="true"><circle class="ring__track" cx="20" cy="20" r="18" pathLength="4"/>%s</svg>',
@@ -142,9 +115,6 @@ $plates = array_filter($plates);
 
 $uid = 0;
 ?>
-<?php if ($plates === []): ?>
-    <p class="skills-empty"><?= $this->t('Aucune ligne. La requête est valide, elle ne renvoie simplement rien&nbsp;: réactivez une valeur.') ?></p>
-<?php else: ?>
     <div class="specimen" data-specimen>
         <div class="specimen__head">
             <div class="tester">
@@ -194,8 +164,7 @@ $uid = 0;
                             <?php foreach ($tree['nodes'] as $k => $row):
                                 $id = 'note-' . ++$uid;
                                 $level = (int) $row['level'];
-                                $proofs = $row['proof'] === null ? [] : explode(' | ', $row['proof']);
-                                $linked = array_intersect_key($projects, array_flip($row['projects']));
+                                $proofs = $proofLinks($row);
                                 $unlockedBy = array_map(static fn (string $p): string => $tree['nodes'][$p]['name'], $tree['parents'][$k]);
                             ?>
                                 <li class="name name--<?= str_replace(' ', '-', $row['status']) ?>" data-key="<?= $k ?>" data-req="<?= implode(' ', $tree['parents'][$k]) ?>"
@@ -215,7 +184,7 @@ $uid = 0;
                                             <?php endif; ?>
                                             <?php if ($proofs !== []): ?>
                                                 <p class="note__proof"><span class="note__label"><?= $this->t(count($proofs) > 1 ? 'Preuves' : 'Preuve') ?></span>
-                                                    <?php foreach ($proofs as $p => $proof): $slug = array_search($proof, $linked, true); ?><?= $p > 0 ? ', ' : '' ?><?php if ($slug !== false): ?><a href="<?= $this->url('project', ['slug' => (string) $slug]) ?>"><?= $this->e($proof) ?></a><?php elseif (isset($pages[$proof])): ?><a href="<?= $pages[$proof] ?>"><?= $this->e($proof) ?></a><?php else: ?><?= $this->e($proof) ?><?php endif; ?><?php endforeach; ?>
+                                                    <?= implode(', ', $proofs) ?>
                                                 </p>
                                             <?php endif; ?>
                                         </div>
@@ -228,4 +197,3 @@ $uid = 0;
             </section>
         <?php endforeach; ?>
     </div>
-<?php endif; ?>

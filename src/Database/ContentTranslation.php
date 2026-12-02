@@ -42,6 +42,33 @@ final class ContentTranslation
     }
 
     /**
+     * Une traduction dont l'original a été renommé ou supprimé.
+     *
+     * @param list<string> $translated
+     * @param list<string> $source
+     */
+    private function known(string $name, array $translated, array $source): void
+    {
+        $orphans = array_diff($translated, $source);
+        if ($orphans !== []) {
+            throw new \RuntimeException("Traduction sans original ({$name}) : " . implode(', ', $orphans));
+        }
+    }
+
+    /**
+     * Textes traduits dans l'ordre : un élément en plus ou en moins décalerait tous les suivants.
+     *
+     * @param array<mixed> $source
+     * @param array<mixed> $translated
+     */
+    private function sameCount(string $name, array $source, array $translated): void
+    {
+        if (count($source) !== count($translated)) {
+            throw new \RuntimeException(sprintf('Traduction décalée (%s) : %d éléments, %d traduits', $name, count($source), count($translated)));
+        }
+    }
+
+    /**
      * Projets, repérés par leur slug.
      *
      * @param list<array<string, mixed>>          $projects
@@ -50,6 +77,8 @@ final class ContentTranslation
      */
     private function projects(array $projects, array $tr): array
     {
+        $this->known('projects', array_keys($tr), array_column($projects, 'slug'));
+
         foreach ($projects as &$p) {
             $t = $tr[$p['slug']] ?? null;
             if ($t === null) {
@@ -123,6 +152,8 @@ final class ContentTranslation
      */
     private function skills(array $skills, array $tr): array
     {
+        $this->known('skills', array_keys($tr['skills'] ?? []), array_column($skills, 0));
+
         foreach ($skills as &$s) {
             [$s[0], $s[4]] = $tr['skills'][$s[0]] ?? [$s[0], $s[4]];
             $s[5] = array_map(
@@ -144,6 +175,8 @@ final class ContentTranslation
      */
     private function journey(array $milestones, array $tr): array
     {
+        $this->sameCount('journey', $milestones, $tr);
+
         foreach ($milestones as $i => $m) {
             $milestones[$i] = array_replace($m, array_intersect_key($tr[$i] ?? [], array_flip(['period', 'kind', 'title', 'body', 'tags'])));
         }
@@ -160,6 +193,8 @@ final class ContentTranslation
      */
     private function lab(array $units, array $tr): array
     {
+        $this->sameCount('lab', $units, $tr);
+
         foreach ($units as $i => $u) {
             if (isset($tr[$i])) {
                 [$units[$i][1], $units[$i][2], $units[$i][4]] = $tr[$i];
