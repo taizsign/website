@@ -1116,6 +1116,11 @@ html:active-view-transition-type(stats)::view-transition-old(switch-view):only-c
    vue détaillée, volet d'aperçu, barre d'état. Coins de 10 px et ombre douce, comme la fenêtre de l'assistant. */
 .explorer { margin-inline: calc(-1 * min(48px, var(--gutter) / 2)); border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; box-shadow: 0 30px 60px -34px rgba(13, 13, 16, .3); overflow: clip; }
 .explorer .folder { width: 20px; height: 17px; }
+.explorer { position: relative; }
+.explorer.is-moved { z-index: 30; }
+.explorer.is-dragging { z-index: 40; box-shadow: 0 40px 80px -36px rgba(13, 13, 16, .4); }
+.js .explorer__bar { cursor: grab; user-select: none; }
+.explorer.is-dragging .explorer__bar { cursor: grabbing; }
 .explorer__bar { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 6px 0 16px; background: #f7f6fa; border-bottom: 1px solid var(--line); }
 .explorer__name { display: inline-flex; align-items: center; gap: 10px; font-size: var(--fs-md); font-weight: 500; }
 .explorer__ctl { display: flex; }
