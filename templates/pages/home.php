@@ -75,7 +75,24 @@ $letters = function (string $word, int $offset = 0): string {
         <div class="about">
             <div class="about__text">
             <p class="statement" data-reveal data-read>
-                <?= $this->t("En 2019 j'ai monté mon premier PC. Depuis, l'informatique est devenue une passion. Elle m'a amené au <em>développement</em> et me pousse aujourd'hui vers l'<em>administration systèmes et réseaux</em>. Chez moi tourne un homelab avec NAS, OPNsense, Proxmox. À côté, un PC pensé pour l'<em>OPSEC</em>, dont j'ai retiré les puces à risque. Il démarre sous Kicksecure, chiffre ses données avec VeraCrypt, sort sur Internet par Mullvad.") ?>
+                <?php
+                // mots techniques : une phrase au survol, au focus ou au toucher
+                $gloss = [
+                    'homelab'    => $this->t('Un mini centre de données à la maison, pour apprendre et tester.'),
+                    'NAS'        => $this->t('Un serveur qui stocke et partage les fichiers sur le réseau.'),
+                    'OPNsense'   => $this->t('Un pare-feu libre : il filtre tout ce qui entre et sort du réseau.'),
+                    'Proxmox'    => $this->t('Un logiciel qui fait tourner plusieurs serveurs virtuels sur une seule machine.'),
+                    'OPSEC'      => $this->t("La sécurité opérationnelle : limiter ce qu'un attaquant peut apprendre ou exploiter."),
+                    'Kicksecure' => $this->t('Un système Linux durci, pensé pour la sécurité.'),
+                    'VeraCrypt'  => $this->t('Un outil libre qui chiffre les disques et les fichiers.'),
+                    'Mullvad'    => $this->t('Un VPN qui ne demande ni nom ni adresse email.'),
+                ];
+                $text = $this->t("En 2019 j'ai monté mon premier PC. Depuis, l'informatique est devenue une passion. Elle m'a amené au <em>développement</em> et me pousse aujourd'hui vers l'<em>administration systèmes et réseaux</em>. Chez moi tourne un homelab avec NAS, OPNsense, Proxmox. À côté, un PC pensé pour l'<em>OPSEC</em>, dont j'ai retiré les puces à risque. Il démarre sous Kicksecure, chiffre ses données avec VeraCrypt, sort sur Internet par Mullvad.");
+                foreach ($gloss as $word => $tip) {
+                    // .gloss__nb : l'article et la ponctuation restent collés au mot
+                    $text = preg_replace('/([^\s<>]*)(<em>)?\b' . $word . '\b(<\/em>)?([,.]?)/u', '<span class="gloss__nb">$1$2<span class="gloss" tabindex="0" aria-description="' . $this->e($tip) . '">' . $word . '</span>$3$4</span>', $text, 1);
+                }
+                ?><?= $text ?>
             </p>
             </div>
 
@@ -166,6 +183,7 @@ $letters = function (string $word, int $offset = 0): string {
                                         <li><img src="<?= $logo ?>" alt="" width="18" height="18" loading="lazy"><span><?= $this->e($name) ?></span></li>
                                     <?php endforeach; ?>
                                 </ul>
+                                <p class="figure__none" role="status" data-text="<?= $this->t('Rien ne correspond.') ?>"></p>
                             </div>
                         </div>
                     <?php endforeach; ?>

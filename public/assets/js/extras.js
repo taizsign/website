@@ -549,6 +549,9 @@ export function initFigures() {
             // la liste défile : le premier nom trouvé ne doit pas rester caché plus bas
             const first = list.querySelector('.is-match');
             list.scrollTop = first ? first.offsetTop - list.offsetTop : 0;
+            const none = figure.querySelector('.figure__none');
+            list.hidden = query !== '' && !first;
+            none.textContent = list.hidden ? none.dataset.text : '';
         });
     });
 }

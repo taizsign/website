@@ -202,5 +202,6 @@ return [
         ],
 
         'layers' => ['Données' => 'Data', 'Outils' => 'Tools'],
+        'technologies' => ['VPS OVH' => 'OVH VPS'],
     ],
 ];

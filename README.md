@@ -27,11 +27,11 @@ Pas de Symfony, pas de Laravel, pas de React. Le routeur, les contrôleurs, les 
 
 <div align="center">
 
-| 0 | 0 | moins de 7 ms | 136 à 227 Ko | 2 |
+| 0 | 0 | 6 à 17 ms | 259 à 341 Ko | 2 |
 |:---:|:---:|:---:|:---:|:---:|
-| dépendance Composer ou npm | requête vers un site tiers | pour générer une page | par page, polices comprises | langues, 244 textes traduits |
+| dépendance Composer ou npm | requête vers un site tiers | pour générer une page | par page, polices comprises | langues, 271 textes traduits |
 
-<sub>Mesuré sur le site en ligne en novembre 2026, cache du navigateur vide.</sub>
+<sub>Mesuré en local en décembre 2026, fichiers compressés, cache du navigateur vide, page entière défilée.</sub>
 
 </div>
 
@@ -46,6 +46,16 @@ Pas de Symfony, pas de Laravel, pas de React. Le routeur, les contrôleurs, les 
     <td width="50%" valign="top">
       <img src="docs/readme/resultats.webp" alt="La page Compétences : la console SQL et la grille des compétences par niveau"><br>
       <sub><b>Compétences</b>, la console SQL et la grille par niveau</sub>
+    </td>
+  </tr>
+  <tr>
+    <td valign="top">
+      <img src="docs/readme/maquette.webp" alt="La maquette 3D d'un projet : la couche Backend mise en avant, les autres en fil de fer"><br>
+      <sub><b>Accueil</b>, chaque projet en maquette 3D à faire tourner, couche par couche</sub>
+    </td>
+    <td valign="top">
+      <img src="docs/readme/arbre.webp" alt="L'arbre des compétences : chaque compétence reliée à celles qui la débloquent"><br>
+      <sub><b>Compétences</b>, la même requête en arbre de compétences</sub>
     </td>
   </tr>
   <tr>
@@ -86,9 +96,9 @@ Chaque page existe en deux langues, avec ses propres adresses : `/projets` devie
 
 | Rubrique | Adresse | Ce qu'il y a dessous |
 |---|---|---|
-| Accueil | `/` | La main de *La Création d'Adam* redessinée en trame de points sur un canvas |
+| Accueil | `/` | La main de *La Création d'Adam* redessinée en trame de points sur un canvas, les projets en maquettes 3D (CSS, sans bibliothèque), un switch avec un port par compétence |
 | Projets | `/projets` | Un filtre par langage, des schémas d'architecture en SVG rendus côté serveur, des extraits de code colorés sans JavaScript |
-| Compétences | `/competences` | La console SQL : on coche des valeurs, et la requête affichée est celle qui s'exécute |
+| Compétences | `/competences` | La console SQL : on coche des valeurs, et la requête affichée est celle qui s'exécute ; le résultat se lit en grille ou en arbre |
 | Parcours | `/parcours` | Le profil SVG du parcours et le support de l'épreuve E5, à feuilleter en plein écran |
 | Veille | `/veille` | Des flux RSS lus par le serveur, filtrés par mots-clés et gardés en cache |
 | Labo | `/labo` | Le schéma de mon VPS et de ses sous-domaines, la baie du homelab en préparation |
@@ -200,7 +210,7 @@ Les en-têtes sont posés par le code, pas seulement par la configuration du ser
 
 ## Le côté navigateur
 
-Seize modules JavaScript, sans aucune bibliothèque. Chacun s'occupe d'un comportement et ne fait rien si son élément n'est pas dans la page.
+Dix-sept modules JavaScript, sans aucune bibliothèque. Chacun s'occupe d'un comportement et ne fait rien si son élément n'est pas dans la page.
 
 | Module | Ce qu'il fait |
 |---|---|
@@ -209,8 +219,9 @@ Seize modules JavaScript, sans aucune bibliothèque. Chacun s'occupe d'un compor
 | `wipe.js` | La transition entre les pages : la page se défait en points de la trame et la suivante s'y reforme, le titre d'un projet vole jusqu'à son dossier (View Transitions) ; ailleurs, la trame couvre l'écran case par case depuis le point de clic |
 | `motion.js` | Le mouvement des sections : titres qui montent mot à mot, lecture qui s'allume au défilement, terminal qui se tape, profondeur du héros |
 | `fetch.js` | La fenêtre de l'assistant sur l'accueil, façon macOS : déplacer, réduire, plein écran, poser une question |
-| `flight.js` | Une nuée de papillons à l'ouverture d'une rubrique, une fois par visite (à chaque fois pour Compétences et Parcours) |
+| `flight.js` | Une nuée de papillons à l'ouverture d'une rubrique, une fois par visite (à chaque fois pour Projets, Compétences et Parcours) |
 | `nightlight.js` | Un filtre de lumière bleue, allumé depuis l'icône du logo, qui se propage en cercle |
+| `viewer.js` | Les maquettes 3D de l'accueil : tourner, zoomer, choisir une couche et voir ses technologies |
 | `topology.js` | Les schémas d'architecture qui se dessinent à leur apparition, puis les paquets qui y circulent |
 | `console.js` | La console SQL, qui fonctionne aussi sans JavaScript |
 | `boot.js`, `nav.js`, `reveal.js`, `lang.js`, `extras.js` | Le démarrage, la navigation, les apparitions, la langue, les petites interactions |
@@ -237,6 +248,7 @@ Les animations s'arrêtent pour qui a activé la réduction des animations. Sur 
 │   ├── Repository/      les lectures en base
 │   ├── Service/         console SQL, flux RSS, sonde HTTP
 │   └── View/            moteur de gabarits, coloration syntaxique, rendu SVG
+├── tests/run.php        vérifications, sans dépendance
 ├── storage/             bases SQLite générées, cache, PDF
 └── templates/           gabarits en PHP natif
 ```

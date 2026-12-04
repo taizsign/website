@@ -15,6 +15,7 @@ import { initFlight } from './flight.js';
 import { initNightlight } from './nightlight.js';
 import { initLang } from './lang.js';
 import { initViewer } from './viewer.js';
+import { initExplorer } from './explorer.js';
 
 // Chaque module est isolé : si l'un plante (navigateur ancien, API absente),
 // les autres démarrent quand même et la page reste utilisable.
@@ -56,6 +57,7 @@ safely('chronologie', () => initChrono());
 safely('parcours', () => initProfile());
 safely('baie', () => initRack());
 safely('maquettes 3D', () => initViewer());
+safely('explorateur', () => initExplorer());
 
 // La main de la page d'accueil n'est chargée que sur la page d'accueil.
 const hero = document.querySelector('[data-hero]');

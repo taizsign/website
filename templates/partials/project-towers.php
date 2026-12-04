@@ -11,8 +11,7 @@
 // couche => rôle, de haut en bas ; les outils de travail ne font pas partie de l'édifice
 $roles = ['Client' => 'ui', 'Frontend' => 'ui', 'API' => 'app', 'Backend' => 'app', 'Données' => 'data', 'Data' => 'data', 'Infra' => 'infra'];
 
-// icône d'explorateur de fichiers, devant « Lire le dossier »
-$folder = '<svg class="folder" viewBox="0 0 36 30" aria-hidden="true"><path class="folder__back" d="M2 5a3 3 0 0 1 3-3h8.2a3 3 0 0 1 2.2 1L18 6h13a3 3 0 0 1 3 3v16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z"/><rect class="folder__page" x="6" y="8" width="24" height="16" rx="1"/><path class="folder__front" d="M2 13a2 2 0 0 1 2-2h28a2 2 0 0 1 2 2v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z"/><path class="folder__tab" d="M11 28v-4.5A2.5 2.5 0 0 1 13.5 21h9a2.5 2.5 0 0 1 2.5 2.5V28z"/></svg>';
+$folder = $this->partial('partials/folder');
 
 // dalle : demi-largeur, demi-hauteur, épaisseur, écart entre deux dalles ; centre de la dalle du bas
 [$w, $h, $t, $gap, $cx, $base] = [104, 44, 30, 92, 112, 392];
@@ -52,6 +51,7 @@ $folder = '<svg class="folder" viewBox="0 0 36 30" aria-hidden="true"><path clas
                 <div class="tower__text">
                     <?php // data-project-title : d'une page à l'autre, ce titre devient celui du dossier (wipe.js) ?>
                     <h3 class="tower__title" data-project-title="<?= $url ?>"><?= $this->breakable($project->title) ?></h3>
+                    <p class="tower__tagline"><?= $this->e($project->tagline) ?></p>
                     <span class="tower__more"><?= $folder ?><span class="link"><?= $this->t('Lire le dossier') ?></span></span>
                 </div>
             </a>

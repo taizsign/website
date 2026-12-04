@@ -373,9 +373,10 @@ PHP,
         ],
 
         'stack' => [
-            'Backend'  => ['PHP 8.5', 'PDO', 'Composer'],
+            'Backend'  => ['PHP 8.4', 'PDO', 'Composer'],
             'Frontend' => ['JavaScript', 'HTML / CSS'],
             'Données'  => ['SQLite'],
+            'Infra'    => ['VPS OVH', 'Ubuntu', 'nginx', 'PHP-FPM'],
             'Outils'   => ['Git', 'Claude Code'],
         ],
 

@@ -293,7 +293,7 @@ Des composants nets et réactifs : angles droits et filets d'encre au repos ; au
 - **Style :** pas de badges. Les technologies s'écrivent comme une ligne de fiche technique : JetBrains Mono 12.5 px en graphite, un logo de 15 px, et un « / » en filet appuyé entre chaque élément.
 
 ### Cards / Containers
-- **Fiche projet :** toute la ligne est le lien. Au repos, un filet pâle dessous et le schéma dans un cadre blanc translucide. Au survol, un trait violet se déroule sur le bord haut, un lavis lavande teinte la ligne, le titre glisse de 8 px, et l'étiquette violette « Lire le dossier » apparaît sur le schéma.
+- **Explorateur (page Projets) :** une fenêtre d'explorateur de fichiers (blanche, filet appuyé, coins de 10 px, ombre douce) : barre de titre avec l'icône de dossier, chemin et champ de filtre, arborescence à gauche, vue détaillée (Nom, Année, Type, logos des technologies), volet d'aperçu dessous (titre, phrase, rôle et couches, schéma d'architecture), barre d'état. Un clic sélectionne (lavis lavande), un second clic ou un double-clic ouvre le dossier ; les dépôts GitHub sont des raccourcis. Sous 900 px : pas d'arborescence, colonnes Nom et Année.
 - **Blocs de texte :** pas de cadre. Un filet d'encre au-dessus, une clé en mono capitale, puis le texte.
 - **Encadré de question (veille) :** filet violet de 3 px à gauche sur un fond lavande.
 - **Corner Style :** angles droits. **Shadow Strategy :** aucune ombre, sauf l'ombre de fiche pour ce qui flotte.
@@ -321,6 +321,9 @@ Un canvas fixe derrière tout le site : une grille de points de 1.2 px tous les 
 ### Surligneur
 Les mots clés (`em`, `mark`) prennent une bande de trait de surligneur haute de 0.42em, posée à 88 % de la ligne, et le texte passe en encre violette. La bande se dessine de gauche à droite quand le paragraphe apparaît. Dans les blocs de texte, un simple trait violet de 1.5 px remplace le surligneur, plus discret.
 
+### Mots expliqués
+Dans « Qui je suis », les mots techniques portent un pointillé violet de 2 px ; au survol, au focus ou au toucher, une petite zone blanche (filet appuyé, coins de 8 px) les explique en une phrase. Sur téléphone, elle s'ouvre en bas de l'écran.
+
 ### Croquis et point-virgule
 - **Point-virgule :** un point-virgule violet suit le nom et les titres de page. Il tombe et rebondit à l'arrivée.
 - **Papillon :** posé sur le « l » de Raphaël, aile haute violette, aile basse en trait de surligneur, contour encre de 1.1 px.
@@ -342,7 +345,7 @@ Un seul geste par section, tiré de son contenu, jamais le même fondu répété
 - **Chiffres :** ils comptent jusqu'à leur valeur à leur apparition, sans effet de plus.
 - **Chiffres ou switch :** l'accueil montre les chiffres, posés sur la trame sans tableau, chacun avec sa requête SQL colorée dans une puce violette ; un bouton rectangulaire à fond d'encre, coins de 8 px, sans ombre, avec une prise dessinée (« Allumer le switch ? », le « ? » en violet de nuit, en encre quand le bouton passe au violet), bascule : la prise tend deux fois vers le port à l'apparition ; au clic, la prise entre dans le port, son voyant s'allume. Chaque chiffre vole jusqu'à son bloc de 12 ports et s'y fond pendant que le switch se pose (View Transitions, 0,7 s), puis les voyants se rallument en cascade. Sans View Transitions ou en mouvement réduit, la bascule est immédiate.
 - **Switch de l'accueil :** une compétence par port. Branché et allumé : acquis ; voyant qui clignote : en cours ; port libre cerclé de violet : objectif. Les voyants s'allument port après port à l'apparition, et la fiche du port s'ouvre au survol ou au focus.
-- **Projets :** le schéma s'incline vers la souris (7° au plus) et son ombre décalée part à l'opposé, comme sous une lampe.
+- **Projets :** les fiches restent immobiles ; seuls les schémas se dessinent et leurs paquets circulent.
 - **Terminal :** il arrive incliné, comme un écran qu'on pose, et se redresse une seule fois. La commande se tape ensuite à un rythme de frappe humain, puis la liste sort.
 - **Pied de page :** la trame du fond sombre s'allume en violet autour de la souris, comme celle de la page claire.
 - **Héros au défilement :** le nom part moins vite que la page, l'offre plus vite : trois plans de profondeur.
@@ -371,7 +374,7 @@ Sur l'accueil, à côté du paragraphe « Qui je suis », une fenêtre façon ma
 Une boîte à angles droits cerclée d'encre, avec une barre de titre en mono et une gouttière de numéros de ligne en papier perle. Les paramètres de la requête sont des jetons cliquables, en lavis lavande soulignés de violet ; un jeton décoché est barré en crayon clair. Une ligne d'état en mono donne le résultat et déplie la requête exécutée.
 
 ### Maquettes des projets (accueil)
-Un projet par colonne, en dalles isométriques : une couche par dalle, de l'interface (blanche) au serveur (violet), lue dans la stack du projet. Trait d'encre de 1,25 px, nom de la couche écrit sur la face gauche, logo posé sur le dessus, technologies en mono à droite. À l'apparition, les dalles se déploient ; au survol, elles s'écartent de 12 px et un paquet descend de couche en couche. Une colonne sous 1100 px. Dessous, le titre souligné de violet et « Lire le dossier » précédé d'une icône d'explorateur de fichiers (dossier jaune à languette bleue, la seule couleur hors palette) qui s'ouvre au survol. La liste avec schémas reste propre à la page Projets.
+Un projet par colonne, en dalles isométriques : une couche par dalle, de l'interface (blanche) au serveur (violet), lue dans la stack du projet. Trait d'encre de 1,25 px, nom de la couche écrit sur la face gauche, logo posé sur le dessus, technologies en mono à droite. À l'apparition, les dalles se déploient ; au survol, elles s'écartent de 12 px et un paquet descend de couche en couche. Une colonne sous 1100 px. Dessous, le titre souligné de violet, la phrase du projet et « Lire le dossier » précédé d'une icône d'explorateur de fichiers (dossier jaune à languette bleue, la seule couleur hors palette) qui s'ouvre au survol. La liste avec schémas reste propre à la page Projets.
 
 Un clic sur une maquette l'ouvre en 3D (viewer.js, CSS 3D sans bibliothèque) : fenêtre plein écran, page floutée derrière (flou fixe de 22 px, blanc à 58 %, animations de la page en pause), modèle au centre qu'on tourne en glissant ou aux flèches, molette pour zoomer. Le titre et sa phrase seuls en haut à gauche, l'aide surlignée dessous (au premier geste, le surligneur se retire vers la droite et elle s'efface), le lien vers le dossier en bas. Un clic sur une couche passe les autres en fil de fer ; un trait d'encre terminé par un carré violet la relie à son nom en grand et à ses technologies, qui montent de derrière une ligne. Échap et un clic dans le vide referment la couche, puis la fenêtre ; la croix ferme tout.
 

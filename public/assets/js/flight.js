@@ -5,7 +5,7 @@
  * à vitesse constante. Le tout dure 3 secondes, puis tout est retiré de la page.
  *
  * Pas sur la page d'accueil, pas sur le détail d'un projet, pas en revenant en arrière,
- * et une seule fois par rubrique et par visite pour ne pas lasser.
+ * et une seule fois par visite pour Veille et Labo, pour ne pas lasser.
  *
  * Tout le mouvement est confié au compositeur du navigateur : chaque vol est calculé une fois,
  * en images clés le long de sa courbe (Web Animations, transform et opacity), et les deux ailes
@@ -57,8 +57,8 @@ function isSectionOpening() {
         .some((a) => new URL(a.href, location.href).pathname.replace(/\/+$/, '') === here);
     if (!isSection) return false;
 
-    // Compétences et Parcours : la nuée s'envole à chaque ouverture
-    if (/\/(competences|parcours|skills|journey)$/.test(here)) return true;
+    // Projets, Compétences et Parcours : la nuée s'envole à chaque ouverture
+    if (/\/(projets|competences|parcours|projects|skills|journey)$/.test(here)) return true;
 
     try {
         const seen = JSON.parse(sessionStorage.getItem('flock') || '[]');

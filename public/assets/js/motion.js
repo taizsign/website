@@ -5,7 +5,6 @@
  *   puis le surligneur passe (data-words) ;
  * - « Qui je suis » : la lecture s'allume mot à mot, au rythme du défilement, et les mots
  *   surlignés se colorent quand on les atteint (data-read) ;
- * - projets : le schéma s'incline vers le curseur, son ombre décalée part à l'opposé ;
  * - terminal : il se redresse une fois à son arrivée (CSS), puis la commande se tape au clavier ;
  * - pied de page : la trame du fond sombre s'allume autour de la souris ;
  * - héros : au défilement, le nom et l'offre ne partent pas à la même vitesse (profondeur).
@@ -66,60 +65,31 @@ function initWords() {
     });
 }
 
-/* « Qui je suis » : chaque mot s'allume quand la ligne de lecture (60 % de l'écran) l'atteint. */
+/* « Qui je suis » : les mots s'allument au fil du défilement, tous avant l'arrivée du premier indicateur. */
 function initReading(tick) {
     const el = document.querySelector('[data-read]');
     if (!el) return;
     const words = splitWords(el);
     el.classList.add('is-reading');
     const marks = [...el.querySelectorAll('em')].map((em) => ({ em, first: words.indexOf(em.querySelector('.w > span')) }));
-    let lit = -1;
+    const section = el.closest('section');
+    let lit = -1, size = '', end = 0;
     tick((vh) => {
         const r = el.getBoundingClientRect();
         if (r.bottom < 0 || r.top > vh) return;
-        // de « le haut du paragraphe à 85 % de l'écran » à « le bas à 55 % »
-        const p = clamp01((vh * 0.85 - r.top) / (r.height + vh * 0.3));
+        if (size !== (size = `${innerWidth}x${vh}`)) {
+            // place du paragraphe quand l'indicateur (lien #intro) s'arrête, moins une marge pour finir avant
+            end = r.top - section.getBoundingClientRect().top + 40
+                + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
+                + (parseFloat(getComputedStyle(section).scrollMarginTop) || 0);
+        }
+        // de « le haut du paragraphe à 85 % de l'écran » jusqu'à cette place
+        const p = clamp01((vh * 0.85 - r.top) / Math.max(1, vh * 0.85 - end));
         const n = Math.round(p * words.length);
         if (n === lit) return;
         lit = n;
         words.forEach((w, i) => w.classList.toggle('is-lit', i < n));
         marks.forEach(({ em, first }) => em.classList.toggle('is-lit', first >= 0 && first < n));
-    });
-}
-
-/* Projets : le schéma s'incline vers le curseur ; l'ombre décalée part à l'opposé, comme sous une lampe. */
-function initTilt() {
-    if (!fine) return;
-    document.querySelectorAll('.project__link').forEach((link) => {
-        const card = link.querySelector('.project__figure');
-        if (!card) return;
-        const MAX = 3;
-        let raf = 0, gx = 0, gy = 0, x = 0, y = 0;
-        const step = () => {
-            raf = 0;
-            x += (gx - x) * 0.08;
-            y += (gy - y) * 0.08;
-            const still = Math.abs(gx - x) < 0.01 && Math.abs(gy - y) < 0.01;
-            if (still && gx === 0 && gy === 0) {
-                card.style.transform = '';
-                card.style.boxShadow = '';
-                return;
-            }
-            card.style.transform = `perspective(1600px) rotateX(${x.toFixed(2)}deg) rotateY(${y.toFixed(2)}deg)`;
-            card.style.boxShadow = `${(8 - y * 1.2).toFixed(1)}px ${(8 + x * 1.2).toFixed(1)}px 0 var(--violet-tint)`;
-            if (!still) raf = requestAnimationFrame(step);
-        };
-        const go = () => { if (!raf) raf = requestAnimationFrame(step); };
-        link.addEventListener('pointermove', (event) => {
-            if (event.pointerType !== 'mouse') return;
-            const r = card.getBoundingClientRect();
-            const u = clamp01((event.clientX - r.left) / r.width) - 0.5;
-            const v = clamp01((event.clientY - r.top) / r.height) - 0.5;
-            gy = u * 2 * MAX;
-            gx = -v * 2 * MAX;
-            go();
-        });
-        link.addEventListener('pointerleave', () => { gx = 0; gy = 0; go(); });
     });
 }
 
@@ -191,7 +161,6 @@ export function initMotion() {
     const ticks = [];
     const tick = (fn) => ticks.push(fn);
     initReading(tick);
-    initTilt();
     initTyping();
     initSpotlight();
     initDepth(tick);
