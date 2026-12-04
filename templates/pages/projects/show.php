@@ -32,7 +32,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
                         $isRepo = str_contains($link->url, 'github.com');
                         $isDoc = !$isRepo && (str_contains($link->url, 'doc') || stripos($link->label, 'doc') !== false);
                         ?>
-                        <a class="btn<?= $i > 0 ? ' btn--ghost' : '' ?> case__link" href="<?= $this->e($link->url) ?>" target="_blank" rel="noopener">
+                        <a class="case__link" href="<?= $this->e($link->url) ?>" target="_blank" rel="noopener">
                             <?php if ($isRepo): ?>
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
                             <?php elseif ($isDoc): ?>
@@ -40,7 +40,7 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
                             <?php else: ?>
                                 <svg viewBox="0 0 24 24" aria-hidden="true" class="is-stroke"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
                             <?php endif; ?>
-                            <?= $this->e($link->label) ?>
+                            <span class="link"><?= $this->e($link->label) ?></span>
                         </a>
                     <?php endforeach; ?>
                 </div>
@@ -80,11 +80,11 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
 
     <!-- Réalisation -->
     <section class="section">
-        <div class="wrap">
-            <div class="section__head">
+        <div class="wrap split">
+            <div class="split__side">
                 <?= $this->rule($this->t("Ce que j'ai construit")) ?>
             </div>
-            <ol class="thread">
+            <ol class="split__main thread">
                 <?php foreach ($project->sections('build') as $section): ?>
                     <li class="thread__item" data-reveal>
                         <h3 class="thread__title"><?= $this->e($section->title) ?></h3>
@@ -132,9 +132,8 @@ $documents = array_values(array_filter($project->documents, static fn ($d): bool
                     <p class="lead" data-reveal><?= $this->t("Relu aujourd'hui avec un œil plus systèmes et bases de données. Rien de tout ça n'empêchait le projet de fonctionner&nbsp;; tout ça compterait en production.") ?></p>
                 </div>
                 <ol class="retros">
-                    <?php foreach ($project->sections('retro') as $i => $section): ?>
+                    <?php foreach ($project->sections('retro') as $section): ?>
                         <li class="retro" data-reveal>
-                            <span class="retro__tag">#<?= $i + 1 ?></span>
                             <h3 class="retro__title"><?= $this->e($section->title) ?></h3>
                             <div class="retro__body"><?= $this->text($section->body) ?></div>
                         </li>
