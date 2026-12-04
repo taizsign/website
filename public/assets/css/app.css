@@ -1247,7 +1247,6 @@ mark {
     font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: .01em; color: var(--ink-2);
 }
 .chips li { white-space: nowrap; display: inline-flex; align-items: center; }
-.chips__logo { width: 15px; height: 15px; margin-right: 7px; flex: none; }
 .chips li + li::before { content: "/"; margin: 0 10px; color: var(--line-strong); }
 .section--dark .chips { color: #d6d6de; }
 .section--dark .chips li + li::before { color: #4a4a56; }
@@ -1438,10 +1437,8 @@ a.row__link::before {
 a.row__link:hover::before, a.row__link:focus-visible::before { transform: scaleX(1); }
 .row__meta:has(img) { display: inline-flex; align-items: center; justify-content: flex-end; gap: 4px; }
 .row__meta img { display: inline-block; width: 16px; height: 16px; margin-right: 4px; transition: transform .45s var(--spring); }
-.row__arrow { display: inline-block; transition: transform .35s var(--ease); }
 a.row__link:hover .row__meta { color: var(--violet-ink); }
 a.row__link:hover .row__meta img { transform: rotate(-10deg) scale(1.15); }
-a.row__link:hover .row__arrow { transform: translate(3px, -3px); }
 .row__name { font-weight: 600; letter-spacing: -.015em; }
 .row__desc { color: var(--muted); font-size: var(--fs-md); }
 .row__meta { font-family: var(--mono); font-size: var(--fs-xs); color: var(--faint); text-align: right; white-space: nowrap; }
@@ -1841,8 +1838,6 @@ a.row__link:hover .row__arrow { transform: translate(3px, -3px); }
 }
 
 /* entrée des compétences après une nouvelle requête (backwards : aucun effet une fois finie) */
-.result.is-live .sk { animation: skIn .4s var(--ease-out) backwards; animation-delay: calc(min(var(--i, 0), 30) * 14ms); }
-@keyframes skIn { from { opacity: 0; transform: translateY(6px); } }
 
 
 /* Notation en étoiles : chaque étoile est un masque SVG coloré en CSS.
@@ -2712,7 +2707,7 @@ button.foot__handle { cursor: copy; }
 /* le titre transformé doit épouser son texte, pas toute la largeur de la colonne : il passe à la ligne
    à chaque coupure prévue (« MediaTek / Documents ») et sa boîte prend la largeur de sa plus longue ligne,
    la même dans la liste, dans « Projet suivant » et sur le dossier */
-.case__title, .project__title, .next__title { width: min-content; max-width: 100%; }
+.case__title, .next__title { width: min-content; max-width: 100%; }
 
 /* derrière les points qui se défont : la trame nue, calée sur celle du fond */
 /* (type « page » : seulement d'une page à l'autre, pas pour le filtre de la page Projets) */

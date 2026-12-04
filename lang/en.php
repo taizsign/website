@@ -46,7 +46,6 @@ return [
     'Plan du site'                             => 'Site map',
     'Code source'                              => 'Source code',
     'Haut de page'                             => 'Back to top',
-    'Adresse copiée ✓'                         => 'Address copied ✓',
     "Copier l'adresse"                         => 'Copy address',
     'Pseudo copié ✓'                           => 'Username copied ✓',
     'Copier le pseudo Discord'                 => 'Copy Discord username',
@@ -70,14 +69,8 @@ return [
     'Qui je suis ?'                            => 'Who am I?',
     "En 2019 j'ai monté mon premier PC. Depuis, l'informatique est devenue une passion. Elle m'a amené au <em>développement</em> et me pousse aujourd'hui vers l'<em>administration systèmes et réseaux</em>. Chez moi tourne un homelab avec NAS, OPNsense, Proxmox. À côté, un PC pensé pour l'<em>OPSEC</em>, dont j'ai retiré les puces à risque. Il démarre sous Kicksecure, chiffre ses données avec VeraCrypt, sort sur Internet par Mullvad."
         => "In 2019 I built my first PC. Since then, computing has become a passion. It led me to <em>development</em> and today pushes me towards <em>systems and network administration</em>. At home I run a homelab with a NAS, OPNsense, Proxmox. Next to it sits a PC built for <em>OPSEC</em>, stripped of its risky chips. It boots Kicksecure, encrypts its data with VeraCrypt, reaches the Internet through Mullvad.",
-    "<em>Deux applications livrées</em> de bout en bout, de la base MySQL à la mise en production sur mon VPS. Prochaine étape, <em>une alternance</em> pour passer de l'autre côté du serveur."
-        => '<em>Two applications delivered</em> end to end, from the MySQL database to production on my own VPS. Next step, <em>a work-study position</em> to move to the other side of the server.',
     'Le cap'                                   => "Where I'm headed",
-    "Intégrer <em>une équipe qui gère un vrai parc</em>, entre Windows Server, Linux et réseau Cisco, et y apprendre le métier d'administrateur au quotidien."
-        => "Join <em>a team that runs a real fleet</em> of Windows Server, Linux and Cisco networking, and learn the sysadmin job day to day.",
     'À côté'                                   => 'On the side',
-    'Je répare mon matériel moi-même, <em>soudure</em> comprise. En parallèle, je prépare le <em>TOEIC</em> ainsi que la certification <em>Cisco CCNA</em>.'
-        => "I repair my own hardware, <em>soldering</em> included. Alongside that, I'm preparing for the <em>TOEIC</em> as well as the <em>Cisco CCNA</em> certification.",
     'compétences acquises'                     => 'skills acquired',
     "WHERE statut = 'acquis'"                  => "WHERE status = 'acquired'",
     "en cours d'apprentissage"                 => 'currently learning',
@@ -114,7 +107,6 @@ return [
     'projets'                                  => 'projects',
     "<em>Deux applications complètes</em> construites pendant le BTS, et <em>ce site</em>. Pour chacun, le contexte, l'architecture, des extraits du code source et ce que je referais autrement aujourd'hui."
         => '<em>Two complete applications</em> built during my BTS, and <em>this site</em>. For each one, the context, the architecture, excerpts from the source code and what I would do differently today.',
-    'Aussi sur GitHub'                         => 'Also on GitHub',
     'Script PowerShell qui prépare un poste Windows en une commande. Détaillé dans le <span class="u">Labo</span>.'
         => 'PowerShell script that sets up a Windows machine with a single command. Covered in the <span class="u">Lab</span>.',
     'Application Symfony&nbsp;: catalogue de visites, formulaire de contact, authentification et jeux de données de test.'
@@ -134,9 +126,6 @@ return [
     'Agrandir' => 'Maximise',
     "Rouvrir l'explorateur" => 'Reopen the explorer',
     'Rôle'                                     => 'Role',
-    'Cadre'                                    => 'Context',
-    "Ce que j'ai fait"                         => 'What I did',
-    'Liens'                                    => 'Links',
     'Architecture'                             => 'Architecture',
     'Survolez un élément pour voir ses liaisons.' => 'Hover over a component to see its connections.',
     'Le contexte'                              => 'Context',
@@ -198,9 +187,6 @@ return [
     'Aucune compétence trouvée'                => 'No skill found',
     '1 compétence trouvée'                     => '1 skill found',
     '{n} compétences trouvées'                 => '{n} skills found',
-    'Acquis'                                   => 'Acquired',
-    'En cours'                                 => 'Learning',
-    'Objectif'                                 => 'Goal',
     'Chercher une compétence'                  => 'Find a skill',
     'Linux, SQL ou Docker'                     => 'Linux, SQL or Docker',
     'Preuve'                                   => 'Evidence',
@@ -210,7 +196,6 @@ return [
     'Couches du projet'                        => 'Project layers',
     'Touchez une couche, glissez pour tourner' => 'Tap a layer, drag to rotate',
     'Preuves'                                  => 'Evidence',
-    'Survolez ou touchez une compétence pour voir ce qui y mène et lire ses preuves.' => 'Hover over or tap a skill to see what leads to it and read its evidence.',
     'Débloquée par'                            => 'Unlocked by',
     'Affichage des compétences'                => 'Skills display',
     'Arbre'                                    => 'Tree',
