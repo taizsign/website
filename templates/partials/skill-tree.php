@@ -20,12 +20,6 @@
  */
 use App\Service\SkillQuery;
 
-$statuses = [
-    'acquis'   => $this->t('Acquis'),
-    'en cours' => $this->t('En cours'),
-    'objectif' => $this->t('Objectif'),
-];
-
 // compétence => celles qui la débloquent, dans son domaine
 $requires = [
     'winserver'     => ['windows'],
@@ -122,25 +116,6 @@ $uid = 0;
                        placeholder="<?= $this->t('Linux, SQL ou Docker') ?>">
                 <span class="tester__count" data-skill-count aria-live="polite"
                       data-none="<?= $this->t('Aucune compétence trouvée') ?>" data-one="<?= $this->t('1 compétence trouvée') ?>" data-many="<?= $this->t('{n} compétences trouvées') ?>"></span>
-            </div>
-            <div class="key">
-                <p class="key__row">
-                    <span class="key__title"><?= $this->t("L'anneau dit le niveau") ?></span>
-                    <span class="key__steps">
-                        <?php foreach ($levels as $level => $label): ?>
-                            <span class="key__step name--<?= $level === 0 ? 'objectif' : 'acquis' ?>"><span class="node node--key"><?= $ring($level) ?></span><span class="key__label"><?= $label ?></span></span>
-                        <?php endforeach; ?>
-                    </span>
-                </p>
-                <p class="key__row">
-                    <span class="key__title"><?= $this->t('La couleur dit le statut') ?></span>
-                    <span class="key__steps">
-                        <?php foreach ($statuses as $status => $label): ?>
-                            <span class="key__step name--<?= str_replace(' ', '-', $status) ?>"><span class="node node--key"><?= $ring($status === 'objectif' ? 0 : 3) ?></span><span class="key__label"><?= $label ?></span></span>
-                        <?php endforeach; ?>
-                    </span>
-                </p>
-                <p class="key__hint"><?= $this->t('Survolez ou touchez une compétence pour voir ce qui y mène et lire ses preuves.') ?></p>
             </div>
         </div>
 

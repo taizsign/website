@@ -401,7 +401,7 @@ function matches(name, query) {
  * Écoute au niveau du document, car la console remplace les arbres à chaque nouvelle requête.
  */
 export function initSpecimen() {
-    // le choix de la vue (cases par défaut, ou arbre), gardé d'une visite à l'autre
+    // le choix de la vue : on arrive toujours sur les cases, l'arbre est à un clic
     const switcher = document.querySelector('[data-view-switch]');
     const result = document.querySelector('[data-result]');
     if (switcher && result) {
@@ -409,15 +409,12 @@ export function initSpecimen() {
             result.dataset.view = view;
             switcher.querySelectorAll('[data-view]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
         };
-        let saved = null;
-        try { saved = localStorage.getItem('skills-view'); } catch {}
-        show(saved === 'arbre' ? 'arbre' : 'cases');
+        show('cases');
         switcher.hidden = false;
         switcher.addEventListener('click', (event) => {
             const button = event.target.closest('[data-view]');
             if (!button) return;
             show(button.dataset.view);
-            try { localStorage.setItem('skills-view', button.dataset.view); } catch {}
         });
     }
 

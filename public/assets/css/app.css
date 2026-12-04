@@ -1580,22 +1580,6 @@ a.row__link:hover .row__arrow { transform: translate(3px, -3px); }
 .tester__input:focus { outline: none; border-bottom-color: var(--violet); box-shadow: 0 1px 0 var(--violet); }
 .tester__count { min-height: 1.6em; font-family: var(--mono); font-size: var(--fs-xs); line-height: 1.6; color: var(--violet-ink); }
 
-.key { display: flex; flex-wrap: wrap; gap: 24px clamp(32px, 4vw, 64px); }
-.key__row { display: grid; gap: 10px; margin: 0; }
-.key__title { font-size: var(--fs-sm); color: var(--muted); }
-/* les anneaux sur une ligne, leurs libellés sur la suivante */
-.key__steps {
-    display: grid; grid-auto-flow: column; grid-template-rows: auto auto; justify-content: start; justify-items: center; align-items: center;
-    column-gap: clamp(12px, 1.4vw, 20px); row-gap: 6px;
-}
-.key__step { display: contents; }
-.key__label { font-family: var(--mono); font-size: var(--fs-2xs); letter-spacing: .04em; line-height: 1.3; color: var(--muted); white-space: nowrap; }
-/* la phrase suit la largeur des deux légendes sans l'élargir (sinon la légende passe sous le champ) */
-.key__hint { flex-basis: 100%; contain: inline-size; margin: 0; font-size: var(--fs-sm); color: var(--muted); }
-@media (max-width: 480px) {
-    .key__steps { column-gap: 8px; }
-    .key__label { letter-spacing: 0; white-space: normal; text-align: center; }
-}
 
 /* une planche par domaine, ouverte par l'intitulé en sommaire */
 .plate + .plate { margin-top: clamp(56px, 7vw, 104px); }
@@ -1681,9 +1665,6 @@ a.row__link:hover .row__arrow { transform: translate(3px, -3px); }
 .note__proof a:hover { color: var(--violet); text-decoration-color: var(--violet); }
 
 /* la légende : de petits anneaux */
-.node--key { width: 30px; height: 30px; background: none; }
-.key__step.name--acquis .node--key { background: var(--violet-tint); }
-.key__step.name--en-cours .key__label { color: var(--violet); }
 
 /* à l'apparition d'une planche, l'arbre pousse de gauche à droite : chaque colonne éclot, puis ses liens apparaissent
    (pas de tracé par stroke-dashoffset : avec vector-effect non-scaling-stroke, Chrome compte les tirets en pixels) */

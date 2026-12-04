@@ -203,8 +203,6 @@ return [
     'Objectif'                                 => 'Goal',
     'Chercher une compétence'                  => 'Find a skill',
     'Linux, SQL ou Docker'                     => 'Linux, SQL or Docker',
-    "L'anneau dit le niveau"                   => 'The ring shows the level',
-    'La couleur dit le statut'                 => 'Colour shows the status',
     'Preuve'                                   => 'Evidence',
     'Voir la maquette en 3D'                   => 'View the 3D model',
     'Maquette en 3D, les flèches du clavier la font tourner' => '3D model, use the arrow keys to rotate it',
