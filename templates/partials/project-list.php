@@ -17,10 +17,15 @@ $repos = [
 ];
 $github = rtrim((string) $this->get('site')['github'], '/');
 ?>
+<button class="explorer-reopen" type="button" data-explorer-reopen hidden><?= $folder ?><?= $this->t("Rouvrir l'explorateur") ?></button>
 <div class="explorer" data-explorer>
     <div class="explorer__bar">
         <span class="explorer__name"><?= $folder ?><?= $this->t('Projets') ?></span>
-        <span class="explorer__ctl" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="explorer__ctl">
+            <button type="button" data-act="min" aria-label="<?= $this->t('Réduire la fenêtre') ?>" title="<?= $this->t('Réduire') ?>" aria-pressed="false"></button>
+            <button type="button" data-act="full" aria-label="<?= $this->t('Agrandir la fenêtre') ?>" title="<?= $this->t('Agrandir') ?>" aria-pressed="false"></button>
+            <button type="button" data-act="close" aria-label="<?= $this->t('Fermer la fenêtre') ?>" title="<?= $this->t('Fermer') ?>"></button>
+        </span>
     </div>
     <div class="explorer__tools">
         <p class="explorer__path"><a href="<?= $this->url('home') ?>">raphael-jacquis.fr</a><span>›</span><?= $this->t('projets') ?></p>

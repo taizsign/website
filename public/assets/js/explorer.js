@@ -2,7 +2,8 @@
  * Page Projets : la fenêtre d'explorateur (partials/project-list.php).
  * Un premier clic (ou Entrée) sélectionne un dossier et montre son aperçu ; un second clic sur le dossier
  * sélectionné, ou un double-clic, l'ouvre. Au doigt, c'est la même chose : toucher, puis toucher encore.
- * À la souris, la fenêtre se déplace par sa barre de titre ; un double-clic sur la barre la remet en place.
+ * À la souris, la fenêtre se déplace par sa barre de titre. Ses trois boutons la réduisent à sa barre,
+ * l'agrandissent à tout l'écran (double-clic sur la barre ou Échap pour revenir) ou la ferment.
  */
 export function initExplorer() {
     const box = document.querySelector('[data-explorer]');
@@ -32,7 +33,7 @@ export function initExplorer() {
     let x = 0, y = 0;
     const place = () => { box.style.transform = x || y ? `translate3d(${x}px, ${y}px, 0)` : ''; box.classList.toggle('is-moved', !!(x || y)); };
     bar.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'mouse' || event.button !== 0) return;
+        if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button') || box.classList.contains('is-full')) return;
         event.preventDefault();
         const startX = event.clientX - x, startY = event.clientY - y;
         const r = box.getBoundingClientRect();
@@ -54,7 +55,34 @@ export function initExplorer() {
         bar.addEventListener('pointerup', up);
         bar.addEventListener('pointercancel', up);
     });
-    bar.addEventListener('dblclick', () => { x = y = 0; place(); });
+
+    // réduire, agrandir, fermer
+    const reopen = document.querySelector('[data-explorer-reopen]');
+    const press = (act, on) => box.querySelector(`[data-act="${act}"]`).setAttribute('aria-pressed', String(on));
+    const full = (on) => {
+        if (on) { x = y = 0; place(); box.classList.remove('is-min'); press('min', false); }
+        box.classList.toggle('is-full', on);
+        document.documentElement.classList.toggle('is-exploring', on); // la page ne défile plus derrière
+        press('full', on);
+    };
+    bar.addEventListener('click', (event) => {
+        const act = event.target.closest('[data-act]')?.dataset.act;
+        if (act === 'min') { full(false); press('min', box.classList.toggle('is-min')); }
+        if (act === 'full') full(!box.classList.contains('is-full'));
+        if (act === 'close') {
+            full(false);
+            box.hidden = true;
+            reopen.hidden = false;
+            reopen.focus({ preventScroll: true });
+        }
+    });
+    reopen.addEventListener('click', () => {
+        box.hidden = false;
+        reopen.hidden = true;
+        box.querySelector('[data-act="close"]').focus({ preventScroll: true });
+    });
+    bar.addEventListener('dblclick', (event) => { if (!event.target.closest('button')) full(!box.classList.contains('is-full')); });
+    addEventListener('keydown', (event) => { if (event.key === 'Escape' && box.classList.contains('is-full')) full(false); });
 
     // le filtre par technologie cache des dossiers : si c'était le dossier choisi, on passe au premier qui reste
     new MutationObserver(() => {
