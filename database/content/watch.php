@@ -24,9 +24,9 @@ Côté développeur, il existe déjà une alternative avec les **LLM locaux**. O
         ],
     ],
     'axis' => [
-        ['Assistants de code', "Les outils intégrés à l'éditeur qui complètent ou réécrivent le code pendant qu'on tape. Je suis l'évolution des modèles, leur intégration dans les IDE, et la différence entre l'autocomplétion et la discussion avec l'outil.", 'copilot / cursor / jetbrains-ai'],
-        ['Agents autonomes', "Des agents qui enchaînent les étapes seuls. Ils lisent le code, le modifient, lancent les tests et ouvrent une pull request. Je cherche à savoir jusqu'où on peut les laisser faire sans tout relire.", 'claude-code / codex / devin'],
-        ['Impact sur le métier', "Ce que ça change dans le travail réel. La productivité, la qualité du code, les failles introduites, et ce qu'on attend maintenant d'un développeur qui débute.", 'productivité / sécurité / relecture de code'],
+        ['Assistants de code', "Les outils intégrés à l'éditeur qui complètent ou réécrivent le code pendant qu'on tape. Je suis l'évolution des modèles, leur intégration dans les IDE, et la différence entre l'autocomplétion et la discussion avec l'outil.", 'Copilot, Cursor, JetBrains AI'],
+        ['Agents autonomes', "Des agents qui enchaînent les étapes seuls. Ils lisent le code, le modifient, lancent les tests et ouvrent une pull request. Je cherche à savoir jusqu'où on peut les laisser faire sans tout relire.", 'Claude Code, Codex, Devin'],
+        ['Impact sur le métier', "Ce que ça change dans le travail réel. La productivité, la qualité du code, les failles introduites, et ce qu'on attend maintenant d'un développeur qui débute.", 'Productivité, sécurité, relecture de code'],
     ],
     'event' => [
         ['GitHub Copilot', 'Premier assistant de code grand public, basé sur OpenAI Codex.', '2021 / JUIN / LANCEMENT'],

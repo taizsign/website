@@ -10,12 +10,11 @@
 ?>
 <div class="gate" data-gate="<?= $this->e($key) ?>" role="dialog" aria-modal="true" aria-labelledby="gate-title-<?= $this->e($key) ?>" hidden>
     <div class="gate__box">
-        <p class="gate__kicker"><?= $this->t('Contenu daté') ?></p>
-        <h2 class="gate__title" id="gate-title-<?= $this->e($key) ?>"><?= $this->t('Cette page date des <em>épreuves 2026</em>.') ?></h2>
+        <h2 class="gate__title" id="gate-title-<?= $this->e($key) ?>"><?= $this->t('Cette page date des épreuves 2026.') ?></h2>
         <p class="gate__text"><?= $this->e($text) ?></p>
         <div class="gate__actions">
             <button class="btn" type="button" data-gate-ok><?= $this->t('Accéder au contenu') ?></button>
-            <a class="btn btn--ghost" href="<?= $this->url('home') ?>"><?= $this->t("Retour à l'accueil") ?></a>
+            <a class="link" href="<?= $this->url('home') ?>"><?= $this->t("Retour à l'accueil") ?></a>
         </div>
     </div>
 </div>

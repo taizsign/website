@@ -869,26 +869,6 @@ export function initDeck() {
     });
 }
 
-/** Chronologie de la veille : on peut la faire glisser à la souris. */
-export function initChrono() {
-    const track = document.querySelector('[data-chrono]');
-    if (!track) return;
-
-    let down = false, startX = 0, startScroll = 0, moved = false;
-    track.addEventListener('pointerdown', (e) => {
-        if (e.pointerType !== 'mouse') return;
-        down = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
-    });
-    addEventListener('pointermove', (e) => {
-        if (!down) return;
-        const dx = e.clientX - startX;
-        if (Math.abs(dx) > 4) { moved = true; track.classList.add('is-dragging'); }
-        track.scrollLeft = startScroll - dx;
-    });
-    addEventListener('pointerup', () => { down = false; track.classList.remove('is-dragging'); });
-    track.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
-}
-
 /**
  * Parcours : chaque jalon du profil est relié à sa carte détaillée.
  * Survoler (ou sélectionner au clavier) l'un met l'autre en évidence ;

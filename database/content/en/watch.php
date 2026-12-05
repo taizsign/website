@@ -20,9 +20,9 @@ Developers already have an alternative with **local LLMs**. Ollama runs open mod
         ],
     ],
     'axis' => [
-        ['Coding assistants', 'Tools built into the editor that complete or rewrite code as you type. I follow how the models evolve, how they fit into IDEs, and the difference between autocompletion and talking to the tool.', 'copilot / cursor / jetbrains-ai'],
-        ['Autonomous agents', 'Agents that chain the steps on their own. They read the code, change it, run the tests and open a pull request. I want to know how far you can let them go without reviewing everything.', 'claude-code / codex / devin'],
-        ['Impact on the job', 'What it changes in real work. Productivity, code quality, the vulnerabilities it introduces, and what is now expected from a developer starting out.', 'productivity / security / code review'],
+        ['Coding assistants', 'Tools built into the editor that complete or rewrite code as you type. I follow how the models evolve, how they fit into IDEs, and the difference between autocompletion and talking to the tool.', 'Copilot, Cursor, JetBrains AI'],
+        ['Autonomous agents', 'Agents that chain the steps on their own. They read the code, change it, run the tests and open a pull request. I want to know how far you can let them go without reviewing everything.', 'Claude Code, Codex, Devin'],
+        ['Impact on the job', 'What it changes in real work. Productivity, code quality, the vulnerabilities it introduces, and what is now expected from a developer starting out.', 'Productivity, security, code review'],
     ],
     'event' => [
         ['GitHub Copilot', 'The first mainstream coding assistant, built on OpenAI Codex.', '2021 / JUNE / LAUNCH'],
