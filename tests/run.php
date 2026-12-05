@@ -34,6 +34,11 @@ $view = $container->view();
 $rows = static fn (array $get, string $locale = 'fr'): array
     => SkillQuery::fromRequest(new Request('GET', '/', $get), $locale)->run($container->db($locale))['rows'];
 
+// frise : de deux étiquettes qui se chevaucheraient, la plus ancienne monte d'une rangée, la dernière se tourne vers la gauche
+$spots = App\View\Timeline::place([['at' => 2021.5, 'width' => 20], ['at' => 2022.0, 'width' => 20], ['at' => 2026.9, 'width' => 20]], 2021, 2027);
+$check('frise : chevauchement évité, le plus ancien monte', $spots[0]['row'] === 1 && $spots[1]['row'] === 0);
+$check('frise : étiquette du bord tournée vers la gauche', $spots[2]['end'] && $spots[2]['row'] === 0);
+
 $all = $rows([]);
 $check('filtre vide : aucune ligne', $rows(['domaine' => ['']]) === []);
 $check('valeur inconnue écartée', $rows(['domaine' => "x') OR 1=1"]) === []);

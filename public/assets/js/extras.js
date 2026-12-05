@@ -914,6 +914,29 @@ export function initProfile() {
     }
 }
 
+/** Veille : sur la frise, l'événement survolé ou choisi raconte son histoire sous l'axe (le plus récent d'abord). */
+export function initFrise() {
+    const frise = document.querySelector('[data-frise]');
+    if (!frise) return;
+
+    const buttons = [...frise.querySelectorAll('.frise__event')];
+    function show(current) {
+        buttons.forEach((button) => {
+            const on = button === current;
+            button.setAttribute('aria-pressed', String(on));
+            button.parentElement.classList.toggle('is-selected', on);
+            document.getElementById(button.getAttribute('aria-controls'))?.classList.toggle('is-shown', on);
+        });
+    }
+    buttons.forEach((button) => {
+        ['click', 'focus', 'pointerenter'].forEach((type) => button.addEventListener(type, () => show(button)));
+    });
+    show(buttons.at(-1));
+    // sur petit écran la frise défile : on l'ouvre sur les événements les plus récents
+    const scroller = frise.querySelector('.frise__scroll');
+    scroller.scrollLeft = scroller.scrollWidth;
+}
+
 /** Labo : le détail de l'élément de baie survolé ou sélectionné. */
 export function initRack() {
     const rack = document.querySelector('[data-rack]');

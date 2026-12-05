@@ -2313,6 +2313,40 @@ h2.note__title::after { content: "."; font-weight: 400; }
 a.note__title + p::before { content: ". "; }
 .note__aside { margin-top: .3em; font-size: var(--fs-md); color: var(--muted); }
 
+/* La frise de la veille : un axe des années, chaque événement posé à sa date,
+   un trait fin qui monte jusqu'à son nom. Le récit de l'événement choisi s'écrit sous l'axe. */
+.frise { --step: 52px; --foot: 36px; margin-top: clamp(28px, 4vw, 48px); }
+.frise__scroll { overflow-x: auto; scrollbar-width: thin; }
+.frise__plot { position: relative; min-width: 1100px; height: calc(var(--rows) * var(--step) + var(--foot) + 8px); }
+.frise__item {
+    position: absolute; left: var(--x); bottom: var(--foot);
+    height: calc((var(--row) + 1) * var(--step)); border-left: 1px solid var(--line-strong);
+    transition: border-color .2s;
+}
+.frise__item.is-end { left: auto; right: calc(100% - var(--x)); border-left: 0; border-right: 1px solid var(--line-strong); text-align: right; }
+.frise__event { display: grid; gap: 1px; padding: 0 0 0 8px; margin-top: -3px; background: none; border: 0; font: inherit; text-align: inherit; white-space: nowrap; cursor: pointer; }
+.frise__item.is-end .frise__event { padding: 0 8px 0 0; }
+.frise__title { font-size: var(--fs-md); font-weight: 600; line-height: 1.2; color: var(--ink); transition: color .2s; }
+.frise__when { font-size: var(--fs-sm); color: var(--muted); }
+.frise__event:hover .frise__title, .frise__event:focus-visible .frise__title, .frise__item.is-selected .frise__title { color: var(--violet); }
+.frise__item.is-selected { border-color: var(--violet); }
+.frise__event:focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; }
+.frise__axis { position: absolute; left: 0; right: 0; bottom: var(--foot); border-top: 1px solid var(--ink); }
+.frise__year { position: absolute; left: var(--x); top: 0; padding-top: 10px; translate: -50% 0; font-size: var(--fs-sm); color: var(--muted); }
+.frise__year::before { content: ""; position: absolute; left: 50%; top: 0; height: 6px; border-left: 1px solid var(--ink); }
+.frise__year:first-child { translate: 0 0; }
+.frise__year:first-child::before { left: 0; }
+.frise__year:last-child { translate: -100% 0; }
+.frise__year:last-child::before { left: auto; right: 0; }
+.frise__details { max-width: 64ch; margin-top: 24px; color: var(--ink-2); }
+.frise__detail + .frise__detail { margin-top: 1em; }
+.frise__detail strong { font-weight: 600; color: var(--ink); }
+.frise__detail-when { color: var(--muted); }
+/* avec JavaScript, un seul récit à la fois ; la zone garde la hauteur du plus long pour que rien ne saute */
+.js .frise__details { display: grid; }
+.js .frise__detail { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.js .frise__detail.is-shown { visibility: visible; }
+
 .feeds__note { max-width: 60ch; color: var(--muted); }
 .feeds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px); }
 .feed__name { font-size: var(--fs-md); font-weight: 600; color: var(--ink); margin-bottom: 12px; }

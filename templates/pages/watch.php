@@ -63,20 +63,54 @@ $intro = $watch['intro'] ?? [];
     </div>
 </section>
 
+<?php
+// la frise : les événements à leur vraie date, de la première année à la fin de la dernière
+$events = $watch['event'] ?? [];
+$from = $events === [] ? 0 : (int) floor(min(array_map(static fn ($e): float => $e->eventAt(), $events)));
+$to = $events === [] ? 1 : (int) floor(max(array_map(static fn ($e): float => $e->eventAt(), $events))) + 1;
+$when = function ($event): string {
+    $parts = $event->eventParts();
+    $month = mb_strtolower($parts['month']);
+
+    return ($this->locale() === 'en' ? ucfirst($month) : $month) . ' ' . $parts['year'];
+};
+// largeur d'étiquette estimée en % d'une frise de 1100 px : environ 8,3 px par caractère du nom, 7 px pour la date
+$spots = App\View\Timeline::place(array_map(static fn ($e): array => [
+    'at'    => $e->eventAt(),
+    'width' => (max(mb_strlen($e->title) * 8.3, mb_strlen($when($e)) * 7) + 12) / 11,
+], $events), $from, $to);
+$rows = $spots === [] ? 1 : max(array_column($spots, 'row')) + 1;
+?>
 <section class="section">
-    <div class="wrap split">
-        <div class="split__side">
-            <?= $this->rule($this->t('Chronologie')) ?>
+    <div class="wrap">
+        <?= $this->rule($this->t('Chronologie')) ?>
+        <div class="frise" data-frise data-reveal>
+            <div class="frise__scroll">
+                <div class="frise__plot" style="--rows: <?= $rows ?>">
+                    <ol class="frise__events">
+                        <?php foreach ($events as $i => $event): $spot = $spots[$i]; ?>
+                            <li class="frise__item<?= $spot['end'] ? ' is-end' : '' ?>" style="--x: <?= $spot['x'] ?>%; --row: <?= $spot['row'] ?>">
+                                <button class="frise__event" type="button" aria-controls="frise-<?= $i ?>" aria-pressed="false">
+                                    <span class="frise__title"><?= $this->e($event->title) ?></span>
+                                    <span class="frise__when"><?= $this->e($when($event)) ?></span>
+                                </button>
+                            </li>
+                        <?php endforeach; ?>
+                    </ol>
+                    <div class="frise__axis" aria-hidden="true">
+                        <?php for ($year = $from; $year <= $to; $year++): ?>
+                            <span class="frise__year" style="--x: <?= round(($year - $from) / max(1, $to - $from) * 100, 2) ?>%"><?= $year ?></span>
+                        <?php endfor; ?>
+                    </div>
+                </div>
+            </div>
+            <?php // sans JavaScript, tous les récits restent lisibles l'un sous l'autre ?>
+            <div class="frise__details">
+                <?php foreach ($events as $i => $event): ?>
+                    <p class="frise__detail" id="frise-<?= $i ?>"><strong><?= $this->e($event->title) ?></strong><span class="frise__detail-when">, <?= $this->e($when($event)) ?></span>. <?= $this->inline($event->body) ?></p>
+                <?php endforeach; ?>
+            </div>
         </div>
-        <ol class="split__main notes">
-            <?php foreach ($watch['event'] ?? [] as $event): $parts = $event->eventParts(); ?>
-                <?php $month = mb_strtolower($parts['month']); if ($this->locale() === 'en') { $month = ucfirst($month); } ?>
-                <li class="note" data-reveal>
-                    <h2 class="note__title"><?= $this->e($event->title) ?><span class="note__when">, <?= $this->e($month . ' ' . $parts['year']) ?></span></h2>
-                    <p><?= $this->inline($event->body) ?></p>
-                </li>
-            <?php endforeach; ?>
-        </ol>
     </div>
 </section>
 
