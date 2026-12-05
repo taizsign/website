@@ -927,7 +927,7 @@ export function initProfile() {
     });
 
     const scroller = document.querySelector('[data-profile-scroll]');
-    const me = svg.querySelector('.profile__butterfly');
+    const me = svg.querySelector('.profile__me');
     if (scroller && me && scroller.scrollWidth > scroller.clientWidth) {
         const box = me.getBoundingClientRect(), frame = scroller.getBoundingClientRect();
         scroller.scrollLeft = box.left - frame.left - scroller.clientWidth * 0.6;

@@ -79,16 +79,28 @@ final class JourneyProfile
         $line = 'M' . implode(' L', $points);
         $area = $line . sprintf(' L%.1f,%d L%.1f,%d Z', $this->x($this->x1), self::AXIS, $this->x($this->x0), self::AXIS);
 
-        $svg = [];
-        $svg[] = sprintf('<svg class="profile" viewBox="0 0 %d %d" role="img" aria-labelledby="profile-title" data-profile>', self::W, self::H);
-        $svg[] = '<title id="profile-title">' . $this->e($this->summary()) . '</title>';
-        $svg[] = '<defs>'
+        // Trois couches superposées : le relief (révélé par un volet), le graphique, le papillon.
+        // Le relief vit dans son propre SVG pour que le volet et le papillon ne le repeignent jamais.
+        $land = sprintf('<svg class="profile__land-svg" viewBox="0 0 %d %d" aria-hidden="true" focusable="false">', self::W, self::H)
+            . '<defs>'
             . '<pattern id="profile-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.6"/></pattern>'
             . sprintf('<linearGradient id="profile-fade" gradientUnits="userSpaceOnUse" x1="0" y1="%d" x2="0" y2="%d"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".22"/></linearGradient>', self::TOP, self::AXIS)
             . sprintf('<mask id="profile-mask"><rect width="%d" height="%d" fill="url(#profile-fade)"/></mask>', self::W, self::H)
-            . sprintf('<clipPath id="profile-past"><rect class="profile__wipe" width="%.1f" height="%d"/></clipPath>', $todayX, self::H)
+            . sprintf('<clipPath id="profile-past"><rect width="%.1f" height="%d"/></clipPath>', $todayX, self::H)
             . sprintf('<clipPath id="profile-future"><rect x="%.1f" width="%.1f" height="%d"/></clipPath>', $todayX, self::W - $todayX, self::H)
-            . '</defs>';
+            . '</defs>'
+            // la trame de points sous la courbe, violette jusqu'à aujourd'hui, grise ensuite
+            . sprintf('<g mask="url(#profile-mask)"><path class="profile__area profile__area--past" d="%s" clip-path="url(#profile-past)"/><path class="profile__area profile__area--future" d="%s" clip-path="url(#profile-future)"/></g>', $area, $area)
+            // la route : pleine jusqu'à aujourd'hui, en pointillés ensuite
+            . sprintf('<path class="profile__road profile__road--future" d="%s" clip-path="url(#profile-future)"/>', $line)
+            . sprintf('<path class="profile__road profile__road--past" d="%s" clip-path="url(#profile-past)"/>', $line)
+            . '</svg>';
+
+        $svg = [];
+        $svg[] = '<div class="profile" data-profile>';
+        $svg[] = '<div class="profile__land"><div class="profile__land-in">' . $land . '</div></div>';
+        $svg[] = sprintf('<svg class="profile__chart" viewBox="0 0 %d %d" role="img" aria-labelledby="profile-title">', self::W, self::H);
+        $svg[] = '<title id="profile-title">' . $this->e($this->summary()) . '</title>';
 
         // Axe du temps : une graduation par année
         $svg[] = sprintf('<line class="profile__axis" x1="%d" y1="%d" x2="%d" y2="%d"/>', self::LEFT, self::AXIS, self::W - self::RIGHT + 30, self::AXIS);
@@ -96,13 +108,6 @@ final class JourneyProfile
             $x = $this->x((float) $year);
             $svg[] = sprintf('<g class="profile__tick"><line x1="%.1f" y1="%d" x2="%.1f" y2="%d"/><text x="%.1f" y="%d">%d</text></g>', $x, self::AXIS, $x, self::AXIS + 7, $x, self::AXIS + 26, $year);
         }
-
-        // Le relief : trame de points sous la courbe, violette jusqu'à aujourd'hui, grise ensuite
-        $svg[] = sprintf('<g mask="url(#profile-mask)"><path class="profile__area profile__area--past" d="%s" clip-path="url(#profile-past)"/><path class="profile__area profile__area--future" d="%s" clip-path="url(#profile-future)"/></g>', $area, $area);
-
-        // La route : pleine jusqu'à aujourd'hui, en pointillés ensuite
-        $svg[] = sprintf('<path class="profile__road profile__road--future" d="%s" clip-path="url(#profile-future)"/>', $line);
-        $svg[] = sprintf('<path class="profile__road profile__road--past" d="%s" clip-path="url(#profile-past)" pathLength="1"/>', $line);
 
         // Les jalons
         foreach ($this->stops as $i => $m) {
@@ -138,21 +143,25 @@ final class JourneyProfile
             $sx - 10, $this->e(($this->t)('LE CAP')), $sx - 10, $this->e($this->cap),
         );
 
-        // Aujourd'hui : le papillon du titre, posé sur la route, là où le trait plein devient pointillé
+        $svg[] = '</svg>';
+
+        // Aujourd'hui : le papillon du titre arrive en volant et se pose sur la route,
+        // là où le trait plein devient pointillé. Hors du SVG pour que son vol reste sur le compositeur.
         $todayY = $this->y($this->altitude($this->today));
         $wing = '<path class="wing__top" d="M-1 -2 C -6 -18, -21 -19, -20 -9 C -19 -2, -9 1, -1 0 Z"/>'
             . '<path class="wing__bottom" d="M-1 0 C -8 1, -17 5, -14 12 C -11 16, -4 9, -1 2 Z"/>'
             . '<circle class="wing__spot" cx="-13" cy="-9" r="2.2"/>';
         $svg[] = sprintf(
-            '<g class="profile__today" style="--d: %.2f" aria-hidden="true"><g transform="translate(%.1f %.1f) rotate(-12)">'
-            . '<g class="profile__butterfly">'
+            '<span class="profile__me" style="left: %.3f%%; top: %.3f%%; width: %.3f%%; --d: %.2f" aria-hidden="true">'
+            . '<span class="profile__fly-x"><span class="profile__fly-y">'
+            . '<svg class="profile__butterfly" viewBox="-24 -24 48 48" focusable="false"><g transform="rotate(-12)">'
             . '<g class="wing">%s</g><g transform="scale(-1 1)"><g class="wing">%s</g></g>'
             . '<g class="butterfly__body"><ellipse cx="0" cy="1" rx="1.6" ry="8"/><path d="M-0.5 -6 C -2 -11, -4 -14, -6 -15 M0.5 -6 C 2 -11, 4 -14, 6 -15"/></g>'
-            . '</g></g></g>',
-            $this->progress($this->today), $todayX, $todayY - 17, $wing, $wing,
+            . '</g></svg></span></span></span>',
+            $todayX / self::W * 100, ($todayY - 17) / self::H * 100, 48 / self::W * 100,
+            $this->progress($this->today), $wing, $wing,
         );
-
-        $svg[] = '</svg>';
+        $svg[] = '</div>';
 
         return implode("\n", $svg);
     }
