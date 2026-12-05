@@ -2250,24 +2250,16 @@ html.is-viewing .field { visibility: hidden; }
 
 /* Les étapes détaillées, sous le profil */
 /* les étapes du parcours : de simples paragraphes, la date en petit au-dessus du titre */
-.legs { margin-top: clamp(40px, 5vw, 72px); }
-.leg { padding: clamp(24px, 3vw, 36px) 0; color: var(--ink-2); border-top: 1px solid var(--line); transition: background .35s var(--ease); }
-.leg:last-child { border-bottom: 1px solid var(--line); }
-.leg.is-active { background: linear-gradient(90deg, var(--violet-tint), transparent 80%); }
-/* le récit garde une largeur de lecture (une soixantaine de caractères par ligne) */
-.leg__body { max-width: 66ch; }
-@media (min-width: 901px) {
-    /* la date en marge, comme dans un carnet de route ; le récit dans sa colonne */
-    .leg { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); column-gap: clamp(32px, 5vw, 80px); align-items: baseline; }
-    .leg__when { flex-direction: column; align-items: flex-start; gap: 6px; margin: 0; }
-    .leg__period { color: var(--ink); }
-}
-.leg__when { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 0 0 8px; }
-.leg__period { font-size: var(--fs-md); color: var(--muted); }
-.leg__kind { font-size: var(--fs-sm); color: var(--muted); }
-.leg__state { font-size: var(--fs-sm); color: var(--muted); }
-.leg__title { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.15; letter-spacing: -.03em; color: var(--ink); margin-bottom: 12px; }
-.leg__body p { max-width: none; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.7; color: var(--ink-2); }
+.legs { max-width: 64ch; margin-top: clamp(48px, 6vw, 88px); }
+.leg { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.7; color: var(--ink-2); }
+.leg + .leg { margin-top: 1.4em; }
+.leg__title { display: inline; font: inherit; font-weight: 600; letter-spacing: 0; color: var(--ink); transition: color .25s; }
+.leg__title::after { content: "."; font-weight: 400; }
+.leg__when { font-weight: 400; color: var(--muted); }
+.leg > p { max-width: none; }
+.leg > p:first-of-type { display: inline; }
+/* l'étape survolée sur le profil prend la couleur de son jalon */
+.leg.is-active .leg__title { color: var(--violet); }
 
 
 .card-link {

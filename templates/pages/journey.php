@@ -33,19 +33,12 @@ usort($chrono, static fn (Milestone $a, Milestone $b): int => $a->at <=> $b->at)
             <?= $this->journeyProfile($milestones, $cap) ?>
         </div>
 
-        <?php // le carnet de route : la date en marge, puis l'étape ?>
+        <?php // les étapes en simples paragraphes : le nom en gras et sa date ouvrent le récit ?>
         <ol class="legs" data-legs>
             <?php foreach ($chrono as $i => $m): ?>
                 <li class="leg is-<?= $this->e($m->state) ?>" data-step="<?= $i ?>" data-reveal>
-                    <p class="leg__when">
-                        <span class="leg__period"><?= $this->e($m->period) ?></span>
-                        <span class="leg__kind"><?= $this->e($m->kind) ?></span>
-                        <?php if ($m->state === 'current'): ?><span class="leg__state"><?= $this->t($m->stateLabel()) ?></span><?php endif; ?>
-                    </p>
-                    <div class="leg__body">
-                        <h2 class="leg__title"><?= $this->e($m->title) ?></h2>
-                        <?= $this->text($m->body) ?>
-                    </div>
+                    <h2 class="leg__title"><?= $this->e($m->title) ?><span class="leg__when">, <?= $this->e($m->period) ?></span></h2>
+                    <?= $this->text($m->body) ?>
                 </li>
             <?php endforeach; ?>
         </ol>

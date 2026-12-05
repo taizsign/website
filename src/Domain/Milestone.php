@@ -20,15 +20,6 @@ final class Milestone
     ) {
     }
 
-    public function stateLabel(): string
-    {
-        return match ($this->state) {
-            'done'    => 'terminé',
-            'current' => 'en cours',
-            default   => 'en projet',
-        };
-    }
-
     /**
      * @param array<string, mixed> $row
      */

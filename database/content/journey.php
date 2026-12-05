@@ -18,7 +18,7 @@ return [
         'at'     => 2022.7,
     ],
     [
-        'period' => 'Juillet 2025',
+        'period' => 'juillet 2025',
         'kind'   => 'Stage de 2 mois',
         'title'  => 'Stage technicien réseaux & systèmes',
         'body'   => 'Deux mois sur le terrain, côté infrastructure. J\'ai diagnostiqué et réparé des PC, des serveurs et des périphériques, installé un __pare-feu__ et un __NAS__, et analysé des journaux de sécurité. Surtout, j\'ai ==découvert un réseau d\'entreprise de l\'intérieur==, ce qui m\'a conforté dans l\'envie de me tourner vers l\'administration.',
@@ -27,7 +27,7 @@ return [
         'at'     => 2025.55,
     ],
     [
-        'period' => 'Depuis 2024',
+        'period' => 'depuis 2024',
         'kind'   => 'Formation',
         'title'  => 'BTS SIO SLAM',
         'body'   => 'Services informatiques aux organisations, option SLAM. J\'y apprends le ==développement d\'applications== en C#, PHP, Symfony et SQL, avec un socle commun en systèmes, réseaux et cybersécurité. Les deux ateliers professionnels m\'ont mené jusqu\'à la ==mise en production sur un serveur==.',
@@ -36,7 +36,7 @@ return [
         'at'     => 2024.7,
     ],
     [
-        'period' => 'En projet',
+        'period' => 'en projet',
         'kind'   => 'Certification',
         'title'  => 'TOEIC',
         'body'   => 'Je prépare le TOEIC parce qu\'en administration, ==l\'anglais n\'est pas une option==. La documentation, les forums et les RFC sont écrits en anglais, et il faut pouvoir les lire sans hésiter.',
@@ -45,7 +45,7 @@ return [
         'at'     => 2027.2,
     ],
     [
-        'period' => 'En projet',
+        'period' => 'en projet',
         'kind'   => 'Certification',
         'title'  => 'Certification Cisco',
         'body'   => 'Le ==CCNA== couvre le routage, la commutation, les VLAN et la sécurité réseau sur du matériel Cisco. C\'est la ==première vraie marche vers l\'administration réseau==, et la suite logique de mon stage.',
