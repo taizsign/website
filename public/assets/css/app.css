@@ -2149,7 +2149,7 @@ html.is-viewing .field { visibility: hidden; }
 
 /* le papillon d'aujourd'hui : un élément à part, posé au-dessus du graphique */
 .profile__me { position: absolute; z-index: 1; translate: -50% -50%; pointer-events: none; }
-.profile__fly-x, .profile__fly-y { display: block; }
+.profile__flight, .profile__beat { display: block; }
 .profile__butterfly { display: block; width: 100%; height: auto; overflow: visible; animation: hover-bob 2.6s ease-in-out infinite; }
 .profile__butterfly .wing { transform-box: fill-box; transform-origin: right center; animation: flap 2.4s ease-in-out infinite; }
 .profile__butterfly .butterfly__body { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; }
@@ -2188,29 +2188,64 @@ html.is-viewing .field { visibility: hidden; }
     .js .profile-scroll[data-reveal] :is(.profile__stop, .profile__summit) { opacity: 0; }
     .js .profile-scroll.is-visible :is(.profile__stop, .profile__summit) { opacity: 1; transition: opacity .5s var(--ease-out) calc(var(--start) + var(--d, 0) * var(--draw)); }
 
-    /* le vol : la course horizontale freine, la hauteur ondule, et les deux se rejoignent sur la route */
+    /*
+     * Le vol, échantillonné comme celui du papillon de l'accueil : une grande courbe qui descend
+     * en ondulant de façon irrégulière, le corps penché dans le sens du vol, qui freine à l'approche
+     * et se pose par le haut. Chaque coup d'ailes le soulève un peu (les deux battent ensemble, .36 s).
+     */
     .js .profile-scroll[data-reveal]:not(.is-visible) .profile__me { opacity: 0; }
-    /* il se pose quand le volet atteint aujourd'hui */
-    .profile__me { --fly-delay: calc(var(--start) + var(--d) * var(--draw) - 2s); }
-    .js .profile-scroll.is-visible .profile__fly-x { animation: fly-x 2.2s cubic-bezier(.25, .6, .3, 1) var(--fly-delay) both; }
-    .js .profile-scroll.is-visible .profile__fly-y { animation: fly-y 2.2s var(--fly-delay) both; }
-    /* en vol, les ailes battent vite et sans pause ; posé, il reprend son rythme lent */
-    .js .profile-scroll.is-visible .profile__butterfly { animation: hover-bob 2.6s ease-in-out calc(var(--fly-delay) + 2.2s) infinite; }
-    .js .profile-scroll.is-visible .profile__butterfly .wing { animation: flap-fast .2s ease-in-out var(--fly-delay) 10, flap 2.4s ease-in-out calc(var(--fly-delay) + 2.2s) infinite; }
+    /* il se pose juste après l'arrivée de la route sur aujourd'hui */
+    .profile__me { --fly-delay: max(.2s, calc(var(--start) + var(--d) * var(--draw) - 2.4s)); }
+    .js .profile-scroll.is-visible .profile__flight { animation: fly 2.6s linear var(--fly-delay) both; }
+    .js .profile-scroll.is-visible .profile__beat { animation: wingbeat .36s ease-in-out var(--fly-delay) 7; }
+    /* en vol, les ailes battent sans pause ; posé, il reprend son rythme lent */
+    .js .profile-scroll.is-visible .profile__butterfly { animation: hover-bob 2.6s ease-in-out calc(var(--fly-delay) + 2.6s) infinite; }
+    .js .profile-scroll.is-visible .profile__butterfly .wing { animation: flutter .18s ease-in-out var(--fly-delay) 14 alternate, flap 2.4s ease-in-out calc(var(--fly-delay) + 2.6s) infinite; }
 }
-@keyframes fly-x {
-    from { transform: translateX(-1400%) rotate(14deg); }
-    55% { transform: translateX(-380%) rotate(-10deg); }
-    to { transform: none; }
+@keyframes fly {
+    0.0% { transform: translate(-1500%, -620%) rotate(24.4deg) scale(0.72); opacity: 0; }
+    2.5% { transform: translate(-1430%, -529%) rotate(21.9deg) scale(0.73); }
+    5.0% { transform: translate(-1359%, -460%) rotate(17.9deg) scale(0.74); }
+    7.5% { transform: translate(-1290%, -407%) rotate(15.8deg) scale(0.76); opacity: 1; }
+    10.0% { transform: translate(-1224%, -367%) rotate(11.3deg) scale(0.77); }
+    12.5% { transform: translate(-1161%, -349%) rotate(3.1deg) scale(0.78); }
+    15.0% { transform: translate(-1097%, -341%) rotate(8.2deg) scale(0.79); }
+    17.5% { transform: translate(-1030%, -297%) rotate(18.6deg) scale(0.80); }
+    20.0% { transform: translate(-959%, -237%) rotate(14.0deg) scale(0.81); }
+    22.5% { transform: translate(-886%, -221%) rotate(-4.3deg) scale(0.82); }
+    25.0% { transform: translate(-815%, -250%) rotate(-11.7deg) scale(0.84); }
+    27.5% { transform: translate(-750%, -274%) rotate(-4.1deg) scale(0.85); }
+    30.0% { transform: translate(-691%, -275%) rotate(0.6deg) scale(0.86); }
+    32.5% { transform: translate(-639%, -278%) rotate(-4.7deg) scale(0.87); }
+    35.0% { transform: translate(-594%, -284%) rotate(3.1deg) scale(0.88); }
+    37.5% { transform: translate(-550%, -261%) rotate(19.0deg) scale(0.90); }
+    40.0% { transform: translate(-507%, -219%) rotate(16.0deg) scale(0.91); }
+    42.5% { transform: translate(-462%, -212%) rotate(-10.6deg) scale(0.92); }
+    45.0% { transform: translate(-414%, -251%) rotate(-19.0deg) scale(0.93); }
+    47.5% { transform: translate(-366%, -282%) rotate(-5.6deg) scale(0.94); }
+    50.0% { transform: translate(-319%, -273%) rotate(11.6deg) scale(0.95); }
+    52.5% { transform: translate(-278%, -251%) rotate(10.6deg) scale(0.97); }
+    55.0% { transform: translate(-243%, -239%) rotate(11.7deg) scale(0.98); }
+    57.5% { transform: translate(-216%, -213%) rotate(25.9deg) scale(0.99); }
+    60.0% { transform: translate(-195%, -171%) rotate(28.0deg) scale(1.00); }
+    62.5% { transform: translate(-178%, -155%) rotate(-12.3deg) scale(1.00); }
+    65.0% { transform: translate(-160%, -183%) rotate(-28.0deg) scale(1.00); }
+    67.5% { transform: translate(-141%, -207%) rotate(-1.4deg) scale(1.00); }
+    70.0% { transform: translate(-118%, -183%) rotate(27.5deg) scale(1.00); }
+    72.5% { transform: translate(-93%, -135%) rotate(26.4deg) scale(1.00); }
+    75.0% { transform: translate(-70%, -107%) rotate(19.1deg) scale(1.00); }
+    77.5% { transform: translate(-51%, -88%) rotate(24.6deg) scale(1.00); }
+    80.0% { transform: translate(-38%, -62%) rotate(28.0deg) scale(1.00); }
+    82.5% { transform: translate(-29%, -49%) rotate(3.9deg) scale(1.00); }
+    85.0% { transform: translate(-25%, -56%) rotate(-21.0deg) scale(1.00); }
+    87.5% { transform: translate(-21%, -59%) rotate(17.5deg) scale(1.00); }
+    90.0% { transform: translate(-16%, -38%) rotate(14.0deg) scale(1.00); }
+    92.5% { transform: translate(-11%, -14%) rotate(10.5deg) scale(1.00); }
+    95.0% { transform: translate(-6%, -3%) rotate(5.0deg) scale(1.00); }
+    97.5% { transform: translate(-2%, -0%) rotate(1.4deg) scale(1.00); }
+    100.0% { transform: translate(0%, 0%) rotate(0.0deg) scale(1.00); }
 }
-@keyframes fly-y {
-    from { transform: translateY(-420%); opacity: 0; animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-    8% { opacity: 1; }
-    30% { transform: translateY(40%); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-    62% { transform: translateY(-190%); animation-timing-function: cubic-bezier(.45, 0, .55, 1); }
-    to { transform: none; }
-}
-@keyframes flap-fast { 50% { transform: scaleX(.2); } }
+@keyframes wingbeat { 50% { transform: translateY(-9%); } }
 @media (prefers-reduced-motion: reduce) { .profile__butterfly, .profile__butterfly .wing, .profile__summit path { animation: none; } }
 
 /* Les étapes détaillées, sous le profil */

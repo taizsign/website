@@ -153,7 +153,7 @@ final class JourneyProfile
             . '<circle class="wing__spot" cx="-13" cy="-9" r="2.2"/>';
         $svg[] = sprintf(
             '<span class="profile__me" style="left: %.3f%%; top: %.3f%%; width: %.3f%%; --d: %.2f" aria-hidden="true">'
-            . '<span class="profile__fly-x"><span class="profile__fly-y">'
+            . '<span class="profile__flight"><span class="profile__beat">'
             . '<svg class="profile__butterfly" viewBox="-24 -24 48 48" focusable="false"><g transform="rotate(-12)">'
             . '<g class="wing">%s</g><g transform="scale(-1 1)"><g class="wing">%s</g></g>'
             . '<g class="butterfly__body"><ellipse cx="0" cy="1" rx="1.6" ry="8"/><path d="M-0.5 -6 C -2 -11, -4 -14, -6 -15 M0.5 -6 C 2 -11, 4 -14, 6 -15"/></g>'
