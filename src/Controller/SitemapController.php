@@ -10,7 +10,7 @@ use App\I18n\Translator;
 
 /**
  * Plan du site pour les moteurs de recherche : chaque page dans les deux langues,
- * avec ses équivalents (hreflang). Les documents PDF n'y sont pas, robots.txt les écarte.
+ * avec ses équivalents (hreflang). Les documents PDF n'y sont pas : ils sont servis avec X-Robots-Tag: noindex.
  */
 final class SitemapController extends AbstractController
 {

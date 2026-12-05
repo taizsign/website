@@ -210,7 +210,6 @@ return [
     "Du bac STI2D au BTS SIO, et la suite : l'administration systèmes, réseaux et bases de données."
         => 'From the STI2D baccalaureate to the BTS SIO, and what comes next: systems, network and database administration.',
     'Systèmes, réseaux & bases de données'     => 'Systems, networks & databases',
-    'En projet'                                => 'Planned',
     "Le profil de l'étape"                     => 'The stage profile',
     'terminé'                                  => 'done',
     'en cours'                                 => 'in progress',

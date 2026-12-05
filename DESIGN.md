@@ -229,7 +229,7 @@ Une palette d'encre et de papier, réchauffée d'un seul violet saturé qui anno
 
 Les petites tailles n'ont que quatre crans, en variables CSS : 11.5px (`--fs-2xs`, étiquettes et dates), 12.5px (`--fs-xs`, métadonnées, menu, barres de fenêtre), 13.5px (`--fs-sm`, code et notes) et 15.5px (`--fs-md`, textes secondaires et listes). Seuls les textes des schémas SVG, mesurés dans leur dessin, et les champs de saisie gardent leur taille propre ; sur écran tactile, les champs passent à 16px pour que la page ne zoome pas quand on les touche.
 
-Les gros chiffres (compteurs de l'accueil, numéros de la page Veille) reprennent le gras serré des titres, entre 48 et 104 px.
+Les gros chiffres (compteurs de l'accueil) reprennent le gras serré des titres, entre 48 et 104 px.
 
 ### Named Rules
 **La règle des trois voix.** Mona Sans parle, JetBrains Mono annote, Newsreader ne sert qu'au paragraphe où Raphaël se raconte. Aucune quatrième police (le point-virgule d'Inter Tight n'en est pas une : un seul caractère).
@@ -243,7 +243,7 @@ Le contenu tient dans une colonne de 1360 px au plus, centrée, avec des marges 
 La grille change selon le contenu :
 - un partage 4/8, avec un résumé à gauche et le texte à droite ;
 - deux colonnes pour « Qui je suis » : le paragraphe à gauche, la fenêtre de l'assistant à droite ;
-- trois colonnes pour les axes de la veille et les flux ;
+- trois colonnes pour les flux de la veille ;
 - quatre colonnes pour les chiffres de l'accueil, qui passent à deux sous 1100 px ; leur variante en switch : quatre blocs de 12 ports, deux par rangée sur téléphone ;
 - 5/7 pour une fiche projet, avec le texte à gauche et le schéma à droite ;
 - 7/5 dans le pied de page.
@@ -265,7 +265,7 @@ Le système est à plat. La profondeur passe par les filets, les fonds pâles et
 - **Ombre de fiche** (`box-shadow: 8px 8px 0 #f3effe`) : listes déroulantes, panneaux posés au-dessus du contenu.
 - **Ombre de fiche réduite** (`box-shadow: 6px 6px 0 #f3effe`) : la note d'une compétence ouverte en bas de l'écran d'un téléphone.
 - **Ombre de fenêtre** (`box-shadow: 12px 12px 0 #f3effe`) : la fenêtre d'avertissement des pages datées.
-- **Halo de focus** (`box-shadow: 0 0 0 4px #f3effe`) : champ actif, point de progression, jalon en cours (5 à 7 px selon la taille).
+- **Halo de focus** (`box-shadow: 0 0 0 4px #f3effe`) : champ actif, point de progression (5 à 7 px selon la taille).
 - **Lueur violette** (`box-shadow: 0 8px 22px -8px` violet à 70 %) : sous le bouton principal, seulement au survol ou au focus.
 
 ### Named Rules
@@ -273,7 +273,7 @@ Le système est à plat. La profondeur passe par les filets, les fonds pâles et
 
 ## Shapes
 
-Les angles sont droits : fiches, champs, console, fenêtres, bulles, cadres de schéma, jalons de frise. Les boutons sont des pilules (pill). De petits arrondis restent tolérés là où la typographie l'impose : code en ligne (sm), touches de clavier (4 px), drapeaux de langue (2 px), bulles d'aide (md). Les cercles sont réservés aux points et aux boutons ronds : LED, point de progression, bouton burger, bouton de liste des chiffres de l'accueil, vis du switch, feux de la fenêtre de l'assistant. Le surligneur a un arrondi irrégulier (0.1em, 0.3em, 0.15em, 0.25em) pour imiter un vrai trait de feutre.
+Les angles sont droits : fiches, champs, console, fenêtres, bulles, cadres de schéma. Les boutons sont des pilules (pill). De petits arrondis restent tolérés là où la typographie l'impose : code en ligne (sm), touches de clavier (4 px), drapeaux de langue (2 px), bulles d'aide (md). Les cercles sont réservés aux points et aux boutons ronds : LED, point de progression, bouton burger, bouton de liste des chiffres de l'accueil, vis du switch, feux de la fenêtre de l'assistant. Le surligneur a un arrondi irrégulier (0.1em, 0.3em, 0.15em, 0.25em) pour imiter un vrai trait de feutre.
 
 ### Named Rules
 **La règle de la pilule.** Seuls les boutons sont des pilules. Tout le reste a des angles droits.
@@ -295,7 +295,6 @@ Des composants nets et réactifs : angles droits et filets d'encre au repos ; au
 ### Cards / Containers
 - **Explorateur (page Projets) :** une fenêtre d'explorateur de fichiers (blanche, filet appuyé, coins de 10 px, ombre douce) : barre de titre avec l'icône de dossier, chemin et champ de filtre, arborescence à gauche, vue détaillée (Nom, Année, Type, logos des technologies), volet d'aperçu dessous (titre, phrase, rôle et couches, schéma d'architecture), barre d'état. Un clic sélectionne (lavis lavande), un second clic ou un double-clic ouvre le dossier ; les dépôts GitHub sont des raccourcis. À la souris, la fenêtre se déplace par sa barre de titre ; ses boutons la réduisent à sa barre, l'agrandissent à tout l'écran (double-clic sur la barre ou Échap pour revenir) ou la ferment (un bouton « Rouvrir l'explorateur » la remplace). Sous 900 px : pas d'arborescence, colonnes Nom et Année.
 - **Blocs de texte :** pas de cadre. Un filet d'encre au-dessus, une clé en mono capitale, puis le texte.
-- **Encadré de question (veille) :** filet violet de 3 px à gauche sur un fond lavande.
 - **Corner Style :** angles droits. **Shadow Strategy :** aucune ombre, sauf l'ombre de fiche pour ce qui flotte.
 
 ### Inputs / Fields

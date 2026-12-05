@@ -13,6 +13,7 @@ final class FeedReader
 {
     private const TTL = 3600;
     private const TIMEOUT = 4;
+    private const MAX_BYTES = 2_000_000; // un flux reste petit : on ne lit jamais plus, même d'un site qui déraille
 
     public function __construct(private readonly string $cacheDir)
     {
@@ -101,7 +102,7 @@ final class FeedReader
             ],
         ]);
 
-        $raw = @file_get_contents($url, false, $context);
+        $raw = @file_get_contents($url, false, $context, 0, self::MAX_BYTES);
         if ($raw === false || $raw === '') {
             return null;
         }
@@ -133,7 +134,7 @@ final class FeedReader
             $items[] = $this->item((string) $entry->title, $link, (string) ($entry->published ?: $entry->updated));
         }
 
-        $items = array_values(array_filter($items, static fn (array $i): bool => $i['title'] !== '' && str_starts_with($i['url'], 'http')));
+        $items = array_values(array_filter($items, static fn (array $i): bool => $i['title'] !== '' && preg_match('#^https?://#i', $i['url']) === 1));
 
         // Aucun article : page d'erreur ou flux cassé, l'ancien cache vaut mieux.
         return $items === [] ? null : $items;
